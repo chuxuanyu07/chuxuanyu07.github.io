@@ -4,9 +4,9 @@
   --bg:#080f1e;--bar:#0b1324;--panel:#101b30;--hover:#111e34;--bluebg:#132a48;
   --line:#1e2b40;--line2:#293b55;--title:#eef4ff;--text:#b8c6db;--secondary:#94a6c1;--dim:#8599b8;
   --accent:#78b7ff;--strong:#5da8ff;--purple:#b4a2f7;--mint:#76d9bd;
-  --head:72px;--pad:clamp(24px,4vw,66px);--gutter:clamp(36px,4.8vw,80px);
+  --head:72px;--pad:clamp(24px,3vw,52px);--gutter:clamp(30px,3.4vw,56px);
   --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
-  --font:'Times New Roman',Times,'Liberation Serif','Noto Serif','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',serif;
+  --font:'JetBrains Mono','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
 }
 [data-theme="light"]{
   color-scheme:light;
@@ -33,11 +33,11 @@ svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none;vertical-align:mid
 .icon:hover{color:var(--title);background:var(--hover)}
 .mobile,.skip:not(:focus),[data-theme="dark"] .lucide-moon,[data-theme="light"] .lucide-sun{display:none}
 .skip{position:fixed;z-index:99;background:var(--panel);padding:10px;top:10px;left:10px}
-.frame{width:min(100% - var(--pad) * 2,1232px);margin-inline:auto}
+.frame{width:min(100% - var(--pad) * 2,1440px);margin-inline:auto}
 .mast{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:1px solid var(--line)}
 .bar,.brand,.tools,.search{display:flex;align-items:center}
 .bar{height:calc(var(--head) - 1px);justify-content:space-between}
-.brand{font:700 23px/1.35 var(--font);color:var(--title);letter-spacing:normal;gap:13px}
+.brand{font:700 21px/1.35 var(--mono);color:var(--title);letter-spacing:-.8px;gap:13px;white-space:nowrap}
 .tools{gap:10px}
 .tools .icon svg{width:20px;height:20px}
 .tools .icon{color:var(--text)}
@@ -47,11 +47,11 @@ svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none;vertical-align:mid
 .search:hover{border-color:var(--accent);color:var(--text)}
 kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12px/19px var(--mono);border-radius:4px;padding:0 5px;color:var(--secondary)}
 #progress{position:absolute;bottom:-1px;height:2px;width:100%;background:var(--strong);transform-origin:left;transform:scaleX(0)}
-.workspace{display:grid;grid-template-columns:clamp(254px,23vw,298px) minmax(0,1fr);align-items:start}
+.workspace{display:grid;grid-template-columns:clamp(248px,20vw,276px) minmax(0,1fr);align-items:start}
 #sidebar{
   height:calc(100dvh - var(--head));position:sticky;top:var(--head);overflow-y:auto;overscroll-behavior:contain;
   border-right:1px solid var(--line);scrollbar-width:thin;display:flex;flex-direction:column;justify-content:space-between;
-  padding:32px clamp(20px,2.4vw,34px) 23px 0;gap:50px
+  padding:32px clamp(18px,1.8vw,26px) 23px 0;gap:50px
 }
 .side-heading,.row,.folder .row a,.folder li a{display:flex;align-items:center}
 .side-heading{height:34px;margin-bottom:15px;padding:0 5px 0 12px}
@@ -64,7 +64,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .row:hover,.folder li a:hover,.outline a:hover{color:var(--title);background:var(--hover)}
 .row[aria-current],.row:has(a[aria-current]),.here{background:var(--bluebg);color:var(--accent)}
 .row[aria-current] svg,.row:has([aria-current]) svg,.row[aria-current] .num,.row:has([aria-current]) .num{color:var(--accent)}
-.num{margin-left:auto;font:14px var(--font);color:var(--dim)}
+.num{margin-left:auto;font:13px var(--mono);color:var(--dim)}
 .folder{margin-top:8px}
 .folder .row{padding:0 4px 0 0;gap:4px}
 .folder .row a{height:100%;gap:11px;flex:1;min-width:0;padding-left:12px}
@@ -80,8 +80,8 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .more a{font-size:14px;color:var(--secondary)}
 .more a+a{margin-top:2px}
 .more .lucide-arrow-up-right{width:15px;height:15px;margin-left:auto}
-.signature{font:14px var(--font);color:var(--dim);padding-left:12px}
-#main{min-width:0;padding:32px clamp(0px,1.6vw,28px) 80px var(--gutter);outline:0}
+.signature{font:12px var(--mono);color:var(--dim);padding-left:12px}
+#main{min-width:0;padding:32px 0 80px var(--gutter);outline:0}
 .feed-bar,.feed-bar h1,.switches,.modes,#order,.meta,.meta>*,.tail,.tags,.read,.back{display:flex;align-items:center}
 .feed-bar{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;gap:12px}
 .feed-bar h1{font-size:21px;gap:13px;letter-spacing:.3px}
@@ -95,7 +95,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .modes svg{width:17px;height:17px}
 .modes [aria-pressed=true]{background:var(--bluebg);color:var(--accent)}
 .entry{position:relative;border-bottom:1px solid var(--line);padding:31px 0 30px}
-.entry h2{font-size:24px;overflow-wrap:anywhere}
+.entry h2{font-size:24px;letter-spacing:-.55px;overflow-wrap:anywhere}
 .entry h2 a:hover{color:var(--accent)}
 .meta{flex-wrap:wrap;gap:0;color:var(--dim);font-size:13px;line-height:1.6;margin-top:10px}
 .meta>*{gap:7px}
@@ -117,7 +117,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .slim .entry h2{font-size:17px;letter-spacing:0;flex:1}
 .slim .meta{margin:0;order:-1}
 .slim .meta a,.slim .meta span,.slim .meta svg,.slim .tail,.slim .abstract{display:none}
-.year{font:600 20px var(--font);margin-top:32px;color:var(--accent)}
+.year{font:600 20px var(--mono);margin-top:32px;color:var(--accent)}
 .archive .modes{display:none}
 /* Reading and outline */
 .outline{margin-top:15px}
@@ -126,10 +126,25 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .outline>a{color:var(--title);font-size:14px;font-weight:550;margin-bottom:8px}
 .outline ol ol{margin-left:12px;border-left:1px solid var(--line2);padding-left:6px}
 .post header{border-bottom:1px solid var(--line);padding:6px 0 26px;margin-bottom:30px}
-.post h1{font-size:clamp(25px,2.6vw,34px);margin:20px 0 14px}
+.post h1{font-size:clamp(25px,2.6vw,34px);letter-spacing:-.65px;margin:20px 0 14px}
 .prose{line-height:2;font-size:16px;overflow-wrap:anywhere;color:var(--text)}
+/* The post title is h1. Prefix sections and their outline entries only. */
+.prose h2,.toc-level-2{--mark:"=";--indent:1ch}
+.prose h3,.toc-level-3{--mark:"==";--indent:2ch}
+.prose h4,.toc-level-4{--mark:"===";--indent:3ch}
+.prose h5,.toc-level-5{--mark:"====";--indent:4ch}
+.prose h6,.toc-level-6{--mark:"=====";--indent:5ch}
+.prose :is(h2,h3,h4,h5,h6),.outline .toc-link{
+  position:relative;padding-left:calc(var(--inset,0px) + var(--indent) + .48em)
+}
 .prose :is(h2,h3,h4,h5,h6){margin-block:1.65em .72em;text-wrap:pretty}
-.prose h2{font-size:23px;letter-spacing:normal}
+.outline .toc-link{--inset:10px}
+.prose :is(h2,h3,h4,h5,h6)::before,.outline .toc-link::before{
+  content:var(--mark);content:var(--mark) / "";
+  position:absolute;left:var(--inset,0px);color:var(--strong);
+  font-family:var(--mono);font-weight:700;font-variant-ligatures:none;letter-spacing:0
+}
+.prose h2{font-size:23px;letter-spacing:-.4px}
 .prose h3{font-size:19px}
 .prose h4{font-size:17px}
 .prose strong{color:var(--title)}
@@ -174,10 +189,8 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 #matches small{display:block;color:var(--dim);margin-top:4px;font-size:13px}
 #matches p{color:var(--secondary)}
 #to-top{position:fixed;right:18px;bottom:22px;width:39px;height:39px;background:var(--panel);border:1px solid var(--line2);z-index:5}
-@media(min-width:1500px){#main{padding-left:76px;padding-right:26px}}
 @media(max-width:1040px){
-  :root{--gutter:34px;--pad:28px}
-  #main{padding-right:0}
+  :root{--gutter:26px;--pad:20px}
   .workspace{grid-template-columns:244px minmax(0,1fr)}
   .folder li a{font-size:13px;padding-left:6px;gap:6px}
   .folder ul{padding-left:6px}
@@ -241,13 +254,14 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
   .adjacent{font-size:13px}
   .prose pre{padding:14px}
 }
+@media(max-width:420px){
+  .brand img{display:none}
+  .brand{font-size:clamp(14px,4.35vw,17px);letter-spacing:-.65px}
+}
 @media(max-width:380px){
-  .brand img{width:25px;height:25px}
-  .brand{gap:5px}
   #open-nav{margin-right:5px}
   .tools{gap:0}
   .tools .icon,.search{width:30px}
-  .brand{font-size:16px}
   .meta>*+*::before{margin:0 3px 0 8px}
   .tail{align-items:flex-start}
   .tags a{font-size:11px}
