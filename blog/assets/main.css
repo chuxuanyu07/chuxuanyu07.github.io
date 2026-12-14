@@ -148,7 +148,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
 .meta>div>*{display:flex;align-items:center;gap:.4375rem;white-space:nowrap}
 .meta svg{width:.9375rem;height:.9375rem}
 .meta a{color:var(--accent)}
-.meta [data-category="数学"]{color:var(--purple)}
+.meta [data-category="学习笔记"]{color:var(--purple)}
 .meta a:hover{text-decoration:underline;text-underline-offset:.25rem}
 .abstract{margin:1.0625rem 0 1.25rem}
 .prose.abstract>:first-child{margin-top:0}

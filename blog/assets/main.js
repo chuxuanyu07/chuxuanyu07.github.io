@@ -230,6 +230,8 @@ if ($('#articles')) {
     const params=new URLSearchParams(location.hash.slice(1));
     filter=params.has('archive') ? 'archive' : params.has('topic') ? 'topic='+params.get('topic')
       : params.has('tag') ? 'tag='+params.get('tag') : '';
+    // Preserve bookmarks to the two former categories, including paged links.
+    if (filter==='topic=数学' || filter==='topic=算法笔记') filter='topic=学习笔记';
     reverse=params.get('order')==='asc';
     const archive = filter === 'archive';
     const selected = entries.filter(e=>
