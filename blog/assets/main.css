@@ -1,6 +1,7 @@
 @font-face{font-family:'JetBrains Mono';src:url(mono.woff2) format('woff2');font-weight:100 800;font-display:swap}
 :root{
   color-scheme:dark;
+  --reading:#d8e2f0;
   --bg:#050a16;--bar:#080f1e;--panel:#0d172a;--hover:#0e192d;--bluebg:#123359;
   --line:#1e2b40;--line2:#293b55;--title:#eef4ff;--text:#b8c6db;--secondary:#94a6c1;--dim:#8599b8;
   --accent:#89c8ff;--strong:#6bbaff;--purple:#b4a2f7;--mint:#76d9bd;
@@ -10,6 +11,7 @@
 }
 [data-theme="light"]{
   color-scheme:light;
+  --reading:var(--text);
   --bg:#fafcff;--bar:#fff;--panel:#fff;--hover:#edf3fc;--bluebg:#e0edff;
   --line:#dee6f0;--line2:#c6d5e9;--title:#132744;--text:#374d68;--secondary:#4c627e;--dim:#586e8a;
   --accent:#1560b8;--strong:#246dcd;--purple:#7047ac;--mint:#14775b;
@@ -122,7 +124,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .meta a{color:var(--accent)}
 .meta [data-category="数学"]{color:var(--purple)}
 .meta a:hover{text-decoration:underline;text-underline-offset:4px}
-.abstract{margin:17px 0 20px;line-height:1.94;font-size:15.5px;color:var(--text);overflow-wrap:anywhere;text-wrap:pretty}
+.abstract{margin:17px 0 20px;line-height:1.94;font-size:15.5px;color:var(--reading);overflow-wrap:anywhere;text-wrap:pretty}
 .tail{justify-content:space-between;gap:16px}
 .tags{flex-wrap:wrap;gap:8px}
 .tags a{font-size:12.5px;padding:2px 8px;line-height:1.7;border-radius:5px;background:var(--hover);color:var(--secondary)}
@@ -153,7 +155,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .outline ol ol{margin-left:12px;border-left:1px solid var(--line2);padding-left:6px}
 .post header{border-bottom:1px solid var(--line);padding:6px 0 26px;margin-bottom:30px}
 .post h1{font-size:clamp(25px,2.6vw,34px);letter-spacing:-.65px;margin:20px 0 14px}
-.prose{line-height:2;font-size:16px;overflow-wrap:anywhere;color:var(--text)}
+.prose{line-height:2;font-size:16px;overflow-wrap:anywhere;color:var(--reading)}
 /* The post title is h1. Prefix sections and their outline entries only. */
 .prose h2,.toc-level-2{--mark:"=";--indent:1ch}
 .prose h3,.toc-level-3{--mark:"==";--indent:2ch}
