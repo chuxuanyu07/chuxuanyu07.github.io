@@ -144,7 +144,7 @@ if ($('#articles')) {
     let year, month, rows;
     for (const entry of items) {
       // Use the publication date in the site's timezone, even outside China.
-      const date=$('time',entry).dateTime;
+      const date=$('time',entry).dateTime.slice(0,10);
       const [yyyy,mm,dd]=date.split('-');
       if (yyyy!==year) {
         year=yyyy;
