@@ -1,0 +1,363 @@
+
+<!doctype html>
+<html lang="zh-CN" data-root="/blog/" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【题解】Luogu-P2672 推销员 · Xuanyu Chu&#39;s Blog</title>
+  <meta name="description" content="不过为什么会写线段树呢，其实是因为我看了标签。 申明：本题解较适合喜欢使用数据结构的 OIers，并且码量较其他方法来说比较大">
+  
+  <meta name="author" content="Xuanyu Chu">
+  <link rel="canonical" href="https://chuxuanyu07.github.io/blog/archive-7/">
+  <link rel="icon" href="/blog/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
+  <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/blog/assets/katex.css">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <script defer src="/blog/assets/spacing.js"></script>
+  <script defer src="/blog/assets/main.js?v=5"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="frame bar">
+      <button class="icon mobile" id="open-nav" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+      <a class="brand" href="/blog/"><img width="34" height="34" alt="" src="/blog/assets/logo.svg"><span>Xuanyu Chu&#39;s Blog</span></a>
+      <nav aria-label="常用工具" class="tools">
+        <button class="search" id="open-search" aria-label="搜索文章" aria-haspopup="dialog"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <a class="icon github" aria-label="GitHub" title="GitHub" href="https://github.com/chuxuanyu07" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-github" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a>
+        <button class="icon" id="theme" aria-label="切换到浅色模式"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      </nav>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div id="overlay" hidden></div>
+  <div class="frame workspace">
+    <aside id="sidebar" aria-label="侧边栏">
+      <div class="side-inner">
+        <div class="side-heading">
+          <h2>本文目录</h2>
+          
+          <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        
+          <nav class="outline" aria-label="本文目录">
+            <a href="#main" class="here">【题解】Luogu-P2672<span class="mix-gap"> </span>推销员</a>
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E8%B2%8C%E4%BC%BC%E8%BF%99%E9%A2%98%E4%BB%A3%E7%A0%81%E5%8F%AF%E4%BB%A5%E5%BE%88%E7%9F%AD%E6%AC%B8"><span class="toc-text">貌似这题代码可以很短欸</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E4%BD%86%E6%98%AF%E6%88%91%E8%87%AA%E4%BD%9C%E5%AD%BD%E5%86%99%E7%BA%BF%E6%AE%B5%E6%A0%91"><span class="toc-text">但是我自作孽写线段树</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E9%A2%98%E7%9B%AE%E9%93%BE%E6%8E%A5-p2672-%E6%8E%A8%E9%94%80%E5%91%98-https-www-luogu-com-cn-problem-p2672"><span class="toc-text">题目链接：P2672<span class="mix-gap"> </span>推销员</span></a></li></ol></li></ol>
+          </nav>
+        
+        <nav class="more" aria-label="其他链接">
+          <a class="row" data-filter="archive" href="/blog/#archive"><svg aria-hidden="true" class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg>时间归档</a>
+          <a class="row" href="/" target="_blank" rel="noopener"><svg aria-hidden="true" class="lucide lucide-history" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg>旧版博客<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </nav>
+      </div>
+      <div class="signature">© 2026 Xuanyu Chu</div>
+    </aside>
+    <main id="main" tabindex="-1">
+<article class="post">
+  <header>
+    <a href="/blog/" class="back"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>返回文章列表</a>
+    <h1>【题解】Luogu-P2672<span class="mix-gap"> </span>推销员</h1>
+    <div class="meta">
+  <time datetime="2019-06-28"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>2019-06-28</time>
+  <a href="/blog/#topic=%E9%A2%98%E8%A7%A3" data-category="题解"><svg aria-hidden="true" class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> </svg><span>题解</span></a>
+  <span><svg aria-hidden="true" class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16.5 12" /> </svg><span>9<span class="mix-gap"> </span>分钟阅读</span></span>
+</div>
+
+  </header>
+  <div class="prose"><h2 id="s-貌似这题代码可以很短欸">貌似这题代码可以很短欸</h2>
+<h2 id="s-但是我自作孽写线段树">但是我自作孽写线段树</h2>
+<h3 id="s-题目链接-p2672-推销员-https-www-luogu-com-cn-problem-p2672">题目链接：<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P2672">P2672<span class="mix-gap"> </span>推销员</a></h3>
+<p>不过为什么会写线段树呢，<s>其实是因为我看了标签</s>。</p>
+<p>申明：本题解较适合喜欢使用数据结构的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mi>I</mi><mi>e</mi><mi>r</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">OIers</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span><span class="mord mathnormal">s</span></span></span></span></eq>，并且码量较其他方法来说比较大</p>
+<hr>
+<p>进入正题</p>
+<p>可以证明每一次选择都基于上一次的选择，这个结论已经有巨佬详细地证明了，这里就不再详细说明了 <s>或者说是我不会</s></p>
+<p>这道题我选择倒过来做，大致思路：</p>
+<ol>
+<li>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq><span class="mix-gap"> </span>值是从小到大排好序的（所以下文中下标更大即意味着<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq><span class="mix-gap"> </span>值更大），可以不用管。</p>
+</li>
+<li>
+<p>当每一个用户的家都需要去的时候，也就是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">X = N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></eq><span class="mix-gap"> </span>时，答案显然是所有<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq><span class="mix-gap"> </span>值的和加上<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>m</mi><mi>a</mi><mi>x</mi><mo>∗</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">Smax * 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∗</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></eq>。又因为<em>每一次的选择都基于上一次</em>，也就是<em>每一次选择都可以推导出上一次选择</em>。</p>
+</li>
+<li>
+<p>我们在求每一个状态的时候，关注的只有目前<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq><span class="mix-gap"> </span>值的和、目前选择的点中<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq><span class="mix-gap"> </span>的最大值 以及 当<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq><span class="mix-gap"> </span>最大时点的下标。又因为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq><span class="mix-gap"> </span>值的和可以由上一个答案与目前选择的点得到，所以可以不维护。</p>
+</li>
+</ol>
+<p>那么，我们只需要逐步删除选中的点，并保证局部最优。这个答案一定就是所求。</p>
+<hr>
+<p>以下用<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></eq>、<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>表示 目前选中的点中下标最小的点的下标 和 目前选中的点中下标最大的点的下标（因此<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></eq>，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>之间有可能会有没有选中的点），<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>i</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">dis</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">i</span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>表示<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>点的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq><span class="mix-gap"> </span>值的两倍（即来回距离）</p>
+<p>这样的话，对于每一个状态，我们都有两种选择来指向两个不同的上一状态，在中间取最优值：</p>
+<ol>
+<li>
+<p>删除<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></eq> ~ <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>中<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq><span class="mix-gap"> </span>值最小的点<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></eq>，这样会尽量让答案更大，此时答案只需减去<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">A_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq><span class="mix-gap"> </span>即可</p>
+</li>
+<li>
+<p>删除<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq>，这会导致右端点的变化（左移），因此<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>i</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">dis</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">i</span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>也会发生改变，同时，答案会减去<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">A_r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq></p>
+</li>
+</ol>
+<p>最后两个方案的答案取<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">max</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ma</span><span class="mord mathnormal">x</span></span></span></span></eq><span class="mix-gap"> </span>并且更新状态即可。</p>
+<hr>
+<p>所以我们的线段树用在哪里呢。。。<s>终于讲到正题了</s></p>
+<p>在方案<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>中，我们好像要求<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></eq> ~ <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>中<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq><span class="mix-gap"> </span>的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">min</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">min</span></span></span></span></eq><span class="mix-gap"> </span>值和它的下标？</p>
+<h4 id="s-线段树">线段树！</h4>
+<p>是的，线段树就用在这里 <s>也只用在这里</s></p>
+<p>所以我们的线段树就只需要维护区间最小值和区间最小值下标即可，加一个单点修改</p>
+<p>但是当有两个点的值均为区间最小，那我们的下标应该取哪一个呢？</p>
+<p>显然是下标更小的那一个，因为这样可以使留下来的点的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span></eq><span class="mix-gap"> </span>更大，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>i</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">dis</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">i</span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>更大</p>
+<p>而删除一个点之后，我们应该把其<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></eq><span class="mix-gap"> </span>值变成<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>N</mi><mi>F</mi></mrow><annotation encoding="application/x-tex">INF</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span></span></span></span></eq>，这样就不会取到了。但这个操作只需要在方案<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>更优的时候进行，因为在方案<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></eq><span class="mix-gap"> </span>中，我们向左更新了<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>的值，又所有的线段树操作都会在<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span></eq> ~ <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>中进行，所以根本就不会再得到之前的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>点了</p>
+<hr>
+<p>而当我们选择了方案<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>，删除<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>后，哪个点来“接替” <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>的位置呢？显然不能是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></eq><span class="mix-gap"> </span>上一个点，因为它或许没有被选中，如果选中它，则违背了题目中 “不走多余的路的前提”</p>
+<p>所以我们还需要维护选中的点中每一个点的前一个点 <s>绕口令</s></p>
+<h4 id="s-链表">链表！</h4>
+<p>维护每个点的上一个节点即可</p>
+<hr>
+<p>好的问题解决了 <s>看起来很简单的样子</s></p>
+<p>还是分几个部分讲解好了</p>
+<hr>
+<p>变量声明</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">define</span> pii pair&lt;int,int&gt;<span class="hljs-comment">//这里用pair来存区间min值和min值下标</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1e5</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1e9</span>;
+
+<span class="hljs-type">int</span> n,pre[MAXN],nxt[MAXN];<span class="hljs-comment">//pre、nxt：链表</span>
+<span class="hljs-type">int</span> seg[MAXN &lt;&lt; <span class="hljs-number">2</span>],p[MAXN &lt;&lt; <span class="hljs-number">2</span>];<span class="hljs-comment">//seg：线段树区间min，p：线段树区间min下标</span>
+<span class="hljs-type">int</span> ans[MAXN],l,r;<span class="hljs-comment">//ans：x为不同数值时的答案数组</span>
+</code></pre>
+<p>还有一个结构体</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">house</span> {
+    <span class="hljs-type">int</span> a,s;
+    <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &lt; (<span class="hljs-type">const</span> house &amp;b) <span class="hljs-type">const</span> {<span class="hljs-keyword">return</span> a &lt; b.a;}
+} node[MAXN];
+</code></pre>
+<p>跟题目中的一样</p>
+<hr>
+<p>链表</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Delete</span><span class="hljs-params">(<span class="hljs-type">int</span> pos)</span> </span>{
+    pre[nxt[pos]] = pre[pos];
+    nxt[pre[pos]] = nxt[pos];
+}<span class="hljs-comment">//这是一个极其简单的删除节点函数。。。</span>
+</code></pre>
+<p>没啥讲的</p>
+<hr>
+<p>线段树</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">define</span> l ll<span class="hljs-comment">//懒得换变量名了，就define一下</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> r rr<span class="hljs-comment">//到时候会undef</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pushup</span><span class="hljs-params">(<span class="hljs-type">int</span> root)</span> </span>{<span class="hljs-comment">//更新</span>
+    <span class="hljs-keyword">if</span>(seg[root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>] &lt; seg[root &lt;&lt; <span class="hljs-number">1</span>]) {<span class="hljs-comment">//如果右子树更优</span>
+        seg[root] = seg[root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>];<span class="hljs-comment">//只能存右子树的答案了</span>
+        p[root] = p[root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>];
+    } <span class="hljs-keyword">else</span> {
+        seg[root] = seg[root &lt;&lt; <span class="hljs-number">1</span>];<span class="hljs-comment">//否则存左子树，这样可以让下标尽量小</span>
+        p[root] = p[root &lt;&lt; <span class="hljs-number">1</span>];
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> root,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span> </span>{<span class="hljs-comment">//简单的建树</span>
+    <span class="hljs-keyword">if</span>(l == r) {
+        seg[root] = node[l].a;
+        p[root] = l;
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">build</span>(root &lt;&lt; <span class="hljs-number">1</span>,l,mid);
+    <span class="hljs-built_in">build</span>(root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>,mid + <span class="hljs-number">1</span>,r);
+    <span class="hljs-built_in">pushup</span>(root);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> root,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> pos,<span class="hljs-type">int</span> val)</span> </span>{<span class="hljs-comment">//简单的更新</span>
+    <span class="hljs-keyword">if</span>(l == r &amp;&amp; l == pos) {
+        seg[root] = val;
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span>(pos &lt;= mid) <span class="hljs-built_in">update</span>(root &lt;&lt; <span class="hljs-number">1</span>,l,mid,pos,val);
+    <span class="hljs-keyword">else</span> <span class="hljs-built_in">update</span>(root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>,mid + <span class="hljs-number">1</span>,r,pos,val);
+    <span class="hljs-built_in">pushup</span>(root);
+}
+
+<span class="hljs-function">pii <span class="hljs-title">getmin</span><span class="hljs-params">(pii &amp;a,pii b)</span> </span>{<span class="hljs-comment">//类似于min函数，用来找两个pii中最小值较小的那个（即当前的返回值）</span>
+    <span class="hljs-keyword">if</span>(b.first &lt; a.first) <span class="hljs-built_in">swap</span>(a,b);
+}
+
+<span class="hljs-function">pii <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> root,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> L,<span class="hljs-type">int</span> R)</span> </span>{
+    <span class="hljs-keyword">if</span>(L &lt;= l &amp;&amp; r &lt;= R) <span class="hljs-keyword">return</span> <span class="hljs-built_in">make_pair</span>(seg[root],p[root]);
+    <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+    pii res = <span class="hljs-built_in">make_pair</span>(INF,INF);
+    <span class="hljs-keyword">if</span>(L &lt;= mid) <span class="hljs-built_in">getmin</span>(res,<span class="hljs-built_in">query</span>(root &lt;&lt; <span class="hljs-number">1</span>,l,mid,L,R));<span class="hljs-comment">//这里用到了getmin，可以自己研究一下</span>
+    <span class="hljs-keyword">if</span>(R &gt; mid) <span class="hljs-built_in">getmin</span>(res,<span class="hljs-built_in">query</span>(root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>,mid + <span class="hljs-number">1</span>,r,L,R));
+    <span class="hljs-keyword">return</span> res;
+}
+
+<span class="hljs-meta">#<span class="hljs-keyword">undef</span> l</span>
+<span class="hljs-meta">#<span class="hljs-keyword">undef</span> r<span class="hljs-comment">//说了会undef</span></span>
+</code></pre>
+<hr>
+<p>主函数</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-number">0</span>);<span class="hljs-comment">//优化</span>
+    cin &gt;&gt; n;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+        cin &gt;&gt; node[i].s;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i) {
+        cin &gt;&gt; node[i].a;
+        pre[i] = i - <span class="hljs-number">1</span>;
+        nxt[i] = i + <span class="hljs-number">1</span>;<span class="hljs-comment">//链表初始化</span>
+        ans[n] += node[i].a;<span class="hljs-comment">//最终答案</span>
+    }
+    <span class="hljs-built_in">build</span>(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,n);<span class="hljs-comment">//建树</span>
+    l = <span class="hljs-number">1</span>,r = n;<span class="hljs-comment">//左右端点（实际只有 r 有用）</span>
+    ans[n] += node[r].s * <span class="hljs-number">2</span>;<span class="hljs-comment">//答案要加上dis</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = n - <span class="hljs-number">1</span>;i &gt;= <span class="hljs-number">1</span>; --i) {<span class="hljs-comment">//倒推答案</span>
+        pii tmp = <span class="hljs-built_in">query</span>(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,n,l,r - <span class="hljs-number">1</span>);<span class="hljs-comment">//方案1 中用线段树</span>
+        <span class="hljs-type">int</span> ans1 = ans[i + <span class="hljs-number">1</span>] - tmp.first;<span class="hljs-comment">//方案1</span>
+        <span class="hljs-type">int</span> ans2 = ans[i + <span class="hljs-number">1</span>] - node[r].a - node[r].s * <span class="hljs-number">2</span> + node[pre[r]].s * <span class="hljs-number">2</span>;<span class="hljs-comment">//方案2，也就是减去 r 的s*2和a，再加上新r的s*2</span>
+        <span class="hljs-keyword">if</span>(ans1 &lt; ans2) {<span class="hljs-comment">//如果方案1更优</span>
+            <span class="hljs-type">int</span> ss = r;
+            r = pre[r]; <span class="hljs-built_in">Delete</span>(ss);<span class="hljs-comment">//删除右端点，更新右端点</span>
+            ans[i] = ans2;<span class="hljs-comment">//更新答案</span>
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-built_in">Delete</span>(tmp.second);<span class="hljs-comment">//删除当前下标</span>
+            <span class="hljs-built_in">update</span>(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,n,tmp.second,INF);<span class="hljs-comment">//更新，把当前A变成INF</span>
+            ans[i] = ans1; <span class="hljs-comment">//更新答案</span>
+        }
+    }
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+        cout &lt;&lt; ans[i] &lt;&lt; endl;<span class="hljs-comment">//输出</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<span class="hljs-comment">//华丽丽地结束</span>
+} 
+</code></pre>
+<hr>
+<p>最后附上完整代码</p>
+<pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pii pair&lt;int,int&gt;<span class="hljs-comment">//这里用pair来存区间min值和min值下标</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1e5</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1e9</span>;
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">house</span> {
+    <span class="hljs-type">int</span> a,s;
+    <span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &lt; (<span class="hljs-type">const</span> house &amp;b) <span class="hljs-type">const</span> {<span class="hljs-keyword">return</span> a &lt; b.a;}
+} node[MAXN];
+
+<span class="hljs-type">int</span> n,pre[MAXN],nxt[MAXN];<span class="hljs-comment">//pre、nxt：链表</span>
+<span class="hljs-type">int</span> seg[MAXN &lt;&lt; <span class="hljs-number">2</span>],p[MAXN &lt;&lt; <span class="hljs-number">2</span>];<span class="hljs-comment">//seg：线段树区间min，p：线段树区间min下标</span>
+<span class="hljs-type">int</span> ans[MAXN],l,r;<span class="hljs-comment">//ans：x为不同数值时的答案数组</span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> l ll<span class="hljs-comment">//懒得换变量名了，就define一下</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> r rr<span class="hljs-comment">//到时候会undef</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pushup</span><span class="hljs-params">(<span class="hljs-type">int</span> root)</span> </span>{<span class="hljs-comment">//更新</span>
+    <span class="hljs-keyword">if</span>(seg[root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>] &lt; seg[root &lt;&lt; <span class="hljs-number">1</span>]) {<span class="hljs-comment">//如果右子树更优</span>
+        seg[root] = seg[root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>];<span class="hljs-comment">//只能存右子树的答案了</span>
+        p[root] = p[root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>];
+    } <span class="hljs-keyword">else</span> {
+        seg[root] = seg[root &lt;&lt; <span class="hljs-number">1</span>];<span class="hljs-comment">//否则存左子树，这样可以让下标尽量小</span>
+        p[root] = p[root &lt;&lt; <span class="hljs-number">1</span>];
+    }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> root,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span> </span>{<span class="hljs-comment">//简单的建树</span>
+    <span class="hljs-keyword">if</span>(l == r) {
+        seg[root] = node[l].a;
+        p[root] = l;
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+    <span class="hljs-built_in">build</span>(root &lt;&lt; <span class="hljs-number">1</span>,l,mid);
+    <span class="hljs-built_in">build</span>(root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>,mid + <span class="hljs-number">1</span>,r);
+    <span class="hljs-built_in">pushup</span>(root);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> root,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> pos,<span class="hljs-type">int</span> val)</span> </span>{<span class="hljs-comment">//简单的更新</span>
+    <span class="hljs-keyword">if</span>(l == r &amp;&amp; l == pos) {
+        seg[root] = val;
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">if</span>(pos &lt;= mid) <span class="hljs-built_in">update</span>(root &lt;&lt; <span class="hljs-number">1</span>,l,mid,pos,val);
+    <span class="hljs-keyword">else</span> <span class="hljs-built_in">update</span>(root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>,mid + <span class="hljs-number">1</span>,r,pos,val);
+    <span class="hljs-built_in">pushup</span>(root);
+}
+
+<span class="hljs-function">pii <span class="hljs-title">getmin</span><span class="hljs-params">(pii &amp;a,pii b)</span> </span>{<span class="hljs-comment">//类似于min函数，用来找两个pii中最小值较小的那个（即当前的返回值）</span>
+    <span class="hljs-keyword">if</span>(b.first &lt; a.first) <span class="hljs-built_in">swap</span>(a,b);
+}
+
+<span class="hljs-function">pii <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> root,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> L,<span class="hljs-type">int</span> R)</span> </span>{
+    <span class="hljs-keyword">if</span>(L &lt;= l &amp;&amp; r &lt;= R) <span class="hljs-keyword">return</span> <span class="hljs-built_in">make_pair</span>(seg[root],p[root]);
+    <span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+    pii res = <span class="hljs-built_in">make_pair</span>(INF,INF);
+    <span class="hljs-keyword">if</span>(L &lt;= mid) <span class="hljs-built_in">getmin</span>(res,<span class="hljs-built_in">query</span>(root &lt;&lt; <span class="hljs-number">1</span>,l,mid,L,R));<span class="hljs-comment">//这里用到了getmin，可以自己研究一下</span>
+    <span class="hljs-keyword">if</span>(R &gt; mid) <span class="hljs-built_in">getmin</span>(res,<span class="hljs-built_in">query</span>(root &lt;&lt; <span class="hljs-number">1</span> | <span class="hljs-number">1</span>,mid + <span class="hljs-number">1</span>,r,L,R));
+    <span class="hljs-keyword">return</span> res;
+}
+
+<span class="hljs-meta">#<span class="hljs-keyword">undef</span> l</span>
+<span class="hljs-meta">#<span class="hljs-keyword">undef</span> r<span class="hljs-comment">//说了会undef</span></span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Delete</span><span class="hljs-params">(<span class="hljs-type">int</span> pos)</span> </span>{
+    pre[nxt[pos]] = pre[pos];
+    nxt[pre[pos]] = nxt[pos];
+}<span class="hljs-comment">//这是一个极其简单的删除节点函数。。。</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-number">0</span>);<span class="hljs-comment">//优化</span>
+    cin &gt;&gt; n;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+        cin &gt;&gt; node[i].s;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i) {
+        cin &gt;&gt; node[i].a;
+        pre[i] = i - <span class="hljs-number">1</span>;
+        nxt[i] = i + <span class="hljs-number">1</span>;<span class="hljs-comment">//链表初始化</span>
+        ans[n] += node[i].a;<span class="hljs-comment">//最终答案</span>
+    }
+    <span class="hljs-built_in">build</span>(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,n);<span class="hljs-comment">//建树</span>
+    l = <span class="hljs-number">1</span>,r = n;<span class="hljs-comment">//左右端点（实际只有 r 有用）</span>
+    ans[n] += node[r].s * <span class="hljs-number">2</span>;<span class="hljs-comment">//答案要加上dis</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = n - <span class="hljs-number">1</span>;i &gt;= <span class="hljs-number">1</span>; --i) {<span class="hljs-comment">//倒推答案</span>
+        pii tmp = <span class="hljs-built_in">query</span>(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,n,l,r - <span class="hljs-number">1</span>);<span class="hljs-comment">//方案1 中用线段树</span>
+        <span class="hljs-type">int</span> ans1 = ans[i + <span class="hljs-number">1</span>] - tmp.first;<span class="hljs-comment">//方案1</span>
+        <span class="hljs-type">int</span> ans2 = ans[i + <span class="hljs-number">1</span>] - node[r].a - node[r].s * <span class="hljs-number">2</span> + node[pre[r]].s * <span class="hljs-number">2</span>;<span class="hljs-comment">//方案2，也就是减去 r 的s*2和a，再加上新r的s*2</span>
+        <span class="hljs-keyword">if</span>(ans1 &lt; ans2) {<span class="hljs-comment">//如果方案1更优</span>
+            <span class="hljs-type">int</span> ss = r;
+            r = pre[r]; <span class="hljs-built_in">Delete</span>(ss);<span class="hljs-comment">//删除右端点，更新右端点</span>
+            ans[i] = ans2;<span class="hljs-comment">//更新答案</span>
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-built_in">Delete</span>(tmp.second);<span class="hljs-comment">//删除当前下标</span>
+            <span class="hljs-built_in">update</span>(<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,n,tmp.second,INF);<span class="hljs-comment">//更新，把当前A变成INF</span>
+            ans[i] = ans1; <span class="hljs-comment">//更新答案</span>
+        }
+    }
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+        cout &lt;&lt; ans[i] &lt;&lt; endl;<span class="hljs-comment">//输出</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<span class="hljs-comment">//华丽丽地结束</span>
+} 
+</code></pre>
+<p>其实用线段树也蛮有趣的，大家可以试试鸭</p>
+<p>初二的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mi>I</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">OIer</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span></span></span></span></eq>，请多关照</p>
+</div>
+  <div class="tags">
+  <a href="/blog/#tag=dp"><span>#</span>dp</a><a href="/blog/#tag=%E7%BA%BF%E6%AE%B5%E6%A0%91"><span>#</span>线段树</a>
+</div>
+
+  <nav class="adjacent" aria-label="相邻文章">
+    <a href="/blog/csp-s-2019/"><small>← 上一篇</small>【游记】CSP-S 2019<span class="mix-gap"> </span>滚粗记</a>
+    <a class="next" href="/blog/archive-6/"><small>下一篇 →</small>【题解】Luogu-P4180<span class="mix-gap"> </span>严格次小生成树</a>
+  </nav>
+</article>
+</main>
+  </div>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="input-row"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input type="search" placeholder="搜索标题、标签和正文…" aria-label="搜索关键词" autocomplete="off"><button class="icon" id="close-search" aria-label="关闭搜索"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <button id="to-top" class="icon" hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+</body>
+</html>

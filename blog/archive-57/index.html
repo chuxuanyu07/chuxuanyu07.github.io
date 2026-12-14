@@ -1,0 +1,163 @@
+
+<!doctype html>
+<html lang="zh-CN" data-root="/blog/" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOIP2020考前瞎扯 · Xuanyu Chu&#39;s Blog</title>
+  <meta name="description" content="突然想到马上联赛了，把这么多场模拟赛用到的一些 tricks 都写下来。">
+  
+  <meta name="author" content="Xuanyu Chu">
+  <link rel="canonical" href="https://chuxuanyu07.github.io/blog/archive-57/">
+  <link rel="icon" href="/blog/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
+  <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/blog/assets/katex.css">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <script defer src="/blog/assets/spacing.js"></script>
+  <script defer src="/blog/assets/main.js?v=5"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="frame bar">
+      <button class="icon mobile" id="open-nav" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+      <a class="brand" href="/blog/"><img width="34" height="34" alt="" src="/blog/assets/logo.svg"><span>Xuanyu Chu&#39;s Blog</span></a>
+      <nav aria-label="常用工具" class="tools">
+        <button class="search" id="open-search" aria-label="搜索文章" aria-haspopup="dialog"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <a class="icon github" aria-label="GitHub" title="GitHub" href="https://github.com/chuxuanyu07" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-github" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a>
+        <button class="icon" id="theme" aria-label="切换到浅色模式"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      </nav>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div id="overlay" hidden></div>
+  <div class="frame workspace">
+    <aside id="sidebar" aria-label="侧边栏">
+      <div class="side-inner">
+        <div class="side-heading">
+          <h2>本文目录</h2>
+          
+          <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        
+          <nav class="outline" aria-label="本文目录">
+            <a href="#main" class="here">NOIP2020<span class="mix-gap"> </span>考前瞎扯</a>
+            
+          </nav>
+        
+        <nav class="more" aria-label="其他链接">
+          <a class="row" data-filter="archive" href="/blog/#archive"><svg aria-hidden="true" class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg>时间归档</a>
+          <a class="row" href="/" target="_blank" rel="noopener"><svg aria-hidden="true" class="lucide lucide-history" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg>旧版博客<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </nav>
+      </div>
+      <div class="signature">© 2026 Xuanyu Chu</div>
+    </aside>
+    <main id="main" tabindex="-1">
+<article class="post">
+  <header>
+    <a href="/blog/" class="back"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>返回文章列表</a>
+    <h1>NOIP2020<span class="mix-gap"> </span>考前瞎扯</h1>
+    <div class="meta">
+  <time datetime="2020-12-04"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>2020-12-04</time>
+  <a href="/blog/#topic=%E9%9A%8F%E7%AC%94" data-category="随笔"><svg aria-hidden="true" class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> </svg><span>随笔</span></a>
+  <span><svg aria-hidden="true" class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16.5 12" /> </svg><span>7<span class="mix-gap"> </span>分钟阅读</span></span>
+</div>
+
+  </header>
+  <div class="prose"><p>突然想到马上联赛了，把这么多场模拟赛用到的一些<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>tricks</mtext></mrow><annotation encoding="application/x-tex">\text{tricks}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">tricks</span></span></span></span></span></eq><span class="mix-gap"> </span>都写下来。</p>
+<h4 id="s-关于-text-dp">关于<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq></h4>
+<ul>
+<li>
+<p>计数类<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>可能会由于前面的决策而使当前位置的决策方案数不同，例如前面选择了多少数字会影响该点可以选择多少种数字。当在某一个状态下可以更新的数字有限制的时候，可以考虑通过排序等方法，先将某一个状态可选择的点转化为连续一段的形式（例如一个前缀），然后在<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>数组中记录一维：当前已经选择多少个点，由于这些点在前面的状态中合法，则在当前点依然合法，则我们实际上没有关心前面的状态中具体选择了谁，也不去关心当前状态选择了谁，而只是得到一个方案数，因为无论选择了谁，在接下来的状态中他们都是等价的。</p>
+</li>
+<li>
+<p>在计算所有状态的贡献和的时候，可以考虑转化为计算每一个单点的贡献，这一点在计数类<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>中尤其常见。具体地，我们在考虑一个点的贡献时，仅考虑所有会对当前点的贡献产生影响的位置，剩下的都可以随意，从而试图得到更优的解法。实际上，提前计算贡献也可以算作这一种方法。</p>
+</li>
+<li>
+<p>当写出转移方程之后，若没有可行的优化方案，不妨考虑一下<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>柿子的一些关系。例如<span class="mix-gap"> </span><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P5664"><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>Emiya</mtext></mrow><annotation encoding="application/x-tex">\text{Emiya}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">Emiya</span></span></span></span></span></eq><span class="mix-gap"> </span>家今天的饭</a> 中，只关心两种食物的个数差，从而直接降低了复杂度。再例如某一些题目，一个状态可以看做另外一个状态的超集，若这个超集与其子集的前驱状态个数差很小，不妨直接从其子集转移，再加上多出来的一部分前驱状态的贡献。</p>
+</li>
+<li>
+<p>树形<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>中若考虑与根联通的联通块的情形，直接树形背包可能无法直接获得优秀的复杂度，这时候可以考虑使用 <s>远古</s> 较为常见的优化形式：将该点的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>值直接继承给儿子，在递归遍历完子树之后，再将<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>值合并上来。</p>
+</li>
+<li>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>状态的设置很大程度影响复杂度。考虑若转化<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>的状态，是否可以获得更好的复杂度。例如对于区间<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq>，是否可以将状态设置为与区间长度相关，而不是区间左右端点。状压<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>是否可以通过删除压缩状态中的无用部分，来进行时空优化。</p>
+</li>
+<li>
+<p>考虑循环顺序对答案的影响。例如背包类<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>中，循环顺序会很大程度地影响答案的正确性。再例如一些关于前缀/后缀<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo separator="true">,</mo><mi>min</mi><mo>⁡</mo><mo separator="true">,</mo><mtext>sum</mtext></mrow><annotation encoding="application/x-tex">\max,\min,\text{sum}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mop">max</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">min</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">sum</span></span></span></span></span></eq><span class="mix-gap"> </span>的题目，是否可以通过调整循环顺序从而直接获取已经得到的状态。</p>
+</li>
+<li>
+<p>对于一些转移有限制的，可以通过单调队列/斜率优化来进行优化的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq>，可以考虑是否能通过将状态按照模意义分组等方式进行划分，当转移时就直接去对应的地方寻找转移。</p>
+</li>
+<li>
+<p>对于包含&quot;恰好&quot;等字眼的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq>，考虑是否能够转化为求钦定，然后二项式反演回来。</p>
+</li>
+</ul>
+<h4 id="s-关于数据结构">关于数据结构</h4>
+<blockquote>
+<p>首先一点，有一些题一眼上去很像数据结构或某一个特定算法，但是一定要仔细斟酌，考虑是否真的是可以通过数据结构来维护的东西。如果没有想到数据结构的做法，应该跳出这个思想去思考<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>等方法，或者考虑是否有转化模型的方法。</p>
+</blockquote>
+<ul>
+<li>
+<p>联赛几乎不会考主席树、莫队、线段树合并、树链剖分及以上难度的任何数据结构 <s>虽然他们都不难</s>，但是如果有足够的部分分算法，也应该去写一写。</p>
+</li>
+<li>
+<p>对于纯粹的数据结构题，首先应该考虑使用常数小、码量小的算法，例如能用树状数组就不用线段树，平衡树能不打就不打......</p>
+</li>
+<li>
+<p>对于一些较为难以维护的信息，可以考虑使用另外的数据结构进行该信息的求解，然后再挂在主要的数据结构上，从而至少保证<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>n</mi><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(n\log^2n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1484em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8984em;"><span style="top:-3.1473em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></eq><span class="mix-gap"> </span>的复杂度。例如可以使用主席树维护静态的区间信息，然后当对线段树某一个点进行查询的时候，碰到叶子就去主席树上查询等。</p>
+</li>
+<li>
+<p>部分题目可能难以在线维护，例如扫描线或一些奇怪的区间问题。这类问题的一般规律是维度可能较高，或限制较紧。这时候应该考虑离线下来，通过排序等方法消除一些限制，然后再进行求解。这类问题不一定是莫队等算法，但是离线排序求解的思想需要牢记。</p>
+</li>
+<li>
+<p>离线可以莫队但是强制在线的题，可以考虑分块。分块的时候，有很多看似十分暴力的思想实际上复杂度是正确的，所以要敢于往这方面想。</p>
+</li>
+<li>
+<p>对于维护方案数总和一类的区间问题，可以考虑在右端点右移的过程中，左端点的变化情况。</p>
+</li>
+</ul>
+<h5 id="s-关于线段树的一些想法">关于线段树的一些想法：</h5>
+<p>线段树具有十分强的拓展性，可以维护很多类型的信息。序列的值、值域、时间等都可以用线段树维护。</p>
+<p>当维护的信息关心序列中区间的限制，则只能维护序列下标上的值，若除了关心区间，还关心值域，则需要主席树。</p>
+<p>若在进行一些转化之后，发现只关心权值的关系了，则可以考虑权值线段树，权值线段树可以考虑离散化，或者直接动态开点。</p>
+<p>时间线段树一般用于线段树分治，用于处理在某一个时间区间内，一些操作有作用的题目。当然这个时间不一定真的是维护时间戳，而是一类类似在某区间可以使得某操作合法的信息。例如一次考试的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>minmax</mtext></mrow><annotation encoding="application/x-tex">\text{minmax}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord text"><span class="mord">minmax</span></span></span></span></span></eq><span class="mix-gap"> </span>一题可以认为是把边权值看做时间，然后线段树分治。</p>
+<p>维护前缀<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\max</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mop">max</span></span></span></span></eq><span class="mix-gap"> </span>之类的一些更为复杂的内容，若是见过确实可以通过线段树维护的，则可以写。否则优先思考一些其他的方向，毕竟线段树的妙用还是比较难想的。在这一类问题中，是否可以使用线段树维护，关键在于信息是否有可加性，还有在两个区间合并的时候应该如何维护两个区间之间的信息对答案的影响，同时保证正确的复杂度。</p>
+<h4 id="s-关于贪心">关于贪心</h4>
+<blockquote>
+<p>这东西太神了......能写多少写多少吧。</p>
+</blockquote>
+<ul>
+<li>
+<p>对于制定排序方案的贪心，可以考虑邻项交换，推推柿子看怎样可以使排序更优。</p>
+</li>
+<li>
+<p>树上的贪心 <s>随缘吧</s>，较为套路的一种是考虑将一条路径的贡献丢在其<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>lca</mtext></mrow><annotation encoding="application/x-tex">\text{lca}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">lca</span></span></span></span></span></eq><span class="mix-gap"> </span>上，然后尽量考虑使得<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>lca</mtext></mrow><annotation encoding="application/x-tex">\text{lca}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">lca</span></span></span></span></span></eq><span class="mix-gap"> </span>满足一些限制。</p>
+</li>
+<li>
+<p>很多题目中第一步就是一些比较贪心的想法，不见得一定是一整道题都考贪心，而只是说很多都运用贪心思想。</p>
+</li>
+</ul>
+<h4 id="s-关于数学">关于数学</h4>
+<blockquote>
+<p>联赛考数学应该不会难，最多是个小学数学题或者什么<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>ExGcd</mtext></mrow><annotation encoding="application/x-tex">\text{ExGcd}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">ExGcd</span></span></span></span></span></eq>（<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>flag</mtext><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{flag}\times 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">flag</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>）。</p>
+</blockquote>
+</div>
+  <div class="tags">
+  
+</div>
+
+  <nav class="adjacent" aria-label="相邻文章">
+    <a href="/blog/archive-60/"><small>← 上一篇</small>【题解】[USACO20DEC] Sleeping Cows P</a>
+    <a class="next" href="/blog/csp-s-2020-solutions/"><small>下一篇 →</small>【解题报告】CSP-S 2020</a>
+  </nav>
+</article>
+</main>
+  </div>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="input-row"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input type="search" placeholder="搜索标题、标签和正文…" aria-label="搜索关键词" autocomplete="off"><button class="icon" id="close-search" aria-label="关闭搜索"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <button id="to-top" class="icon" hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+</body>
+</html>

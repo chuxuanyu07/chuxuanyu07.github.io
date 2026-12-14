@@ -1,0 +1,566 @@
+
+<!doctype html>
+<html lang="zh-CN" data-root="/blog/" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【解题报告】CSP-S 2020 · Xuanyu Chu&#39;s Blog</title>
+  <meta name="description" content="CSP-S 2020 四道题的解题思路与 C++ 代码，包括儒略日、动物园、函数调用和贪吃蛇。">
+  
+  <meta name="author" content="Xuanyu Chu">
+  <link rel="canonical" href="https://chuxuanyu07.github.io/blog/csp-s-2020-solutions/">
+  <link rel="icon" href="/blog/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
+  <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/blog/assets/katex.css">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <script defer src="/blog/assets/spacing.js"></script>
+  <script defer src="/blog/assets/main.js?v=5"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="frame bar">
+      <button class="icon mobile" id="open-nav" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+      <a class="brand" href="/blog/"><img width="34" height="34" alt="" src="/blog/assets/logo.svg"><span>Xuanyu Chu&#39;s Blog</span></a>
+      <nav aria-label="常用工具" class="tools">
+        <button class="search" id="open-search" aria-label="搜索文章" aria-haspopup="dialog"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <a class="icon github" aria-label="GitHub" title="GitHub" href="https://github.com/chuxuanyu07" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-github" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a>
+        <button class="icon" id="theme" aria-label="切换到浅色模式"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      </nav>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div id="overlay" hidden></div>
+  <div class="frame workspace">
+    <aside id="sidebar" aria-label="侧边栏">
+      <div class="side-inner">
+        <div class="side-heading">
+          <h2>本文目录</h2>
+          
+          <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        
+          <nav class="outline" aria-label="本文目录">
+            <a href="#main" class="here">【解题报告】CSP-S 2020</a>
+            <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-julian-https-www-luogu-com-cn-problem-p7075"><span class="toc-text">julian</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-zoo-https-www-luogu-com-cn-problem-p7076"><span class="toc-text">zoo</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-call-https-www-luogu-com-cn-problem-p7077"><span class="toc-text">call</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-snakes-https-www-luogu-com-cn-problem-p7078"><span class="toc-text">snakes</span></a></li></ol>
+          </nav>
+        
+        <nav class="more" aria-label="其他链接">
+          <a class="row" data-filter="archive" href="/blog/#archive"><svg aria-hidden="true" class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg>时间归档</a>
+          <a class="row" href="/" target="_blank" rel="noopener"><svg aria-hidden="true" class="lucide lucide-history" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg>旧版博客<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </nav>
+      </div>
+      <div class="signature">© 2026 Xuanyu Chu</div>
+    </aside>
+    <main id="main" tabindex="-1">
+<article class="post">
+  <header>
+    <a href="/blog/" class="back"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>返回文章列表</a>
+    <h1>【解题报告】CSP-S 2020</h1>
+    <div class="meta">
+  <time datetime="2020-11-09"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>2020-11-09</time>
+  <a href="/blog/#topic=%E4%BF%A1%E6%81%AF%E5%AD%A6%E7%AB%9E%E8%B5%9B" data-category="信息学竞赛"><svg aria-hidden="true" class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> </svg><span>信息学竞赛</span></a>
+  <span><svg aria-hidden="true" class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16.5 12" /> </svg><span>10<span class="mix-gap"> </span>分钟阅读</span></span>
+</div>
+
+  </header>
+  <div class="prose"><p>考完自闭了，怎么能这么菜......</p>
+<hr>
+<h3 id="s-julian-https-www-luogu-com-cn-problem-p7075"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7075">julian</a></h3>
+<p>考虑分成公元前，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1582.10.4</mn></mrow><annotation encoding="application/x-tex">1582.10.4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1582.10.4</span></span></span></span></eq><span class="mix-gap"> </span>及以前，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1582.10.15</mn></mrow><annotation encoding="application/x-tex">1582.10.15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1582.10.15</span></span></span></span></eq><span class="mix-gap"> </span>以后三种情况。</p>
+<p>暴力模拟即可。</p>
+<pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY07</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> FILE</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> debug(x) cout &lt;&lt; #x &lt;&lt; <span class="hljs-string">&quot; = &quot;</span> &lt;&lt; x &lt;&lt; endl</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LL long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pii pair&lt;int, int&gt;</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> lowbit(x) ((x) &amp; (-(x)))</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">2e9</span>;
+<span class="hljs-comment">//const int mod = 998244353;</span>
+<span class="hljs-comment">//const int mod = 1e9 + 7;</span>
+
+<span class="hljs-type">int</span> T, r, to1, to1582, ans;
+<span class="hljs-type">int</span> day[<span class="hljs-number">20</span>] = {<span class="hljs-number">0</span>, <span class="hljs-number">31</span>, <span class="hljs-number">28</span>, <span class="hljs-number">31</span>, <span class="hljs-number">30</span>, <span class="hljs-number">31</span>, <span class="hljs-number">30</span>, <span class="hljs-number">31</span>, <span class="hljs-number">31</span>, <span class="hljs-number">30</span>, <span class="hljs-number">31</span>, <span class="hljs-number">30</span>, <span class="hljs-number">31</span>};
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt; <span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">read</span><span class="hljs-params">(T &amp;a)</span> </span>{
+	a = <span class="hljs-number">0</span>; <span class="hljs-type">char</span> c = <span class="hljs-built_in">getchar</span>(); <span class="hljs-type">int</span> f = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">while</span>(c &lt; <span class="hljs-string">&#x27;0&#x27;</span> || c &gt; <span class="hljs-string">&#x27;9&#x27;</span>) {<span class="hljs-keyword">if</span>(c == <span class="hljs-string">&#x27;-&#x27;</span>) f = <span class="hljs-number">-1</span>; c = <span class="hljs-built_in">getchar</span>();}
+	<span class="hljs-keyword">while</span>(c &gt;= <span class="hljs-string">&#x27;0&#x27;</span> &amp;&amp; c &lt;= <span class="hljs-string">&#x27;9&#x27;</span>) {a = (a * <span class="hljs-number">10</span>) + (c ^ <span class="hljs-number">48</span>); c = <span class="hljs-built_in">getchar</span>();}
+	a *= f;
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">BC</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+	<span class="hljs-type">int</span> tot = <span class="hljs-number">1461</span>, y = <span class="hljs-number">4713</span>, m = <span class="hljs-number">1</span>, d = <span class="hljs-number">1</span>;
+	y -= x / tot * <span class="hljs-number">4</span>; x %= tot;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = y, dd;; --i) {
+		dd = (i % <span class="hljs-number">4</span> == <span class="hljs-number">1</span> ? <span class="hljs-number">366</span> : <span class="hljs-number">365</span>);
+		<span class="hljs-keyword">if</span>(x &gt;= dd) x -= dd, y = i - <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
+	}
+	<span class="hljs-keyword">if</span>(y % <span class="hljs-number">4</span> == <span class="hljs-number">1</span>) day[<span class="hljs-number">2</span>]++;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">12</span>; ++i) {
+		<span class="hljs-keyword">if</span>(x &gt;= day[i]) m = i + <span class="hljs-number">1</span>, x -= day[i];
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
+	}
+	<span class="hljs-keyword">if</span>(y % <span class="hljs-number">4</span> == <span class="hljs-number">1</span>) day[<span class="hljs-number">2</span>]--;
+	d += x;
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld %lld %lld BC\n&quot;</span>, d, m, y);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AC1</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+	<span class="hljs-type">int</span> y = <span class="hljs-number">1</span>, m = <span class="hljs-number">1</span>, d = <span class="hljs-number">1</span>, tot = <span class="hljs-number">1461</span>;
+	y += (x / tot) * <span class="hljs-number">4</span>; x %= tot;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = y, dd;; ++i) {
+		dd = (i % <span class="hljs-number">4</span> ? <span class="hljs-number">365</span> : <span class="hljs-number">366</span>);
+		<span class="hljs-keyword">if</span>(x &gt;= dd) x -= dd, y = i + <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
+	}
+	<span class="hljs-keyword">if</span>(y % <span class="hljs-number">4</span> == <span class="hljs-number">0</span>) day[<span class="hljs-number">2</span>]++;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">12</span>; ++i) {
+		<span class="hljs-keyword">if</span>(x &gt;= day[i]) x -= day[i], m = i + <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
+	}
+	<span class="hljs-keyword">if</span>(y % <span class="hljs-number">4</span> == <span class="hljs-number">0</span>) day[<span class="hljs-number">2</span>]--;
+	d += x;
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld %lld %lld\n&quot;</span>, d, m, y);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">AC2</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+	<span class="hljs-type">int</span> tot = <span class="hljs-number">146097</span>, y = <span class="hljs-number">1582</span>, m = <span class="hljs-number">10</span>, d = <span class="hljs-number">15</span>;
+	y += (x / tot) * <span class="hljs-number">400</span>; x %= tot;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = y, dd;; ++i) {
+		<span class="hljs-keyword">if</span>((i + <span class="hljs-number">1</span>) % <span class="hljs-number">400</span> == <span class="hljs-number">0</span>) dd = <span class="hljs-number">366</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>((i + <span class="hljs-number">1</span>) % <span class="hljs-number">4</span> == <span class="hljs-number">0</span> &amp;&amp; (i + <span class="hljs-number">1</span>) % <span class="hljs-number">100</span> != <span class="hljs-number">0</span>) dd = <span class="hljs-number">366</span>;
+		<span class="hljs-keyword">else</span> dd = <span class="hljs-number">365</span>;
+		<span class="hljs-keyword">if</span>(x &gt;= dd) x -= dd, y = i + <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
+	}
+	<span class="hljs-keyword">if</span>(x &lt;= day[<span class="hljs-number">10</span>] - <span class="hljs-number">15</span>) {
+		d += x;
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld %lld %lld\n&quot;</span>, d, m, y);
+		<span class="hljs-keyword">return</span>;
+	}
+	x -= day[<span class="hljs-number">10</span>] - <span class="hljs-number">14</span>;
+	m = <span class="hljs-number">11</span>, d = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">11</span>; i &lt;= <span class="hljs-number">12</span>; ++i) {
+		<span class="hljs-keyword">if</span>(x &gt;= day[i]) x -= day[i], m = i + <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
+	}
+	<span class="hljs-keyword">if</span>(m != <span class="hljs-number">13</span>) {
+		d += x;
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld %lld %lld\n&quot;</span>, d, m, y);
+		<span class="hljs-keyword">return</span>;
+	}
+	y++, m = <span class="hljs-number">1</span>, d = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">if</span>(y % <span class="hljs-number">400</span> == <span class="hljs-number">0</span> || (y % <span class="hljs-number">4</span> == <span class="hljs-number">0</span> &amp;&amp; y % <span class="hljs-number">100</span> != <span class="hljs-number">0</span>)) day[<span class="hljs-number">2</span>]++;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">12</span>; ++i) {
+		<span class="hljs-keyword">if</span>(x &gt;= day[i]) x -= day[i], m = i + <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
+	}
+	<span class="hljs-keyword">if</span>(y % <span class="hljs-number">400</span> == <span class="hljs-number">0</span> || (y % <span class="hljs-number">4</span> == <span class="hljs-number">0</span> &amp;&amp; y % <span class="hljs-number">100</span> != <span class="hljs-number">0</span>)) day[<span class="hljs-number">2</span>]--;
+	d += x;
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld %lld %lld\n&quot;</span>, d, m, y);
+}
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">4713</span>; i &gt;= <span class="hljs-number">1</span>; --i) {
+		<span class="hljs-keyword">if</span>(i % <span class="hljs-number">4</span> == <span class="hljs-number">1</span>) to1 += <span class="hljs-number">366</span>;
+		<span class="hljs-keyword">else</span> to1 += <span class="hljs-number">365</span>;
+	}
+	to1582 = to1;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">1581</span>; ++i) {
+		<span class="hljs-keyword">if</span>(i % <span class="hljs-number">4</span> == <span class="hljs-number">0</span>) to1582 += <span class="hljs-number">366</span>;
+		<span class="hljs-keyword">else</span> to1582 += <span class="hljs-number">365</span>;
+	}
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= <span class="hljs-number">9</span>; ++i) to1582 += day[i];
+	to1582 += <span class="hljs-number">4</span>;<span class="hljs-comment">//1582.10.5(15)</span>
+	<span class="hljs-built_in">read</span>(T);
+	<span class="hljs-keyword">while</span>(T--) {
+		<span class="hljs-built_in">read</span>(r);
+		<span class="hljs-keyword">if</span>(r &lt; to1) <span class="hljs-built_in">BC</span>(r);
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(r &lt; to1582) <span class="hljs-built_in">AC1</span>(r - to1);
+		<span class="hljs-keyword">else</span> <span class="hljs-built_in">AC2</span>(r - to1582);
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+</code></pre>
+<p>出题人很有精神！</p>
+<hr>
+<h3 id="s-zoo-https-www-luogu-com-cn-problem-p7076"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7076">zoo</a></h3>
+<p>随便分位考虑一下，求有哪些饲料存在，然后暴力每一位判断。如果该位可以放，就<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\times 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord">2</span></span></span></span></eq>。注意<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mi>k</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=0,k=64</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span></eq><span class="mix-gap"> </span>的时候<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">64</span></span></span></span></span></span></span></span></span></span></span></span></eq><span class="mix-gap"> </span>会炸<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>unsigned long long</mtext></mrow><annotation encoding="application/x-tex">\text{unsigned long long}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">unsigned long long</span></span></span></span></span></eq>，谢谢出题人送我退役。</p>
+<pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY07</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> FILE</span>
+<span class="hljs-comment">//#define int unsigned long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> ull unsigned long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> debug(x) cout &lt;&lt; #x &lt;&lt; <span class="hljs-string">&quot; = &quot;</span> &lt;&lt; x &lt;&lt; endl</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LL long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pii pair&lt;int, int&gt;</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> lowbit(x) ((x) &amp; (-(x)))</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1.1e6</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">2e9</span>;
+<span class="hljs-comment">//const int mod = 998244353;</span>
+<span class="hljs-comment">//const int mod = 1e9 + 7;</span>
+
+<span class="hljs-type">int</span> n, m, c, k, cnt2 = <span class="hljs-number">0</span>;
+ull a[MAXN], ans = <span class="hljs-number">0</span>, p2[<span class="hljs-number">70</span>];
+<span class="hljs-type">int</span> p[MAXN], q[MAXN], lsh[MAXN], Lim;
+<span class="hljs-type">bool</span> ok[<span class="hljs-number">70</span>], use[MAXN];
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt; <span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">read</span><span class="hljs-params">(T &amp;a)</span> </span>{
+	a = <span class="hljs-number">0</span>; <span class="hljs-type">char</span> c = <span class="hljs-built_in">getchar</span>(); <span class="hljs-type">int</span> f = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">while</span>(c &lt; <span class="hljs-string">&#x27;0&#x27;</span> || c &gt; <span class="hljs-string">&#x27;9&#x27;</span>) {<span class="hljs-keyword">if</span>(c == <span class="hljs-string">&#x27;-&#x27;</span>) f = <span class="hljs-number">-1</span>; c = <span class="hljs-built_in">getchar</span>();}
+	<span class="hljs-keyword">while</span>(c &gt;= <span class="hljs-string">&#x27;0&#x27;</span> &amp;&amp; c &lt;= <span class="hljs-string">&#x27;9&#x27;</span>) {a = (a * <span class="hljs-number">10</span>) + (c ^ <span class="hljs-number">48</span>); c = <span class="hljs-built_in">getchar</span>();}
+	a *= f;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">int</span> <span class="hljs-title">Getid</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+	<span class="hljs-keyword">return</span> <span class="hljs-built_in">lower_bound</span>(lsh + <span class="hljs-number">1</span>, lsh + Lim + <span class="hljs-number">1</span>, x) - lsh;
+}
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+	<span class="hljs-built_in">read</span>(n); <span class="hljs-built_in">read</span>(m); <span class="hljs-built_in">read</span>(c); <span class="hljs-built_in">read</span>(k);
+	p2[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; k; ++i)
+		p2[i] = p2[i - <span class="hljs-number">1</span>] &lt;&lt; <span class="hljs-number">1ull</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i) <span class="hljs-built_in">read</span>(a[i]); 
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; ++i) {
+		<span class="hljs-built_in">read</span>(p[i]); <span class="hljs-built_in">read</span>(q[i]);
+		lsh[i] = q[i];
+	}
+	<span class="hljs-built_in">sort</span>(lsh + <span class="hljs-number">1</span>, lsh + m + <span class="hljs-number">1</span>);
+	Lim = <span class="hljs-built_in">unique</span>(lsh + <span class="hljs-number">1</span>, lsh + m + <span class="hljs-number">1</span>) - lsh - <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; ++i) q[i] = <span class="hljs-built_in">Getid</span>(q[i]);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> s = <span class="hljs-number">0</span>; s &lt; k; ++s) {
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i) {
+			<span class="hljs-keyword">if</span>(a[i] &amp; p2[s]) {
+				ok[s] = <span class="hljs-literal">true</span>;
+				<span class="hljs-keyword">break</span>;
+			}
+		}
+	}
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; ++i) 
+		<span class="hljs-keyword">if</span>(ok[p[i]]) use[q[i]] = <span class="hljs-literal">true</span>;
+	<span class="hljs-built_in">memset</span>(ok, <span class="hljs-literal">true</span>, <span class="hljs-keyword">sizeof</span> ok);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; ++i)
+		<span class="hljs-keyword">if</span>(!use[q[i]]) ok[p[i]] = <span class="hljs-literal">false</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; k; ++i) 
+		<span class="hljs-keyword">if</span>(ok[i]) cnt2++;
+	<span class="hljs-keyword">if</span>(n == <span class="hljs-number">0</span> &amp;&amp; cnt2 == <span class="hljs-number">64</span>) <span class="hljs-keyword">return</span> <span class="hljs-built_in">puts</span>(<span class="hljs-string">&quot;18446744073709551616&quot;</span>), <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">if</span>(cnt2) ans = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= cnt2; ++i) ans *= <span class="hljs-number">2</span>;
+	cout &lt;&lt; ans - n &lt;&lt; endl;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre>
+<p>曾经，不开<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>long long</mtext></mrow><annotation encoding="application/x-tex">\text{long long}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">long long</span></span></span></span></span></eq><span class="mix-gap"> </span>见祖宗；今天，开了<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>unsigned long long</mtext></mrow><annotation encoding="application/x-tex">\text{unsigned long long}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">unsigned long long</span></span></span></span></span></eq><span class="mix-gap"> </span>我还是见祖宗了。</p>
+<hr>
+<h3 id="s-call-https-www-luogu-com-cn-problem-p7077"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7077">call</a></h3>
+<p>怎么考场上这题都写不出......</p>
+<p><s>根据部分分极强的提示</s> 我们不难发现函数调用关系是一个<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>DAG</mtext></mrow><annotation encoding="application/x-tex">\text{DAG}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">DAG</span></span></span></span></span></eq>。又每一个加法实际上是独立的，只需要乘一下后面的所有乘法操作即可。</p>
+<p>考虑建出<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>DAG</mtext></mrow><annotation encoding="application/x-tex">\text{DAG}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">DAG</span></span></span></span></span></eq>，正反各做一遍<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>toposort</mtext></mrow><annotation encoding="application/x-tex">\text{toposort}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">toposort</span></span></span></span></span></eq>（令被调用的函数向调用他的函数的边为正）。</p>
+<p>先通过反图求出经过每一个点的乘法操作，然后通过正图更新每一个加法操作即可。</p>
+<p>可以把初始的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></eq><span class="mix-gap"> </span>看做<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></eq><span class="mix-gap"> </span>个加法标记，或许会稍微简单一些。</p>
+<pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY07</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">//#define FILE</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> debug(x) cout &lt;&lt; #x &lt;&lt; <span class="hljs-string">&quot; = &quot;</span> &lt;&lt; x &lt;&lt; endl</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> file(FILENAME) freopen(FILENAME<span class="hljs-string">&quot;.in&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, stdin), freopen(FILENAME<span class="hljs-string">&quot;.out&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, stdout)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LINE() cout &lt;&lt; <span class="hljs-string">&quot;LINE = &quot;</span> &lt;&lt; __LINE__ &lt;&lt; endl</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LL long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> ull unsigned long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pii pair&lt;int,int&gt;</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> mp make_pair</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> fst first</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> scd second</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> inv(x) qpow((x),mod - 2)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> lowbit(x) ((x) &amp; (-(x)))</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> vec vector</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1e6</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">2e9</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> PI = <span class="hljs-built_in">acos</span>(<span class="hljs-number">-1</span>);
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> eps = <span class="hljs-number">1e-6</span>;
+<span class="hljs-comment">//const int mod = 1e9 + 7;</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> mod = <span class="hljs-number">998244353</span>;
+<span class="hljs-comment">//const int G = 3;</span>
+<span class="hljs-comment">//const int base = 131;</span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">EDGE</span> {
+	<span class="hljs-type">int</span> head[MAXN], edgesize;
+	<span class="hljs-type">int</span> nxt[MAXN &lt;&lt; <span class="hljs-number">1</span>], to[MAXN &lt;&lt; <span class="hljs-number">1</span>];
+	<span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">addedge</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span> </span>{
+		nxt[++edgesize] = head[x];
+		to[edgesize] = y;
+		head[x] = edgesize;
+	}
+} e;
+
+<span class="hljs-type">int</span> n, m, q;
+<span class="hljs-type">int</span> a[MAXN], t[MAXN], p[MAXN], v[MAXN];
+<span class="hljs-type">int</span> c[MAXN], cnt[MAXN], s[MAXN], dp[MAXN];
+<span class="hljs-type">int</span> ind[MAXN], top[MAXN], ccnt;
+vec&lt;<span class="hljs-type">int</span>&gt; g[MAXN], w[MAXN];
+queue&lt;<span class="hljs-type">int</span>&gt; Q;
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt; <span class="hljs-keyword">inline</span> <span class="hljs-type">bool</span> <span class="hljs-title">read</span><span class="hljs-params">(T &amp;a)</span> </span>{
+	a = <span class="hljs-number">0</span>; <span class="hljs-type">char</span> c = <span class="hljs-built_in">getchar</span>(); <span class="hljs-type">int</span> f = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">while</span>(c &lt; <span class="hljs-string">&#x27;0&#x27;</span> || c &gt; <span class="hljs-string">&#x27;9&#x27;</span>) {<span class="hljs-keyword">if</span>(c == <span class="hljs-string">&#x27;-&#x27;</span>) f = <span class="hljs-number">-1</span>; c = <span class="hljs-built_in">getchar</span>();}
+	<span class="hljs-keyword">while</span>(c &gt;= <span class="hljs-string">&#x27;0&#x27;</span> &amp;&amp; c &lt;= <span class="hljs-string">&#x27;9&#x27;</span>) {a = a * <span class="hljs-number">10</span> + (c ^ <span class="hljs-number">48</span>); c = <span class="hljs-built_in">getchar</span>();}
+	a *= f;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> A, <span class="hljs-keyword">typename</span> ...B&gt;
+<span class="hljs-keyword">inline</span> <span class="hljs-type">bool</span> <span class="hljs-title">read</span><span class="hljs-params">(A &amp;x, B &amp;...y)</span> </span>{<span class="hljs-keyword">return</span> <span class="hljs-built_in">read</span>(x) &amp;&amp; <span class="hljs-built_in">read</span>(y...);}
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+	<span class="hljs-built_in">read</span>(n);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i)
+		<span class="hljs-built_in">read</span>(a[i]);
+	<span class="hljs-built_in">read</span>(m);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; ++i) {
+		<span class="hljs-built_in">read</span>(t[i]);
+		<span class="hljs-keyword">if</span>(t[i] == <span class="hljs-number">1</span>) <span class="hljs-built_in">read</span>(p[i]), <span class="hljs-built_in">read</span>(v[i]);
+		<span class="hljs-keyword">if</span>(t[i] == <span class="hljs-number">2</span>) <span class="hljs-built_in">read</span>(v[i]);
+		<span class="hljs-keyword">if</span>(t[i] == <span class="hljs-number">3</span>) {
+			<span class="hljs-built_in">read</span>(c[i]);
+			<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> j = <span class="hljs-number">1</span>, x; j &lt;= c[i]; ++j) {
+				<span class="hljs-built_in">read</span>(x), g[i].<span class="hljs-built_in">pb</span>(x);
+				e.<span class="hljs-built_in">addedge</span>(i, x);
+				ind[x]++;
+			}
+		}
+	}
+	<span class="hljs-built_in">read</span>(q);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= q; ++i) {
+		<span class="hljs-built_in">read</span>(s[i]);
+		e.<span class="hljs-built_in">addedge</span>(<span class="hljs-number">0</span>, s[i]);
+		ind[s[i]]++;
+	}
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt;= m; ++i) <span class="hljs-keyword">if</span>(!ind[i]) Q.<span class="hljs-built_in">push</span>(i);
+	<span class="hljs-keyword">while</span>(Q.<span class="hljs-built_in">size</span>()) {
+		<span class="hljs-type">int</span> x = Q.<span class="hljs-built_in">front</span>(); Q.<span class="hljs-built_in">pop</span>();
+		top[++ccnt] = x;
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = e.head[x], to; i; i = e.nxt[i]) {
+			to = e.to[i];
+			<span class="hljs-keyword">if</span>(!(--ind[to])) Q.<span class="hljs-built_in">push</span>(to);
+		}
+	}
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> ii = ccnt, x; ii &gt;= <span class="hljs-number">1</span>; --ii) {
+		x = top[ii];
+		<span class="hljs-keyword">if</span>(t[x] == <span class="hljs-number">2</span>) cnt[x] = v[x];
+		<span class="hljs-keyword">else</span> cnt[x] = <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = e.head[x], to; i; i = e.nxt[i]) {
+			to = e.to[i];
+			w[x].<span class="hljs-built_in">pb</span>(cnt[x]);
+			(cnt[x] *= cnt[to]) %= mod;
+		}
+	}
+	dp[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> ii = <span class="hljs-number">1</span>, x; ii &lt;= ccnt; ++ii) {
+		x = top[ii];
+		<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = e.head[x], pos = <span class="hljs-number">0</span>, to; i; i = e.nxt[i], ++pos) {
+			to = e.to[i];
+			(dp[to] += dp[x] * w[x][pos] % mod) %= mod;
+		}
+	}
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i)
+		(a[i] *= cnt[<span class="hljs-number">0</span>]) %= mod;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= m; ++i)
+		<span class="hljs-keyword">if</span>(t[i] == <span class="hljs-number">1</span>) (a[p[i]] += v[i] * dp[i] % mod) %= mod;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i)
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld &quot;</span>, a[i]);
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre>
+<hr>
+<h3 id="s-snakes-https-www-luogu-com-cn-problem-p7078"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7078">snakes</a></h3>
+<p>考虑如果一条蛇选择结束，需要满足什么条件。</p>
+<blockquote>
+<p>如果他吃掉最后一名之后，没有变成最后一名，那么他一定选择吃。称这样是必吃状态。</p>
+</blockquote>
+<p>由于整个序列是递增的，如果他吃了最后一名而没有掉到最后一名，会使得序列的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\min</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mop">min</span></span></span></span></eq><span class="mix-gap"> </span>增大，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\max</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mop">max</span></span></span></span></eq><span class="mix-gap"> </span>减小。那么新的第一名如果选择吃，那一定会落到原先第一名更后面。</p>
+<p>那就让新的第一名去选择是否结束，反正我吃了不会比他先死。</p>
+<blockquote>
+<p>如果他吃掉最后一名之后，变成了最后一名，那么找到距离他最近的必吃状态，我吃不吃只和与这个必吃状态的 距离 的 奇偶性 相关。</p>
+</blockquote>
+<p>设我在<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></eq>，最近的必吃状态位置是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></eq>。</p>
+<p>首先显然的是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>处必定会吃，那考虑<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>到<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></eq><span class="mix-gap"> </span>之间的蛇，他们一定不是必吃状态，那一定有：这些蛇选择吃之后的新状态的体力值单调。</p>
+<p>也就是说，如果<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>吃，他一定吃的是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>。<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>知道自己会被吃，那么他就选择不吃最小的；<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>不吃，就会选择结束，那么<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s+2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></eq><span class="mix-gap"> </span>就知道自己就算变成最后，也不会死，那么他一定选择吃......</p>
+<p>也就是，如果<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">p-s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>是奇数，他就会结束游戏，否则一定会吃掉最小的，而接下来新的第一名就一定会直接结束游戏。</p>
+<p>然后拿队列模拟一下，和<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>NOIP2016</mtext></mrow><annotation encoding="application/x-tex">\text{NOIP2016}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">NOIP2016</span></span></span></span></span></eq><span class="mix-gap"> </span>蚯蚓一样维护一个双端队列，每次从原队列和新队列取<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\max</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mop">max</span></span></span></span></eq><span class="mix-gap"> </span>和<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\min</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mop">min</span></span></span></span></eq><span class="mix-gap"> </span>更新即可。</p>
+<p>只要遇上一个非必吃状态，就<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi mathvariant="script">n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O(n)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></eq><span class="mix-gap"> </span>模拟找到下一个必吃状态，返回答案即可。</p>
+<pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY07</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">//#define FILE</span>
+<span class="hljs-comment">//#define int long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> debug(x) cout &lt;&lt; #x &lt;&lt; <span class="hljs-string">&quot; = &quot;</span> &lt;&lt; x &lt;&lt; endl</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> file(FILENAME) freopen(FILENAME<span class="hljs-string">&quot;.in&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, stdin), freopen(FILENAME<span class="hljs-string">&quot;.out&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, stdout)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LINE() cout &lt;&lt; <span class="hljs-string">&quot;LINE = &quot;</span> &lt;&lt; __LINE__ &lt;&lt; endl</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> LL long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> ull unsigned long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pii pair&lt;int,int&gt;</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> mp make_pair</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> fst first</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> scd second</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> inv(x) qpow((x),mod - 2)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> lowbit(x) ((x) &amp; (-(x)))</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> vec vector</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1e6</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">2e9</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> PI = <span class="hljs-built_in">acos</span>(<span class="hljs-number">-1</span>);
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> eps = <span class="hljs-number">1e-6</span>;
+<span class="hljs-comment">//const int mod = 1e9 + 7;</span>
+<span class="hljs-comment">//const int mod = 998244353;</span>
+<span class="hljs-comment">//const int G = 3;</span>
+<span class="hljs-comment">//const int base = 131;</span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">NODE</span> {
+	<span class="hljs-type">int</span> x, y;
+	<span class="hljs-built_in">NODE</span>(<span class="hljs-type">int</span> _x = <span class="hljs-number">0</span>, <span class="hljs-type">int</span> _y = <span class="hljs-number">0</span>) : <span class="hljs-built_in">x</span>(_x), <span class="hljs-built_in">y</span>(_y) {}
+	<span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &lt; (<span class="hljs-type">const</span> NODE &amp;b) <span class="hljs-type">const</span> {
+		<span class="hljs-keyword">return</span> (x &lt; b.x) || (x == b.x &amp;&amp; y &lt; b.y);
+	}
+	<span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> &gt; (<span class="hljs-type">const</span> NODE &amp;b) <span class="hljs-type">const</span> {
+		<span class="hljs-keyword">return</span> b &lt; (*<span class="hljs-keyword">this</span>);
+	}
+	NODE <span class="hljs-keyword">operator</span> - (<span class="hljs-type">const</span> NODE &amp;b) <span class="hljs-type">const</span> {
+		<span class="hljs-keyword">return</span> <span class="hljs-built_in">NODE</span>(x - b.x, y);
+	}
+	<span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> == (<span class="hljs-type">const</span> NODE &amp;b) <span class="hljs-type">const</span> {
+		<span class="hljs-keyword">return</span> x == b.x &amp;&amp; y == b.y;
+	}
+	<span class="hljs-type">bool</span> <span class="hljs-keyword">operator</span> != (<span class="hljs-type">const</span> NODE &amp;b) <span class="hljs-type">const</span> {
+		<span class="hljs-keyword">return</span> !((*<span class="hljs-keyword">this</span>) == b);
+	}
+} q[<span class="hljs-number">3</span>][MAXN &lt;&lt; <span class="hljs-number">1</span>];
+
+<span class="hljs-type">int</span> T, n, m;
+<span class="hljs-type">int</span> l[<span class="hljs-number">3</span>], r[<span class="hljs-number">3</span>];
+<span class="hljs-type">int</span> a[MAXN];
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt; <span class="hljs-keyword">inline</span> <span class="hljs-type">bool</span> <span class="hljs-title">read</span><span class="hljs-params">(T &amp;a)</span> </span>{
+	a = <span class="hljs-number">0</span>; <span class="hljs-type">char</span> c = <span class="hljs-built_in">getchar</span>(); <span class="hljs-type">int</span> f = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">while</span>(c &lt; <span class="hljs-string">&#x27;0&#x27;</span> || c &gt; <span class="hljs-string">&#x27;9&#x27;</span>) {<span class="hljs-keyword">if</span>(c == <span class="hljs-string">&#x27;-&#x27;</span>) f = <span class="hljs-number">-1</span>; c = <span class="hljs-built_in">getchar</span>();}
+	<span class="hljs-keyword">while</span>(c &gt;= <span class="hljs-string">&#x27;0&#x27;</span> &amp;&amp; c &lt;= <span class="hljs-string">&#x27;9&#x27;</span>) {a = a * <span class="hljs-number">10</span> + (c ^ <span class="hljs-number">48</span>); c = <span class="hljs-built_in">getchar</span>();}
+	a *= f;
+	<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> A, <span class="hljs-keyword">typename</span> ...B&gt;
+<span class="hljs-keyword">inline</span> <span class="hljs-type">bool</span> <span class="hljs-title">read</span><span class="hljs-params">(A &amp;x, B &amp;...y)</span> </span>{<span class="hljs-keyword">return</span> <span class="hljs-built_in">read</span>(x) &amp;&amp; <span class="hljs-built_in">read</span>(y...);}
+
+<span class="hljs-function">NODE <span class="hljs-title">GetMax</span><span class="hljs-params">(<span class="hljs-type">bool</span> del)</span> </span>{
+	NODE res = <span class="hljs-built_in">NODE</span>(-INF, -INF);
+	<span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">if</span>(l[<span class="hljs-number">1</span>] &lt;= r[<span class="hljs-number">1</span>] &amp;&amp; q[<span class="hljs-number">1</span>][r[<span class="hljs-number">1</span>]] &gt; res) res = q[<span class="hljs-number">1</span>][r[<span class="hljs-number">1</span>]], pos = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">if</span>(l[<span class="hljs-number">2</span>] &lt;= r[<span class="hljs-number">2</span>] &amp;&amp; q[<span class="hljs-number">2</span>][r[<span class="hljs-number">2</span>]] &gt; res) res = q[<span class="hljs-number">2</span>][r[<span class="hljs-number">2</span>]], pos = <span class="hljs-number">2</span>;
+	<span class="hljs-keyword">if</span>(!del) <span class="hljs-keyword">return</span> res;
+	<span class="hljs-built_in">assert</span>(pos);
+	r[pos]--;
+	<span class="hljs-keyword">return</span> res;
+}
+
+<span class="hljs-function">NODE <span class="hljs-title">GetMin</span><span class="hljs-params">(<span class="hljs-type">bool</span> del)</span> </span>{
+	NODE res = <span class="hljs-built_in">NODE</span>(INF, INF);
+	<span class="hljs-type">int</span> pos = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">if</span>(l[<span class="hljs-number">1</span>] &lt;= r[<span class="hljs-number">1</span>] &amp;&amp; q[<span class="hljs-number">1</span>][l[<span class="hljs-number">1</span>]] &lt; res) res = q[<span class="hljs-number">1</span>][l[<span class="hljs-number">1</span>]], pos = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">if</span>(l[<span class="hljs-number">2</span>] &lt;= r[<span class="hljs-number">2</span>] &amp;&amp; q[<span class="hljs-number">2</span>][l[<span class="hljs-number">2</span>]] &lt; res) res = q[<span class="hljs-number">2</span>][l[<span class="hljs-number">2</span>]], pos = <span class="hljs-number">2</span>;
+	<span class="hljs-keyword">if</span>(!del) <span class="hljs-keyword">return</span> res;
+	<span class="hljs-built_in">assert</span>(pos);
+	l[pos]++;
+	<span class="hljs-keyword">return</span> res;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">GetPos</span><span class="hljs-params">(<span class="hljs-type">int</span> siz)</span> </span>{
+	<span class="hljs-type">int</span> cnt = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = siz + <span class="hljs-number">1</span>; i &lt;= n; ++i) {
+		<span class="hljs-keyword">if</span>(i == n - <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> n - <span class="hljs-number">1</span>;
+		NODE mx = <span class="hljs-built_in">GetMax</span>(<span class="hljs-number">1</span>), mn = <span class="hljs-built_in">GetMin</span>(<span class="hljs-number">1</span>);
+		NODE New = mx - mn;
+		q[<span class="hljs-number">2</span>][--l[<span class="hljs-number">2</span>]] = New;
+		<span class="hljs-keyword">if</span>(<span class="hljs-built_in">GetMin</span>(<span class="hljs-number">0</span>) != New) <span class="hljs-keyword">return</span> i;
+	}
+	<span class="hljs-keyword">return</span> n;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>{
+	l[<span class="hljs-number">1</span>] = n, r[<span class="hljs-number">1</span>] = n - <span class="hljs-number">1</span>;
+	l[<span class="hljs-number">2</span>] = n, r[<span class="hljs-number">2</span>] = n - <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i) 
+		q[<span class="hljs-number">1</span>][++r[<span class="hljs-number">1</span>]] = <span class="hljs-built_in">NODE</span>(a[i], i);
+	<span class="hljs-type">int</span> siz = n, now = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i) {
+		<span class="hljs-keyword">if</span>(i == n - <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+		NODE mx = <span class="hljs-built_in">GetMax</span>(<span class="hljs-number">1</span>), mn = <span class="hljs-built_in">GetMin</span>(<span class="hljs-number">1</span>);
+		NODE New = mx - mn;
+		q[<span class="hljs-number">2</span>][--l[<span class="hljs-number">2</span>]] = New;
+		<span class="hljs-keyword">if</span>(<span class="hljs-built_in">GetMin</span>(<span class="hljs-number">0</span>) == New) {
+			<span class="hljs-type">int</span> pos = <span class="hljs-built_in">GetPos</span>(i);
+			<span class="hljs-keyword">if</span>((pos - i) &amp; <span class="hljs-number">1</span>) <span class="hljs-keyword">return</span> n - (i - <span class="hljs-number">1</span>);
+			<span class="hljs-keyword">else</span> <span class="hljs-keyword">return</span> n - (i - <span class="hljs-number">1</span>) - <span class="hljs-number">1</span>;
+		}
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+	<span class="hljs-built_in">read</span>(T);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> tt = <span class="hljs-number">1</span>, k; tt &lt;= T; ++tt) {
+		<span class="hljs-keyword">if</span>(tt == <span class="hljs-number">1</span>) {
+			<span class="hljs-built_in">read</span>(n);
+			<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; ++i)
+				<span class="hljs-built_in">read</span>(a[i]);
+		} <span class="hljs-keyword">else</span> {
+			<span class="hljs-built_in">read</span>(k);
+			<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>, x, y; i &lt;= k; ++i) {
+				<span class="hljs-built_in">read</span>(x); <span class="hljs-built_in">read</span>(y);
+				a[x] = y;
+			}
+		}
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, <span class="hljs-built_in">solve</span>());
+	}
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+</code></pre>
+</div>
+  <div class="tags">
+  <a href="/blog/#tag=OI-Report"><span>#</span>OI-Report</a>
+</div>
+
+  <nav class="adjacent" aria-label="相邻文章">
+    <a href="/blog/archive-57/"><small>← 上一篇</small>NOIP2020<span class="mix-gap"> </span>考前瞎扯</a>
+    <a class="next" href="/blog/csp-s-2020/"><small>下一篇 →</small>【游记】CSP-S 2020<span class="mix-gap"> </span>抱灵记</a>
+  </nav>
+</article>
+</main>
+  </div>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="input-row"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input type="search" placeholder="搜索标题、标签和正文…" aria-label="搜索关键词" autocomplete="off"><button class="icon" id="close-search" aria-label="关闭搜索"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <button id="to-top" class="icon" hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+</body>
+</html>

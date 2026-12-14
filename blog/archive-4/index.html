@@ -1,0 +1,168 @@
+
+<!doctype html>
+<html lang="zh-CN" data-root="/blog/" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【题解】CF1139C Edgy Trees · Xuanyu Chu&#39;s Blog</title>
+  <meta name="description" content="行吧 其实也不是很难 题意大概就是让你找出一棵有n个点的边带色的树上，依次经过 k 个点，并且该路径是一条好的路径的这 k 个点分别有多少组，好的路径当且仅当这条路径至少经过一条黑边(ps：可以重复经过同一个点…">
+  
+  <meta name="author" content="Xuanyu Chu">
+  <link rel="canonical" href="https://chuxuanyu07.github.io/blog/archive-4/">
+  <link rel="icon" href="/blog/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
+  <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/blog/assets/katex.css">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <script defer src="/blog/assets/spacing.js"></script>
+  <script defer src="/blog/assets/main.js?v=5"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="frame bar">
+      <button class="icon mobile" id="open-nav" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+      <a class="brand" href="/blog/"><img width="34" height="34" alt="" src="/blog/assets/logo.svg"><span>Xuanyu Chu&#39;s Blog</span></a>
+      <nav aria-label="常用工具" class="tools">
+        <button class="search" id="open-search" aria-label="搜索文章" aria-haspopup="dialog"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <a class="icon github" aria-label="GitHub" title="GitHub" href="https://github.com/chuxuanyu07" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-github" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a>
+        <button class="icon" id="theme" aria-label="切换到浅色模式"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      </nav>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div id="overlay" hidden></div>
+  <div class="frame workspace">
+    <aside id="sidebar" aria-label="侧边栏">
+      <div class="side-inner">
+        <div class="side-heading">
+          <h2>本文目录</h2>
+          
+          <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        
+          <nav class="outline" aria-label="本文目录">
+            <a href="#main" class="here">【题解】CF1139C Edgy Trees</a>
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E9%A2%98%E7%9B%AE%E9%93%BE%E6%8E%A5-cf1139c-edgy-trees-https-www-luogu-com-cn-problem-cf1139c"><span class="toc-text">题目链接: CF1139C Edgy Trees</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E7%AC%AC%E4%B8%80%E6%AC%A1cf%E4%BF%AE%E4%BB%99%E5%B0%B1%E9%81%87%E5%88%B0%E4%BA%86%E8%BF%99%E6%A0%B7%E7%9A%84%E7%A5%9E%E9%A2%98"><span class="toc-text">第一次<span class="mix-gap"> </span>CF<span class="mix-gap"> </span>修仙就遇到了这样的神题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E9%82%A3%E5%B0%B1%E6%8A%8A%E9%BB%91%E8%BE%B9%E5%88%A0%E6%8E%89"><span class="toc-text">那就把黑边删掉</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-code"><span class="toc-text">Code：</span></a></li></ol></li></ol>
+          </nav>
+        
+        <nav class="more" aria-label="其他链接">
+          <a class="row" data-filter="archive" href="/blog/#archive"><svg aria-hidden="true" class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg>时间归档</a>
+          <a class="row" href="/" target="_blank" rel="noopener"><svg aria-hidden="true" class="lucide lucide-history" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg>旧版博客<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </nav>
+      </div>
+      <div class="signature">© 2026 Xuanyu Chu</div>
+    </aside>
+    <main id="main" tabindex="-1">
+<article class="post">
+  <header>
+    <a href="/blog/" class="back"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>返回文章列表</a>
+    <h1>【题解】CF1139C Edgy Trees</h1>
+    <div class="meta">
+  <time datetime="2019-04-14"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>2019-04-14</time>
+  <a href="/blog/#topic=%E9%A2%98%E8%A7%A3" data-category="题解"><svg aria-hidden="true" class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> </svg><span>题解</span></a>
+  <span><svg aria-hidden="true" class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16.5 12" /> </svg><span>4<span class="mix-gap"> </span>分钟阅读</span></span>
+</div>
+
+  </header>
+  <div class="prose"><h2 id="s-题目链接-cf1139c-edgy-trees-https-www-luogu-com-cn-problem-cf1139c">题目链接: <a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF1139C">CF1139C Edgy Trees</a></h2>
+<h2 id="s-第一次cf修仙就遇到了这样的神题"><s>第一次<span class="mix-gap"> </span>CF<span class="mix-gap"> </span>修仙就遇到了这样的神题</s></h2>
+<p>行吧 <s>其实也不是很难</s></p>
+<p><img src="fceedad9154dba8252692b9078d5d0099b72c637.png" alt="pic1"></p>
+<p>题意大概就是让你找出一棵有<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></eq><span class="mix-gap"> </span>个点的边带色的树上，<strong>依次</strong>经过<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>个点，并且该路径是一条好的路径的这<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>个点分别有多少组，好的路径当且仅当这条路径<strong>至少经过一条黑边</strong>(<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">ps</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mord mathnormal">s</span></span></span></span></eq>：可以重复经过同一个点 <s>甚至可以呆着不动</s>)</p>
+<p>注意，同一路径上的点不一定直接相连，但一定要联通！</p>
+<p><s>语文不好 题意讲错了别怪我 还是去看题比较靠谱</s></p>
+<p>这就是树的好处了，两个点之间有且只有一条简单路径</p>
+<p>讲一下我比赛时候的思路吧（以下均用好路、坏路表示好的路径和不好的路径，“长度为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>的路径”表示经过<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>个点的路径）</p>
+<hr>
+<p>首先，先看懂题目 <s>百度翻译</s>，看到<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&lt;</mo><mo>=</mo><msup><mn>10</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">n &lt;= 10^5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></eq>，瞬间慌张 <s>主要是发现不能暴力乱搞</s></p>
+<p>然后，可以发现要保证每条路径上至少有一条黑边，很难用一些效率高的算法维护 <s>可能是我太菜了不会做</s></p>
+<p>所以考虑反方向思考，找出所有的坏路，拿路径总数去减去坏路个数，就可以得到好路的个数了</p>
+<p><strong>建议往下看之前，先把几个样例想明白</strong></p>
+<hr>
+<p>首先，很快就可以得到：路径总数<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msup><mi>n</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">= n^k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span></eq>，因为可以随便枚举<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>个点</p>
+<p>然后就是怎么求坏路个数了</p>
+<p><img src="fceedad9154dba8252692b9078d5d0099b72c637.png" alt="pic1"></p>
+<p>这是原图</p>
+<p>怎么样才能求出坏路呢？也就是如何才能使得路径上的点的整个过程中没有黑边</p>
+<h2 id="s-那就把黑边删掉"><s>那就把黑边删掉</s></h2>
+<p>其实思路是对的</p>
+<p>当我们把上面的图中所有的黑边全部去掉，会变成这个样子</p>
+<p><img src="https://cdn.luogu.com.cn/upload/pic/56565.png" alt="pic2"></p>
+<p>不难发现这棵树变成了几个联通块，并且块内不存在黑边和环</p>
+<p>那么，很快就能够发现设一个联通块内的点数为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></eq><span class="mix-gap"> </span>的时候，长度为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>的路径一共<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">x^k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span></span></span></span></span></span></span></eq><span class="mix-gap"> </span>个，并且这些路径，全部都是坏路！（因为整个联通块中间没有黑边，所以在联通块中无论如何选择，路径上都不可能有黑边 <s>太显然了</s>）</p>
+<p>所以，我们的思路就确定啦，分别求出所有路径个数和每个红边联通块中的路径个数，相减即可</p>
+<p>那么，怎么维护红联通块内点的个数呢</p>
+<h4 id="s-显然是-冰茶几-并查集">显然是 <s>冰茶几</s> 并查集</h4>
+<p>最后再乱搞，加一个快速幂</p>
+<p>复杂度不会算，应该还是比较快的 <s>我太弱了</s></p>
+<h3 id="s-code">Code：</h3>
+<pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1e5</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> mod = <span class="hljs-number">1e9</span> + <span class="hljs-number">7</span>;
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> ll long long<span class="hljs-comment">//记得开long long！！</span></span>
+
+ll n,k,ans;
+ll cnt[MAXN];
+ll f[MAXN];
+
+<span class="hljs-function">ll <span class="hljs-title">find</span><span class="hljs-params">(ll x)</span> </span>{
+	<span class="hljs-keyword">if</span>(x == f[x]) <span class="hljs-keyword">return</span> x;
+	<span class="hljs-keyword">return</span> f[x] = <span class="hljs-built_in">find</span>(f[x]);
+} <span class="hljs-comment">//简单并查集，没啥解释的</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">unity</span><span class="hljs-params">(<span class="hljs-type">int</span> x,<span class="hljs-type">int</span> y)</span> </span>{
+	<span class="hljs-keyword">if</span>(<span class="hljs-built_in">find</span>(x) != <span class="hljs-built_in">find</span>(y))
+		f[<span class="hljs-built_in">find</span>(x)] = <span class="hljs-built_in">find</span>(y);
+} <span class="hljs-comment">//并查集合并操作</span>
+
+<span class="hljs-function">ll <span class="hljs-title">qpow</span><span class="hljs-params">(ll a,ll b)</span> </span>{
+    ll res = <span class="hljs-number">1</span>,base = a;
+    <span class="hljs-keyword">while</span>(b) {
+        <span class="hljs-keyword">if</span>(b &amp; <span class="hljs-number">1</span>) (res *= base) %= mod;
+        (base *= base) %= mod;
+        b &gt;&gt;= <span class="hljs-number">1</span>;
+    }
+    <span class="hljs-keyword">return</span> res;
+} <span class="hljs-comment">// 快速幂</span>
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+	cin &gt;&gt; n &gt;&gt; k;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+		f[i] = i; <span class="hljs-comment">//并查集初始化</span>
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>,x,y,col;i &lt; n; ++i) {
+		cin &gt;&gt; x &gt;&gt; y &gt;&gt; col;
+		<span class="hljs-keyword">if</span>(col == <span class="hljs-number">0</span>) <span class="hljs-built_in">unity</span>(x,y);<span class="hljs-comment">//如果是红边，就合并，就可以得到红联通块 </span>
+	}
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+		cnt[<span class="hljs-built_in">find</span>(i)]++; <span class="hljs-comment">//每一个并查集中间祖先的cnt中记录整个联通块中点的个数</span>
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+		<span class="hljs-keyword">if</span>(f[i] == i) (ans += <span class="hljs-built_in">qpow</span>(cnt[i],k)) %= mod;<span class="hljs-comment">//如果这是一个新的联通块，就加上cnt[i]^k</span>
+	cout &lt;&lt; (<span class="hljs-built_in">qpow</span>(n,k) + mod - ans) % mod &lt;&lt; endl; <span class="hljs-comment">//最后用总数减去所有联通块内路径的和，记得取模！！还有注意负数的情况</span>
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; <span class="hljs-comment">//华丽地结束</span>
+}
+</code></pre>
+<p>初二的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mi>I</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">OIer</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span></span></span></span></eq>，请多关照</p>
+</div>
+  <div class="tags">
+  <a href="/blog/#tag=%E5%9B%BE%E8%AE%BA"><span>#</span>图论</a><a href="/blog/#tag=%E8%AE%A1%E6%95%B0"><span>#</span>计数</a><a href="/blog/#tag=%E5%B9%B6%E6%9F%A5%E9%9B%86"><span>#</span>并查集</a>
+</div>
+
+  <nav class="adjacent" aria-label="相邻文章">
+    <a href="/blog/archive-5/"><small>← 上一篇</small>【题解】Luogu-P3538 [POI2012]OKR-A Horrible Poem</a>
+    <a class="next" href="/blog/archive-3/"><small>下一篇 →</small>【题解】Luogu-P2622<span class="mix-gap"> </span>关灯问题<span class="mix-gap"> </span>II</a>
+  </nav>
+</article>
+</main>
+  </div>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="input-row"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input type="search" placeholder="搜索标题、标签和正文…" aria-label="搜索关键词" autocomplete="off"><button class="icon" id="close-search" aria-label="关闭搜索"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <button id="to-top" class="icon" hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+</body>
+</html>

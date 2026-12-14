@@ -1,0 +1,211 @@
+
+<!doctype html>
+<html lang="zh-CN" data-root="/blog/" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【题解】Luogu-P3538 [POI2012]OKR-A Horrible Poem · Xuanyu Chu&#39;s Blog</title>
+  <meta name="description" content="题意简介：给你一个字符串，并且有 q 次询问，每一次询问给一段区间，问该字符串的这个区间中循环节最短的长度">
+  
+  <meta name="author" content="Xuanyu Chu">
+  <link rel="canonical" href="https://chuxuanyu07.github.io/blog/archive-5/">
+  <link rel="icon" href="/blog/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
+  <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/blog/assets/katex.css">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <script defer src="/blog/assets/spacing.js"></script>
+  <script defer src="/blog/assets/main.js?v=5"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="frame bar">
+      <button class="icon mobile" id="open-nav" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+      <a class="brand" href="/blog/"><img width="34" height="34" alt="" src="/blog/assets/logo.svg"><span>Xuanyu Chu&#39;s Blog</span></a>
+      <nav aria-label="常用工具" class="tools">
+        <button class="search" id="open-search" aria-label="搜索文章" aria-haspopup="dialog"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <a class="icon github" aria-label="GitHub" title="GitHub" href="https://github.com/chuxuanyu07" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-github" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a>
+        <button class="icon" id="theme" aria-label="切换到浅色模式"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      </nav>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div id="overlay" hidden></div>
+  <div class="frame workspace">
+    <aside id="sidebar" aria-label="侧边栏">
+      <div class="side-inner">
+        <div class="side-heading">
+          <h2>本文目录</h2>
+          
+          <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        
+          <nav class="outline" aria-label="本文目录">
+            <a href="#main" class="here">【题解】Luogu-P3538 [POI2012]OKR-A Horrible Poem</a>
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E9%A2%98%E7%9B%AE%E9%93%BE%E6%8E%A5-p3538-poi2012-okr-a-horrible-poem-https-www-luogu-com-cn-problem-p3538"><span class="toc-text">题目链接：P3538【POI2012】OKR-A Horrible Poem</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-hash"><span class="toc-text">Hash！</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E6%B3%A8%E6%84%8F%E4%B8%8A%E9%9D%A2%E6%98%AF%E5%BE%AA%E7%8E%AF%E8%8A%82%E5%BE%AA%E7%8E%AF%E6%AC%A1%E6%95%B0-%E4%B8%8D%E6%98%AF%E5%BE%AA%E7%8E%AF%E8%8A%82%E9%95%BF%E5%BA%A6-%E8%AF%B7%E5%8B%BF%E6%90%9E%E6%B7%B7"><span class="toc-text">注意上面是循环节循环次数！！！不是循环节长度 请勿搞混</span></a></li></ol></li></ol>
+          </nav>
+        
+        <nav class="more" aria-label="其他链接">
+          <a class="row" data-filter="archive" href="/blog/#archive"><svg aria-hidden="true" class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg>时间归档</a>
+          <a class="row" href="/" target="_blank" rel="noopener"><svg aria-hidden="true" class="lucide lucide-history" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg>旧版博客<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </nav>
+      </div>
+      <div class="signature">© 2026 Xuanyu Chu</div>
+    </aside>
+    <main id="main" tabindex="-1">
+<article class="post">
+  <header>
+    <a href="/blog/" class="back"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>返回文章列表</a>
+    <h1>【题解】Luogu-P3538 [POI2012]OKR-A Horrible Poem</h1>
+    <div class="meta">
+  <time datetime="2019-04-23"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>2019-04-23</time>
+  <a href="/blog/#topic=%E9%A2%98%E8%A7%A3" data-category="题解"><svg aria-hidden="true" class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> </svg><span>题解</span></a>
+  <span><svg aria-hidden="true" class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16.5 12" /> </svg><span>4<span class="mix-gap"> </span>分钟阅读</span></span>
+</div>
+
+  </header>
+  <div class="prose"><h2 id="s-题目链接-p3538-poi2012-okr-a-horrible-poem-https-www-luogu-com-cn-problem-p3538">题目链接：<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P3538">P3538【POI2012】OKR-A Horrible Poem</a></h2>
+<p>题意简介：给你一个字符串，并且有<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span></eq><span class="mix-gap"> </span>次询问，每一次询问给一段区间，问该字符串的这个区间中循环节最短的长度</p>
+<p>应该很好理解了 <s>你要是告诉我你不晓得循环节 那我也没得办法</s></p>
+<p><strong><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>x</mi><mi>a</mi><mi>m</mi><mi>p</mi><mi>l</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">Example</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal">x</span><span class="mord mathnormal">am</span><span class="mord mathnormal" style="margin-right:0.0197em;">pl</span><span class="mord mathnormal">e</span></span></span></span></eq></strong>：</p>
+<pre><code>8
+aaabcabc
+3
+1 3
+3 8
+4 8
+</code></pre>
+<p>这是样例</p>
+<p>在第一个询问中，询问区间<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq> ~ <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></eq><span class="mix-gap"> </span>中的最短循环节。该字串为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>a</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">aaa</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">aaa</span></span></span></span></eq>，显然最短循环节长度为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq></p>
+<p>第二个询问，问区间<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></eq> ~ <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn></mrow><annotation encoding="application/x-tex">8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></eq><span class="mix-gap"> </span>中最短循环节，即<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mi>c</mi><mi>a</mi><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">abcabc</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">ab</span><span class="mord mathnormal">c</span><span class="mord mathnormal">ab</span><span class="mord mathnormal">c</span></span></span></span></eq>，显然是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></eq></p>
+<p>第三个询问，区间<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span></eq> ~ <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn></mrow><annotation encoding="application/x-tex">8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span></eq>，即<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>c</mi><mi>a</mi><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">bcabc</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal">c</span><span class="mord mathnormal">ab</span><span class="mord mathnormal">c</span></span></span></span></eq>，这个就只能是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></eq><span class="mix-gap"> </span>啦</p>
+<p>所以输出</p>
+<pre><code>1
+3
+5
+</code></pre>
+<hr>
+<p>所以应该怎样做呢？</p>
+<h2 id="s-hash"><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>a</mi><mi>s</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">Hash</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord mathnormal">a</span><span class="mord mathnormal">s</span><span class="mord mathnormal">h</span></span></span></span></eq>！</h2>
+<p><s>你别告诉我你不晓得哈希</s></p>
+<p>不知道没关系，给你一个链接：<a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P3370">P3370【模板】字符串哈希</a></p>
+<p>这里还需要知道一些哈希的基本操作，可以度娘自行搜索一下其他巨佬的博客，蒟蒻我在这里就不浪费时间啦</p>
+<p>麻烦搞懂了哈希之后再往下看</p>
+<hr>
+<p>为什么会想到哈希呢</p>
+<p>因为哈希可以快速判断两个字串是否相同，而循环节正是<strong>一个连续重复出现的字串</strong>，并且本题只有一个字符串，只需做一次哈希即可</p>
+<p>而这里我们需要判断一个子串是否为一个字符串的循环节，但如果一次次循环去判断，稍微有些慢了</p>
+<p>所以这里扔一个快速判断的方法（用<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">s[i][j]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">[</span><span class="mord mathnormal">i</span><span class="mclose">]</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">]</span></span></span></span></eq><span class="mix-gap"> </span>表示串<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></eq><span class="mix-gap"> </span>从第<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></eq><span class="mix-gap"> </span>到第<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></eq><span class="mix-gap"> </span>位）</p>
+<p>若要判断该串的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">[</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">s[1][len]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">[</span><span class="mord">1</span><span class="mclose">]</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mclose">]</span></span></span></span></eq><span class="mix-gap"> </span>这个字串是循环节，只需要<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">[</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>r</mi><mo>−</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false">]</mo><mo>=</mo><mo>=</mo><mi>s</mi><mo stretchy="false">[</mo><mn>1</mn><mo>+</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false">]</mo><mo stretchy="false">[</mo><mi>r</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">s[1][r - len] == s[1 + len][r]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">[</span><span class="mord">1</span><span class="mclose">]</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">==</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">[</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mclose">]</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">]</span></span></span></span></eq><span class="mix-gap"> </span>即可</p>
+<hr>
+<p>那每次都暴力枚举每一个长度吗？<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>O</mi><mi>N</mi><mi>O</mi><mi>N</mi><mi>O</mi></mrow><annotation encoding="application/x-tex">NO NO NO</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span></span></span></span></eq></p>
+<p>实际上，当一个串长<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">len</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span></span></span></span></eq><span class="mix-gap"> </span>时，其<strong>循环节循环次数</strong>一定是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">len</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span></span></span></span></eq><span class="mix-gap"> </span>的约数 <s>太显然了</s></p>
+<h3 id="s-注意上面是循环节循环次数-不是循环节长度-请勿搞混">注意上面是循环节循环次数！！！不是循环节长度 请勿搞混</h3>
+<p>并且，当这个串中间每个字母分别出现<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq><span class="mix-gap"> </span>次的时候，循环节循环次数必须是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>c</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">gcd</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">c</span><span class="mord mathnormal">d</span></span></span></span></eq>(<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">len</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span></span></span></span></eq>，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">C_a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>,<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">C_b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>.....,<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">C_z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></eq>) 的约数，因为每一种字母出现的次数必须可以平均分在每一个循环节中</p>
+<hr>
+<p>那么这样就很简单了，只要用前缀和维护一下区间内字符个数即可</p>
+<p>自认为讲得很清楚了，上代码</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// luogu-judger-enable-o2 //不要脸的O2</span>
+<span class="hljs-comment">//Code By CXY</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;cctype&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;cmath&gt;</span></span>
+
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> ll unsigned long long</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">5e5</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> base = <span class="hljs-number">131</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">1e9</span>;
+
+<span class="hljs-type">int</span> n,q;
+<span class="hljs-type">int</span> f[MAXN][<span class="hljs-number">27</span>];
+<span class="hljs-type">char</span> c[MAXN];
+ll hash[MAXN],ans = INF;
+ll power[MAXN];
+
+<span class="hljs-keyword">template</span> &lt;<span class="hljs-keyword">typename</span> T&gt; <span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">read</span><span class="hljs-params">(T &amp;a)</span> </span>{
+    a = <span class="hljs-number">0</span>;<span class="hljs-type">char</span> c = <span class="hljs-built_in">getchar</span>();<span class="hljs-type">int</span> f = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span>(!<span class="hljs-built_in">isdigit</span>(c)) {<span class="hljs-keyword">if</span>(c == <span class="hljs-string">&#x27;-&#x27;</span>) f = <span class="hljs-number">-1</span>;c = <span class="hljs-built_in">getchar</span>();}
+    <span class="hljs-keyword">while</span>(<span class="hljs-built_in">isdigit</span>(c)) {a = (a &lt;&lt; <span class="hljs-number">3</span>) + (a &lt;&lt; <span class="hljs-number">1</span>) + (c ^ <span class="hljs-number">48</span>);c = <span class="hljs-built_in">getchar</span>();}
+    a *= f;
+} <span class="hljs-comment">// 快读</span>
+
+<span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">Get_Hash</span><span class="hljs-params">()</span> </span>{
+    power[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+        power[i] = power[i - <span class="hljs-number">1</span>] * base;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+        hash[i] = hash[i - <span class="hljs-number">1</span>] * base + (c[i] - <span class="hljs-string">&#x27;a&#x27;</span> + <span class="hljs-number">1</span>);
+} <span class="hljs-comment">// 哈希初始化</span>
+
+<span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">Getf</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i) {
+        <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> j = <span class="hljs-number">1</span>;j &lt;= <span class="hljs-number">26</span>; ++j)
+            f[i][j] = f[i - <span class="hljs-number">1</span>][j];
+        f[i][c[i] - <span class="hljs-string">&#x27;a&#x27;</span> + <span class="hljs-number">1</span>]++; 
+    }
+}<span class="hljs-comment">//前缀和 可以快速求出一个子串中间每个字母出现的个数</span>
+
+<span class="hljs-function">ll <span class="hljs-title">gcd</span><span class="hljs-params">(ll x,ll y)</span> </span>{
+    <span class="hljs-keyword">if</span>(y == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> x;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">gcd</span>(y,x % y);
+} <span class="hljs-comment">//你别告诉我你不会求gcd</span>
+
+<span class="hljs-function"><span class="hljs-keyword">inline</span> ll <span class="hljs-title">Getval</span><span class="hljs-params">(ll l,ll r)</span> </span>{<span class="hljs-keyword">return</span> (hash[r] - hash[l - <span class="hljs-number">1</span>] * power[r - l + <span class="hljs-number">1</span>]);} <span class="hljs-comment">//哈希基本操作 得到一个字串的哈希值 记得要乘上幂</span>
+<span class="hljs-function"><span class="hljs-keyword">inline</span> ll <span class="hljs-title">Getnum</span><span class="hljs-params">(ll l,ll r,ll k)</span> </span>{<span class="hljs-keyword">return</span> f[r][k] - f[l - <span class="hljs-number">1</span>][k];} <span class="hljs-comment">//找一个字母k在字串l~r中间出现的次数</span>
+
+<span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(ll l,ll r,ll len)</span> </span>{
+    <span class="hljs-keyword">if</span>(<span class="hljs-built_in">Getval</span>(l,r - len) == <span class="hljs-built_in">Getval</span>(l + len,r)) <span class="hljs-comment">//快速判断是否为循环节</span>
+        ans = <span class="hljs-built_in">min</span>(ans,len); <span class="hljs-comment">//更新答案</span>
+} <span class="hljs-comment">//判断+修改函数</span>
+
+<span class="hljs-function"><span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">Doit</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-type">int</span> x,y;
+    <span class="hljs-built_in">read</span>(x);<span class="hljs-built_in">read</span>(y);
+    ll vgcd = y - x + <span class="hljs-number">1</span>;ans = INF;<span class="hljs-comment">//vgcd一开始设为串长 即为循环节循环次数</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= <span class="hljs-number">26</span>; ++i)
+        vgcd = <span class="hljs-built_in">gcd</span>(vgcd,<span class="hljs-built_in">Getnum</span>(x,y,i)); <span class="hljs-comment">//对每一个字母的出现次数取gcd</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">register</span> <span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i * i &lt;= vgcd; ++i) {<span class="hljs-comment">//枚举循环次数</span>
+        <span class="hljs-keyword">if</span>(vgcd % i) <span class="hljs-keyword">continue</span>; <span class="hljs-comment">//循环次数必须是vgcd的约数</span>
+        <span class="hljs-built_in">update</span>(x,y,(y - x + <span class="hljs-number">1</span>) / i);<span class="hljs-comment">//注意！当循环次数为i时，循环节长度为((y - x + 1) / i)</span>
+        <span class="hljs-built_in">update</span>(x,y,((y - x + <span class="hljs-number">1</span>) / (vgcd / i)));<span class="hljs-comment">//同样枚举循环次数为(vgcd / i)的情况</span>
+    }
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>,ans);
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+    <span class="hljs-built_in">read</span>(n);
+    <span class="hljs-built_in">gets</span>(c + <span class="hljs-number">1</span>);
+    <span class="hljs-built_in">Get_Hash</span>(); <span class="hljs-built_in">Getf</span>();
+    <span class="hljs-built_in">read</span>(q);
+    <span class="hljs-keyword">while</span>(q--) <span class="hljs-built_in">Doit</span>();<span class="hljs-comment">//每次询问就进行一次操作</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<span class="hljs-comment">//华丽地结束</span>
+}
+</code></pre>
+<p>就这样 <s>水掉了</s> 做完了一道紫题，其实理一下这道题中间哈希只是帮助 <s>数论才是精髓</s></p>
+<p>初二的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mi>I</mi><mi>e</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">OIer</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span></span></span></span></eq>，请多关照</p>
+</div>
+  <div class="tags">
+  <a href="/blog/#tag=%E5%AD%97%E7%AC%A6%E4%B8%B2"><span>#</span>字符串</a><a href="/blog/#tag=Hash"><span>#</span>Hash</a>
+</div>
+
+  <nav class="adjacent" aria-label="相邻文章">
+    <a href="/blog/archive-6/"><small>← 上一篇</small>【题解】Luogu-P4180<span class="mix-gap"> </span>严格次小生成树</a>
+    <a class="next" href="/blog/archive-4/"><small>下一篇 →</small>【题解】CF1139C Edgy Trees</a>
+  </nav>
+</article>
+</main>
+  </div>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="input-row"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input type="search" placeholder="搜索标题、标签和正文…" aria-label="搜索关键词" autocomplete="off"><button class="icon" id="close-search" aria-label="关闭搜索"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <button id="to-top" class="icon" hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+</body>
+</html>

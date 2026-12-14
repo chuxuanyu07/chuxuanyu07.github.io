@@ -1,0 +1,136 @@
+
+<!doctype html>
+<html lang="zh-CN" data-root="/blog/" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【鲜花】雅礼蓝书信名额分配 &amp; 费用流 · Xuanyu Chu&#39;s Blog</title>
+  <meta name="description" content="第一次把 OI 知识运用到实际里去！ 高三的时候了解到雅礼有一个传统的活动叫“情系雅礼蓝”，大概是上一届的学长学姐为高三的学弟学妹组织了一系列活动啥的。">
+  
+  <meta name="author" content="Xuanyu Chu">
+  <link rel="canonical" href="https://chuxuanyu07.github.io/blog/archive-689/">
+  <link rel="icon" href="/blog/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
+  <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/blog/assets/katex.css">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <script defer src="/blog/assets/spacing.js"></script>
+  <script defer src="/blog/assets/main.js?v=5"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="frame bar">
+      <button class="icon mobile" id="open-nav" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+      <a class="brand" href="/blog/"><img width="34" height="34" alt="" src="/blog/assets/logo.svg"><span>Xuanyu Chu&#39;s Blog</span></a>
+      <nav aria-label="常用工具" class="tools">
+        <button class="search" id="open-search" aria-label="搜索文章" aria-haspopup="dialog"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <a class="icon github" aria-label="GitHub" title="GitHub" href="https://github.com/chuxuanyu07" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-github" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a>
+        <button class="icon" id="theme" aria-label="切换到浅色模式"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      </nav>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div id="overlay" hidden></div>
+  <div class="frame workspace">
+    <aside id="sidebar" aria-label="侧边栏">
+      <div class="side-inner">
+        <div class="side-heading">
+          <h2>本文目录</h2>
+          
+          <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        
+          <nav class="outline" aria-label="本文目录">
+            <a href="#main" class="here">【鲜花】雅礼蓝书信名额分配 &amp; 费用流</a>
+            <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E6%96%B9%E6%A1%88%E6%8F%8F%E8%BF%B0"><span class="toc-text">方案描述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%90%8D%E9%A2%9D%E5%88%86%E9%85%8D%E7%9A%84%E5%85%B7%E4%BD%93%E6%96%B9%E5%BC%8F"><span class="toc-text">名额分配的具体方式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E6%96%B9%E6%A1%88-2-%E5%AD%98%E5%9C%A8%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">方案<span class="mix-gap"> </span>2<span class="mix-gap"> </span>存在的问题</span></a></li></ol>
+          </nav>
+        
+        <nav class="more" aria-label="其他链接">
+          <a class="row" data-filter="archive" href="/blog/#archive"><svg aria-hidden="true" class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg>时间归档</a>
+          <a class="row" href="/" target="_blank" rel="noopener"><svg aria-hidden="true" class="lucide lucide-history" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg>旧版博客<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </nav>
+      </div>
+      <div class="signature">© 2026 Xuanyu Chu</div>
+    </aside>
+    <main id="main" tabindex="-1">
+<article class="post">
+  <header>
+    <a href="/blog/" class="back"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>返回文章列表</a>
+    <h1>【鲜花】雅礼蓝书信名额分配 &amp; 费用流</h1>
+    <div class="meta">
+  <time datetime="2023-12-04"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>2023-12-04</time>
+  <a href="/blog/#topic=%E9%9A%8F%E7%AC%94" data-category="随笔"><svg aria-hidden="true" class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> </svg><span>随笔</span></a>
+  <span><svg aria-hidden="true" class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16.5 12" /> </svg><span>5<span class="mix-gap"> </span>分钟阅读</span></span>
+</div>
+
+  </header>
+  <div class="prose"><p>第一次把<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>OI</mtext></mrow><annotation encoding="application/x-tex">\text{OI}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">OI</span></span></span></span></span></eq><span class="mix-gap"> </span>知识运用到实际里去！</p>
+<h3 id="s-前言">前言</h3>
+<p>高三的时候了解到雅礼有一个传统的活动叫“情系雅礼蓝”，大概是上一届的学长学姐为高三的学弟学妹组织了一系列活动啥的。</p>
+<p>其中有一项内容是一对一匹配高校的学长学姐和高三的学弟学妹进行书信交流。高三的时候因为比较摆（？），而且有点迷茫和焦虑，所以我非常积极地参加了这个活动，并且找到了在<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>THU</mtext></mrow><annotation encoding="application/x-tex">\text{THU}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">THU</span></span></span></span></span></eq><span class="mix-gap"> </span>的一位我很小的时候就认识的学姐进行了交流 <s>当时还询问了如何学化学之类的问题 虽然最后化学还是学成了依托</s></p>
+<p>上大学之后和一位同学一起接下了这一届的雅礼蓝任务，并对书信交流活动进行了一些不知道是优化还是劣化的改动。</p>
+<h3 id="s-方案描述">方案描述</h3>
+<p>去年的形式是给高三的每个班级分配<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></eq><span class="mix-gap"> </span>个某大学的书信名额，有需要的话班级之间调换，并一次性直接写信过去。我们认为可能存在这样的问题：</p>
+<ol>
+<li>不同班级的积极性不同，且名额分配很难做到公平公正（例如竞赛班的清北名额肯定是最多的）；</li>
+<li>直接写信过去，回信的人并不确定，这也限制了写信者可写的内容。</li>
+</ol>
+<p>于是我们捏出了这样一套新的方案：</p>
+<p>首先，发放“申请表”，上面有所有大学可供的名额数量，每位同学可以选择三个“志愿”，并简述自己想要了解的问题。</p>
+<p>接下来，由我们收集“申请表”并进行名额分配，完成了高三学弟学妹 &amp; 高校 &amp; 学长学姐的对应之后，再发放信纸进行书信交流。</p>
+<p>这个方法有这样一些优势：</p>
+<ol>
+<li>“志愿”的填写由学生自行决定，避免了名额分配不均，或班级之间大幅度交换名额等问题；</li>
+<li>学生在写信的时候已经明确了收信方，于是写信内容可以更有针对性；</li>
+<li><s>看起来更公平，可能甩给我们的锅比较少</s>。</li>
+</ol>
+<p>确定方案之后，接下来最关键的步骤就是如何分配名额了。</p>
+<h3 id="s-名额分配的具体方式">名额分配的具体方式</h3>
+<p>名额分配分为两步：学弟学妹<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></eq><span class="mix-gap"> </span>高校<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></eq><span class="mix-gap"> </span>学长学姐。</p>
+<p>当学弟学妹已经分配到高校之后，只需要将申请表统一发到该学校，并让学长学姐自行认领即可。于是我们只需要讨论第一个步骤的实现方式。</p>
+<h4 id="s-方案-1-人工">方案<span class="mix-gap"> </span>1：人工</h4>
+<p>在申请表的信息录入之前，设想的方案只需要人工操作，按照志愿顺序直接分配，人数过多就随机选择一下啥的。</p>
+<p>后来看到申请表全貌之后，发现存在以下问题：</p>
+<ol>
+<li>一些大学非常火爆 <s>好像不包括华子</s>，直接按上述方法操作可能导致一些人三个志愿都选不上；</li>
+<li>方案比较“鼠目寸光”，或导致一些大学分不到名额，一些大学过载，可能会打击学长学姐的积极性；</li>
+<li>方案确定后如果要进行适当修改，工作量会很大；</li>
+<li><s>要靠人来做，好累</s>。</li>
+</ol>
+<h4 id="s-方案-2-费用流">方案<span class="mix-gap"> </span>2：费用流</h4>
+<p>容易从中抽象出一个匹配问题的模型。只需要定义如何给一个方案计算收益，就可以使用最大费用最大流来求出全局最优解了。</p>
+<p>目前设置了以下参数：</p>
+<ol>
+<li>一位学生（是否学生会？）选中第一/第二/第三志愿的收益；</li>
+<li>一个大学多收到一张申请表的收益（用于避免一个大学收到的申请表太少）；</li>
+<li>一个大学如果“过载”，需要扣除的收益。</li>
+</ol>
+<p>于是容易求出在某固定参数下的全局最优解。</p>
+<h3 id="s-方案-2-存在的问题">方案<span class="mix-gap"> </span>2<span class="mix-gap"> </span>存在的问题</h3>
+<p>经过一些玄学调参，我发现了如下问题：</p>
+<ol>
+<li>“第一志愿”的重要性难以凸显；</li>
+<li>靠后志愿的差异可能直接导致结果的不同：例如两个人只有第三志愿不同，那么第三志愿冷门的人会被直接分配到第三志愿，这是明显不合理的；</li>
+<li>如何分配参数之间的大小关系，数量级之间应该满足什么公式。</li>
+</ol>
+<p>目前还没想到咋解决 <s>让雅礼蓝的朋友们一起手动改改得了（</s>，如果居然真的有人能看到这篇文章，也欢迎大家在评论区帮俺想想处理方法/kel</p>
+</div>
+  <div class="tags">
+  <a href="/blog/#tag=%E8%B4%B9%E7%94%A8%E6%B5%81"><span>#</span>费用流</a>
+</div>
+
+  <nav class="adjacent" aria-label="相邻文章">
+    <a href="/blog/archive-691/"><small>← 上一篇</small>【鲜花】高考英语和“衡水体”</a>
+    <a class="next" href="/blog/archive-622/"><small>下一篇 →</small>【学习笔记】数学课记录 - 23<span class="mix-gap"> </span>秋</a>
+  </nav>
+</article>
+</main>
+  </div>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="input-row"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input type="search" placeholder="搜索标题、标签和正文…" aria-label="搜索关键词" autocomplete="off"><button class="icon" id="close-search" aria-label="关闭搜索"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <button id="to-top" class="icon" hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+</body>
+</html>

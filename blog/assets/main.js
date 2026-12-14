@@ -69,6 +69,7 @@ if ($('#articles')) {
     label(fold,closed ? '展开全部分类' : '折叠全部分类');
   }
   folders.forEach(folder=>{
+    if (all('li',folder).length>6) expand(folder,false);
     $('button',folder).onclick=()=>expand(folder,$('ul',folder).hidden);
     $('a',folder).onclick=()=>expand(folder,true);
   });
@@ -93,7 +94,10 @@ if ($('#articles')) {
     if (reverse) items.reverse();
     setMixedText($('#heading'), archive ? '时间归档' : filter ? filter.slice(filter.indexOf('=')+1) : reverse ? '全部文章' : '最新文章');
     all('[data-filter]').forEach(el=>{
-      if (el.dataset.filter===filter) el.setAttribute('aria-current','page');
+      if (el.dataset.filter===filter) {
+        el.setAttribute('aria-current','page');
+        if (el.closest('.folder')) expand(el.closest('.folder'),true);
+      }
       else el.removeAttribute('aria-current');
     });
     feed.classList.toggle('slim',archive||compact);

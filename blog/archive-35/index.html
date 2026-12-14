@@ -1,0 +1,253 @@
+
+<!doctype html>
+<html lang="zh-CN" data-root="/blog/" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【学习笔记】KD-Tree · Xuanyu Chu&#39;s Blog</title>
+  <meta name="description" content="早有耳闻，只是一直懒得学，搞完军训没事做，就顺便来学一学。 KD-Tree 具有二叉搜索树的形态，每次会根据某一维度将高维平面进行划分，例如在二维平面上，每一次可能以纵坐标或横坐标对所有的点进行划分，从而实现对整个二维平面的划分。">
+  
+  <meta name="author" content="Xuanyu Chu">
+  <link rel="canonical" href="https://chuxuanyu07.github.io/blog/archive-35/">
+  <link rel="icon" href="/blog/assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
+  <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <link rel="stylesheet" href="/blog/assets/katex.css">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <script defer src="/blog/assets/spacing.js"></script>
+  <script defer src="/blog/assets/main.js?v=5"></script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body>
+  <a href="#main" class="skip">跳到正文</a>
+  <header class="mast">
+    <div class="frame bar">
+      <button class="icon mobile" id="open-nav" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+      <a class="brand" href="/blog/"><img width="34" height="34" alt="" src="/blog/assets/logo.svg"><span>Xuanyu Chu&#39;s Blog</span></a>
+      <nav aria-label="常用工具" class="tools">
+        <button class="search" id="open-search" aria-label="搜索文章" aria-haspopup="dialog"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span>搜索文章</span><kbd>⌘ K</kbd></button>
+        <a class="icon github" aria-label="GitHub" title="GitHub" href="https://github.com/chuxuanyu07" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="lucide lucide-github" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /> </svg></a>
+        <button class="icon" id="theme" aria-label="切换到浅色模式"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      </nav>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div id="overlay" hidden></div>
+  <div class="frame workspace">
+    <aside id="sidebar" aria-label="侧边栏">
+      <div class="side-inner">
+        <div class="side-heading">
+          <h2>本文目录</h2>
+          
+          <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+        </div>
+        
+          <nav class="outline" aria-label="本文目录">
+            <a href="#main" class="here">【学习笔记】KD-Tree</a>
+            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E6%AD%A3%E9%A2%98"><span class="toc-text">正题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E7%BB%B4%E6%8A%A4%E4%BF%A1%E6%81%AF"><span class="toc-text">维护信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%BB%BA%E6%A0%91"><span class="toc-text">建树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E6%8F%92%E5%85%A5"><span class="toc-text">插入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%88%A0%E9%99%A4"><span class="toc-text">删除</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E9%87%8D%E6%9E%84"><span class="toc-text">重构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%89%AA%E6%9E%9D"><span class="toc-text">剪枝</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E4%B9%A0%E9%A2%98"><span class="toc-text">习题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cqoi2016-k%E8%BF%9C%E7%82%B9%E5%AF%B9-https-www-luogu-com-cn-problem-p4357"><span class="toc-text">[CQOI2016]K<span class="mix-gap"> </span>远点对</span></a></li></ol></li></ol>
+          </nav>
+        
+        <nav class="more" aria-label="其他链接">
+          <a class="row" data-filter="archive" href="/blog/#archive"><svg aria-hidden="true" class="lucide lucide-archive" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg>时间归档</a>
+          <a class="row" href="/" target="_blank" rel="noopener"><svg aria-hidden="true" class="lucide lucide-history" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /> </svg>旧版博客<svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </nav>
+      </div>
+      <div class="signature">© 2026 Xuanyu Chu</div>
+    </aside>
+    <main id="main" tabindex="-1">
+<article class="post">
+  <header>
+    <a href="/blog/" class="back"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg>返回文章列表</a>
+    <h1>【学习笔记】KD-Tree</h1>
+    <div class="meta">
+  <time datetime="2020-08-28"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /> </svg>2020-08-28</time>
+  <a href="/blog/#topic=%E7%AE%97%E6%B3%95%E7%AC%94%E8%AE%B0" data-category="算法笔记"><svg aria-hidden="true" class="lucide lucide-folder" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> </svg><span>算法笔记</span></a>
+  <span><svg aria-hidden="true" class="lucide lucide-clock-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16.5 12" /> </svg><span>7<span class="mix-gap"> </span>分钟阅读</span></span>
+</div>
+
+  </header>
+  <div class="prose"><h2 id="s-前言">前言</h2>
+<p>早有耳闻，<s>只是一直懒得学</s>，搞完军训没事做，就顺便来学一学。</p>
+<hr>
+<h2 id="s-正题">正题</h2>
+<p><a target="_blank" rel="noopener" href="https://oi-wiki.org/ds/kdt/"><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">参考OI</mtext><mtext> </mtext><mtext mathvariant="monospace">Wiki</mtext></mrow><annotation encoding="application/x-tex">\texttt{参考OI Wiki}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt cjk_fallback">参考</span><span class="mord texttt">OI Wiki</span></span></span></span></span></eq></a></p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>是一种可以高效处理<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">k</mtext></mrow><annotation encoding="application/x-tex">\texttt{k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">k</span></span></span></span></span></eq><span class="mix-gap"> </span>维空间信息的数据结构，虽然可以被卡（最低<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></eq>，最高<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>k</mi></mfrac></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{1-\frac{1}{k}})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.204em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-3.363em;margin-right:0.05em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">−</span><span class="mord mtight"><span class="mopen nulldelimiter sizing reset-size3 size6"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8443em;"><span style="top:-2.656em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span style="top:-3.2255em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line mtight" style="border-bottom-width:0.049em;"></span></span><span style="top:-3.384em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.344em;"><span></span></span></span></span></span><span class="mclose nulldelimiter sizing reset-size3 size6"></span></span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></eq>），但在大多数情况下不失为一种优秀的部分分甚至正解算法。</p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>具有二叉搜索树的形态，每次会根据某一维度将高维平面进行划分，例如在二维平面上，每一次可能以纵坐标或横坐标对所有的点进行划分，从而实现对整个二维平面的划分。</p>
+<h3 id="s-维护信息">维护信息</h3>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>中有很多需要维护在某一个节点及其子树下，每一维度的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">max,min</mtext></mrow><annotation encoding="application/x-tex">\texttt{max,min}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.75em;vertical-align:-0.1389em;"></span><span class="mord text"><span class="mord texttt">max,min</span></span></span></span></span></eq>，相当于维护了一个包含该节点及其子树下所有节点的高维平面，部分需要维护删除<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">tag</mtext></mrow><annotation encoding="application/x-tex">\texttt{tag}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7758em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">tag</span></span></span></span></span></eq>，同时对于维护该节点的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">ls,rs</mtext></mrow><annotation encoding="application/x-tex">\texttt{ls,rs}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.75em;vertical-align:-0.1389em;"></span><span class="mord text"><span class="mord texttt">ls,rs</span></span></span></span></span></eq>，我们直接保存其在数组中的位置，因此可以发现空间复杂度是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></eq><span class="mix-gap"> </span>的级别。当然还需要维护题目所要求的信息 <s>废话</s>。</p>
+<h3 id="s-建树">建树</h3>
+<p>单独考虑某一个点上的划分方法时，假设我们已经选择完了根据哪个维度进行划分，那么为了保持整个树尽量优秀，我们希望左右子树尽量平均，因此应该选择在该维度下的 <strong>中位数</strong> 所代表的点，将区间内的点进行划分。</p>
+<p>可以使用<span class="mix-gap"> </span><code>nth_element</code><span class="mix-gap"> </span>函数进行操作，具体来说他可以将第<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>项放在第<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>的位置，并且大于他的在右边，小于的在左边。复杂度<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></eq>。</p>
+<p>需要注意与线段树将点存在叶子节点上不同，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>每次划分之后，都将中位数这个点保存在当前节点上，然后左右儿子递归。</p>
+<p>如何选择该节点根据哪个维度进行划分？可以选择 <strong>方差最大</strong> 的维度 <s>并不懂原理</s>。</p>
+<p>则构建复杂度为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></eq>。</p>
+<h3 id="s-插入">插入</h3>
+<p>当<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>需要支持动态加入一个点，则需要进行插入操作。具体来说，我们在每个节点上记录该节点是根据哪一维度划分的，然后将加入的新点从根节点开始，每次根据所在节点的维度考虑应去左儿子或右儿子。</p>
+<h3 id="s-删除">删除</h3>
+<p>需要支持动态删除时，可以使用惰性删除的方法，也就是在该点上打一个<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">tag</mtext></mrow><annotation encoding="application/x-tex">\texttt{tag}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7758em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">tag</span></span></span></span></span></eq>，删除这个点的贡献即可。</p>
+<h3 id="s-重构">重构</h3>
+<p>不难发现，在上面插入与删除的操作中，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>的形态可以发生很大的变化，因此很有可能导致不平衡。为了尽可能保证效率，当一个节点的子树下方过度不平衡时，我们需要进行重构。</p>
+<p>考虑类似替罪羊树的方法，定义一个重构常数<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></eq>，当一个节点某一儿子的大小占比超过<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></eq>，则对其进行重构。当然，不论是插入还是删除都有可能造成不平衡的发生，因此两种操作中都需要考虑是否重构。通过重构，我们可以保持<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>树高保持在<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></eq><span class="mix-gap"> </span>级别。</p>
+<h3 id="s-剪枝">剪枝</h3>
+<p>由于<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>可以被卡，剪枝是十分重要的。在某一些题目中，可以在每个节点上计算该子树的估价函数，需要注意的是该估价函数 <strong>不能比该子树的最优答案更差</strong>，否则可能剪去最优答案。则若某节点的估价函数比当前最优解要优，则进入节点，否则不用进入了。</p>
+<hr>
+<h2 id="s-习题">习题</h2>
+<h3 id="s-cqoi2016-k远点对-https-www-luogu-com-cn-problem-p4357"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P4357">[CQOI2016]K<span class="mix-gap"> </span>远点对</a></h3>
+<blockquote>
+<p>已知平面内<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></eq><span class="mix-gap"> </span>个点，求欧氏距离第<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>远的点对的距离。</p>
+</blockquote>
+<blockquote>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><msup><mn>10</mn><mn>5</mn></msup><mo separator="true">,</mo><mi>k</mi><mo>≤</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n\le 10^5,k\le 100</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span></eq></p>
+</blockquote>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">Solution</mtext><mo>:</mo></mrow><annotation encoding="application/x-tex">\texttt{Solution}:</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Solution</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span></span></span></span></eq></p>
+<p>首先考虑<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>时的做法，其实也就是平面最远点对。将所有点加入<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">KD-Tree</mtext></mrow><annotation encoding="application/x-tex">\texttt{KD-Tree}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">KD-Tree</span></span></span></span></span></eq><span class="mix-gap"> </span>中，每次对某一个点查询与其最近的点的距离。我们可以设计一个估价函数。</p>
+<p>考虑在某一节点上，当前最优解为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">ans</mtext></mrow><annotation encoding="application/x-tex">\texttt{ans}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord text"><span class="mord texttt">ans</span></span></span></span></span></eq>，则可以将估价函数设计为目标点到该节点所维护的长方形中，四个顶点中最远的顶点的距离。不难发现这样的估价函数一定不劣于该子树内的最优解，因此可以这样设计。</p>
+<p>那拓展到第<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>远呢？可以考虑维护一个小根堆，首先插入<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>个<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">-\infty</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">∞</span></span></span></span></eq>，然后每当到一个节点时，考虑该节点所代表的点与目标点之间的距离与堆顶的大小关系，并及时进行弹出和插入新元素。不难发现小根堆中元素个数恒为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>个，并且最后的堆顶便是第<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>远的点对。</p>
+<p>需要注意的是，该点对是无序的，因此<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></eq><span class="mix-gap"> </span>需要<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\times 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord">2</span></span></span></span></eq>。由于点对距离不可能小于<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></eq>，因此初始化小根堆时，我插入的是<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></eq>。</p>
+<p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">Code:</mtext></mrow><annotation encoding="application/x-tex">\texttt{Code:}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6111em;"></span><span class="mord text"><span class="mord texttt">Code:</span></span></span></span></span></eq></p>
+<pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY07</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-comment">//#define FILE</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-comment">//#define LL long long</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pii pair&lt;int,int&gt;</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> mp make_pair</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> pb push_back</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> fst first</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> scd second</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> inv(x) ksm(x,mod - 2)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> lowbit(x) (x &amp; (-x))</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> p2(x) ((x) * (x))</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> MAXN = <span class="hljs-number">1e5</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> INF = <span class="hljs-number">2e9</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">double</span> PI = <span class="hljs-built_in">acos</span>(<span class="hljs-number">-1</span>);
+<span class="hljs-comment">//const int mod = 1e9 + 7;</span>
+<span class="hljs-comment">//const int mod = 998244353;</span>
+<span class="hljs-comment">//const int G = 3;</span>
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">NODE</span> {
+	<span class="hljs-type">int</span> x,y;
+} s[MAXN];
+
+<span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">typename</span> T&gt; <span class="hljs-keyword">inline</span> <span class="hljs-type">void</span> <span class="hljs-title">read</span><span class="hljs-params">(T &amp;a)</span> </span>{
+	a = <span class="hljs-number">0</span>; <span class="hljs-type">char</span> c = <span class="hljs-built_in">getchar</span>(); <span class="hljs-type">int</span> f = <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">while</span>(c &lt; <span class="hljs-string">&#x27;0&#x27;</span> || c &gt; <span class="hljs-string">&#x27;9&#x27;</span>) {<span class="hljs-keyword">if</span>(c == <span class="hljs-string">&#x27;-&#x27;</span>) f = <span class="hljs-number">-1</span>; c = <span class="hljs-built_in">getchar</span>();}
+	<span class="hljs-keyword">while</span>(c &gt;= <span class="hljs-string">&#x27;0&#x27;</span> &amp;&amp; c &lt;= <span class="hljs-string">&#x27;9&#x27;</span>) {a = a * <span class="hljs-number">10</span> + (c ^ <span class="hljs-number">48</span>); c = <span class="hljs-built_in">getchar</span>();}
+	a *= f;
+}
+
+<span class="hljs-type">int</span> n,k,root;
+<span class="hljs-type">int</span> ls[MAXN],rs[MAXN];
+<span class="hljs-type">int</span> xmax[MAXN],xmin[MAXN],ymax[MAXN],ymin[MAXN];
+priority_queue&lt;<span class="hljs-type">int</span>,vector&lt;<span class="hljs-type">int</span>&gt;,greater&lt;<span class="hljs-type">int</span>&gt; &gt; Q;
+
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmpx</span><span class="hljs-params">(NODE &amp;a,NODE &amp;b)</span> </span>{<span class="hljs-keyword">return</span> a.x &lt; b.x;}
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">cmpy</span><span class="hljs-params">(NODE &amp;a,NODE &amp;b)</span> </span>{<span class="hljs-keyword">return</span> a.y &lt; b.y;}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pushup</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+	xmax[x] = xmin[x] = s[x].x;
+	ymax[x] = ymin[x] = s[x].y;<span class="hljs-comment">//首先设为只有自己</span>
+	<span class="hljs-keyword">if</span>(ls[x]) {
+		xmax[x] = <span class="hljs-built_in">max</span>(xmax[x],xmax[ls[x]]);
+		xmin[x] = <span class="hljs-built_in">min</span>(xmin[x],xmin[ls[x]]);
+		ymax[x] = <span class="hljs-built_in">max</span>(ymax[x],ymax[ls[x]]);
+		ymin[x] = <span class="hljs-built_in">min</span>(ymin[x],ymin[ls[x]]);
+	} 
+	<span class="hljs-keyword">if</span>(rs[x]) {
+		xmax[x] = <span class="hljs-built_in">max</span>(xmax[x],xmax[rs[x]]);
+		xmin[x] = <span class="hljs-built_in">min</span>(xmin[x],xmin[rs[x]]);
+		ymax[x] = <span class="hljs-built_in">max</span>(ymax[x],ymax[rs[x]]);
+		ymin[x] = <span class="hljs-built_in">min</span>(ymin[x],ymin[rs[x]]);	
+	}
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span> </span>{
+	<span class="hljs-keyword">if</span>(l &gt; r) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+	<span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+	<span class="hljs-type">double</span> x1 = <span class="hljs-number">0</span>,xv = <span class="hljs-number">0</span>,y1 = <span class="hljs-number">0</span>,yv = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = l;i &lt;= r; ++i) {
+		x1 += s[i].x;
+		y1 += s[i].y;
+	}
+	x1 /= <span class="hljs-number">1.</span> * (r - l + <span class="hljs-number">1</span>);
+	y1 /= <span class="hljs-number">1.</span> * (r - l + <span class="hljs-number">1</span>);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = l;i &lt;= r; ++i) {
+		xv += <span class="hljs-built_in">p2</span>(s[i].x - x1);
+		yv += <span class="hljs-built_in">p2</span>(s[i].y - y1);
+	}<span class="hljs-comment">//找方差</span>
+	<span class="hljs-keyword">if</span>(xv &gt; yv) <span class="hljs-built_in">nth_element</span>(s + l,s + mid,s + r + <span class="hljs-number">1</span>,cmpx);
+	<span class="hljs-keyword">else</span> <span class="hljs-built_in">nth_element</span>(s + l,s + mid,s + r + <span class="hljs-number">1</span>,cmpy);<span class="hljs-comment">//进行划分</span>
+	ls[mid] = <span class="hljs-built_in">build</span>(l,mid - <span class="hljs-number">1</span>);<span class="hljs-comment">//注意此处右边界为mid-1</span>
+	rs[mid] = <span class="hljs-built_in">build</span>(mid + <span class="hljs-number">1</span>,r);
+	<span class="hljs-built_in">pushup</span>(mid);
+	<span class="hljs-keyword">return</span> mid;
+}
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">f</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span> </span>{
+	<span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(<span class="hljs-built_in">p2</span>(s[a].x - xmax[b]),<span class="hljs-built_in">p2</span>(s[a].x - xmin[b])) + 
+		   <span class="hljs-built_in">max</span>(<span class="hljs-built_in">p2</span>(s[a].y - ymax[b]),<span class="hljs-built_in">p2</span>(s[a].y - ymin[b]));
+}<span class="hljs-comment">//估价函数</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> id)</span> </span>{
+	<span class="hljs-keyword">if</span>(l &gt; r) <span class="hljs-keyword">return</span>;
+	<span class="hljs-type">int</span> mid = (l + r) &gt;&gt; <span class="hljs-number">1</span>;
+	<span class="hljs-type">int</span> val = <span class="hljs-built_in">p2</span>(s[mid].x - s[id].x) + <span class="hljs-built_in">p2</span>(s[mid].y - s[id].y);
+	<span class="hljs-keyword">if</span>(val &gt; Q.<span class="hljs-built_in">top</span>()) {
+		Q.<span class="hljs-built_in">pop</span>();
+		Q.<span class="hljs-built_in">push</span>(val);
+	}
+	<span class="hljs-type">int</span> d1 = <span class="hljs-built_in">f</span>(id,ls[mid]),d2 = <span class="hljs-built_in">f</span>(id,rs[mid]);<span class="hljs-comment">//利用估价函数剪枝</span>
+	<span class="hljs-keyword">if</span>(d1 &gt; Q.<span class="hljs-built_in">top</span>() &amp;&amp; d2 &gt; Q.<span class="hljs-built_in">top</span>()) {
+		<span class="hljs-keyword">if</span>(d1 &gt; d2) {
+			<span class="hljs-built_in">query</span>(l,mid - <span class="hljs-number">1</span>,id);
+			<span class="hljs-keyword">if</span>(d2 &gt; Q.<span class="hljs-built_in">top</span>()) <span class="hljs-built_in">query</span>(mid + <span class="hljs-number">1</span>,r,id);
+		} <span class="hljs-keyword">else</span> {
+			<span class="hljs-built_in">query</span>(mid + <span class="hljs-number">1</span>,r,id);
+			<span class="hljs-keyword">if</span>(d1 &gt; Q.<span class="hljs-built_in">top</span>()) <span class="hljs-built_in">query</span>(l,mid - <span class="hljs-number">1</span>,id);
+		}
+	} <span class="hljs-keyword">else</span> {
+		<span class="hljs-keyword">if</span>(d1 &gt; Q.<span class="hljs-built_in">top</span>()) <span class="hljs-built_in">query</span>(l,mid - <span class="hljs-number">1</span>,id);
+		<span class="hljs-keyword">if</span>(d2 &gt; Q.<span class="hljs-built_in">top</span>()) <span class="hljs-built_in">query</span>(mid + <span class="hljs-number">1</span>,r,id);
+	}
+}
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span> <span class="hljs-params">()</span> </span>{
+<span class="hljs-meta">#<span class="hljs-keyword">ifdef</span> FILE</span>
+	<span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;.in&quot;</span>,<span class="hljs-string">&quot;r&quot;</span>,stdin);
+	<span class="hljs-built_in">freopen</span>(<span class="hljs-string">&quot;.out&quot;</span>,<span class="hljs-string">&quot;w&quot;</span>,stdout);
+<span class="hljs-meta">#<span class="hljs-keyword">endif</span></span>
+	<span class="hljs-built_in">read</span>(n); <span class="hljs-built_in">read</span>(k);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i)
+		<span class="hljs-built_in">read</span>(s[i].x),<span class="hljs-built_in">read</span>(s[i].y);
+	k &lt;&lt;= <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= k; ++i) Q.<span class="hljs-built_in">push</span>(<span class="hljs-number">0</span>);
+	<span class="hljs-built_in">build</span>(<span class="hljs-number">1</span>,n);
+	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n; ++i) <span class="hljs-built_in">query</span>(<span class="hljs-number">1</span>,n,i);<span class="hljs-comment">//对于每一个点，更新小根堆内的值</span>
+	<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%lld\n&quot;</span>,Q.<span class="hljs-built_in">top</span>());
+	<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+}
+
+
+</code></pre>
+<p>咕咕咕</p>
+</div>
+  <div class="tags">
+  <a href="/blog/#tag=KD%20Tree"><span>#</span>KD Tree</a>
+</div>
+
+  <nav class="adjacent" aria-label="相邻文章">
+    <a href="/blog/oi-exams/"><small>← 上一篇</small>考试<span class="mix-gap"> </span>LIST</a>
+    <a class="next" href="/blog/oi-past-papers/"><small>下一篇 →</small>联赛真题<span class="mix-gap"> </span>LIST</a>
+  </nav>
+</article>
+</main>
+  </div>
+  <dialog id="finder" aria-label="搜索文章">
+    <div class="input-row"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input type="search" placeholder="搜索标题、标签和正文…" aria-label="搜索关键词" autocomplete="off"><button class="icon" id="close-search" aria-label="关闭搜索"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <button id="to-top" class="icon" hidden aria-label="返回顶部" title="返回顶部"><svg aria-hidden="true" class="lucide lucide-arrow-up" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+</body>
+</html>

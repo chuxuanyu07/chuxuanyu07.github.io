@@ -273,3 +273,14 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
   .meta span svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;scroll-behavior:auto!important}}
+
+.meta [data-category="信息学竞赛"]{color:var(--mint)}
+.locked{padding:24px;border-radius:12px;border:1px solid var(--line);max-width:520px;background:var(--bar)}
+.locked label,.locked>div{display:flex;align-items:center;gap:10px}
+.locked label{color:var(--title);font-weight:600}
+.locked label svg{color:var(--accent)}
+.locked>div{margin:15px 0 7px;flex-wrap:wrap}
+.locked input{flex:1 1 130px;min-width:0;background:var(--bg);border:1px solid var(--line2);padding:7px 11px;border-radius:6px}
+.locked button{background:var(--bluebg);color:var(--accent);border-radius:6px;padding:8px 15px}
+.locked button:hover{color:var(--title)}
+.locked small{font-size:13px;color:var(--secondary)}
