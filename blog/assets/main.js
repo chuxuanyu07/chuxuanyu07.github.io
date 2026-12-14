@@ -255,11 +255,14 @@ if ($('#articles')) {
     order.classList.toggle('reverse',reverse);
     $('span',order).textContent = reverse ? '最早优先' : '最新优先';
     label(order,reverse ? '切换为最新优先' : '切换为最早优先');
+    if (archive) {
+      list.replaceChildren(archiveGroups(items));
+      showPages(1,1);
+      return;
+    }
     const total=Math.max(1,Math.ceil(items.length/limit));
     const page=Math.min(total,Math.max(1,Math.floor(Number(params.get('page')) || 1)));
-    const visible=items.slice((page-1)*limit,page*limit);
-    if (archive) list.replaceChildren(archiveGroups(visible));
-    else list.replaceChildren(...visible);
+    list.replaceChildren(...items.slice((page-1)*limit,page*limit));
     showPages(page,total);
     requestAnimationFrame(fitFormulas);
   }
