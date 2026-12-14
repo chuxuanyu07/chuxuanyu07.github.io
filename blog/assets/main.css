@@ -150,9 +150,15 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
 .meta a{color:var(--accent)}
 .meta [data-category="学习笔记"]{color:var(--purple)}
 .meta a:hover{text-decoration:underline;text-underline-offset:.25rem}
-.abstract{margin:1.0625rem 0 1.25rem}
-.prose.abstract>:first-child{margin-top:0}
-.prose.abstract>:last-child{margin-bottom:0}
+.preview-frame{
+  margin:1rem 0;padding:.8125rem 1rem .875rem;
+  background:var(--bar);border:1px solid var(--line);border-radius:.5rem
+}
+.preview-label{
+  display:flex;align-items:center;gap:.375rem;margin-bottom:.5rem;
+  color:var(--accent);font-size:.75rem;font-weight:550;letter-spacing:.06em;line-height:1.5
+}
+.preview-label svg{width:1.125em;height:1.125em}
 .meta+.tail{margin-top:1rem}
 .tail{justify-content:space-between;gap:1rem}
 .tags{flex-wrap:wrap;gap:.5rem}
@@ -165,7 +171,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
 .feed.slim .entry{display:flex;align-items:center;gap:1.375rem;padding:.8125rem 0}
 .slim .entry>h2{font-size:1.0625rem;letter-spacing:0;flex:1}
 .slim .meta{margin:0;order:-1}
-.slim .meta .details,.slim .hours,.slim .tail,.slim .abstract{display:none}
+.slim .meta .details,.slim .hours,.slim .tail,.slim .preview-frame{display:none}
 .slim .dates{flex-direction:column;align-items:flex-start;row-gap:.125rem}
 .slim .dates time{justify-content:space-between;width:100%}
 .slim .dates svg{display:none}
@@ -234,6 +240,14 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
 .prose eq>.katex{display:inline-block;width:max-content}
 .prose eq.wide{overflow:auto hidden;scrollbar-width:thin}
 .prose eqn{display:block}
+/* Keep excerpt headings subordinate to the article title. */
+.prose.abstract{font-size:.9375rem;line-height:1.8}
+.prose.abstract :is(h2,h3,h4,h5,h6){font-size:1em;margin-block:.85em .375em;letter-spacing:0}
+.prose.abstract h2{font-size:1.1em}
+.prose.abstract :is(p,ul,ol,pre,blockquote,table){margin-block:.55em}
+.prose.abstract blockquote{background:none;border-left:2px solid var(--line2);padding:0 0 0 .75em;color:var(--text)}
+.prose.abstract>:first-child,.prose.abstract blockquote>:first-child{margin-top:0}
+.prose.abstract>:last-child,.prose.abstract blockquote>:last-child{margin-bottom:0}
 .post>.tags{margin-top:2.25rem}
 .adjacent{display:flex;gap:1.25rem;border-top:1px solid var(--line);margin-top:1.375rem;padding-top:1.5rem}
 .adjacent a{max-width:48%}
@@ -290,7 +304,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
   .feed-bar h1{font-size:19px;gap:10px}
   .entry{padding:25px 0}
   .entry>h2{font-size:22px}
-  .abstract{margin:14px 0 17px}
+  .preview-frame{margin:14px 0 17px;padding:12px 14px}
   .prose h2{font-size:21px}
   .post header{padding-top:0}
   .signature{padding-bottom:env(safe-area-inset-bottom)}
