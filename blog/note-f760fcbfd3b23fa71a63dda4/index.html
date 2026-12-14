@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=5"></script>
+  <script defer src="/blog/assets/main.js?v=6"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -37,13 +37,23 @@
       <div class="side-inner">
         <div class="side-heading">
           <h2>本文目录</h2>
-          
           <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
         </div>
         
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">Atcoder<span class="mix-gap"> </span>试题乱做<span class="mix-gap"> </span>Part 3</a>
-            <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc007c-pushing-balls-https-atcoder-jp-contests-agc007-tasks-agc007-c"><span class="toc-text">[AGC007C] Pushing Balls</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc007f-shik-and-copying-string-https-atcoder-jp-contests-agc007-tasks-agc007-f"><span class="toc-text">[AGC007F] Shik and Copying String</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012c-tautonym-puzzle-https-atcoder-jp-contests-agc012-tasks-agc012-c"><span class="toc-text">[AGC012C] Tautonym Puzzle</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012b-splatter-painting-https-atcoder-jp-contests-agc012-tasks-agc012-b"><span class="toc-text">[AGC012B] Splatter Painting</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012d-colorful-balls-https-atcoder-jp-contests-agc012-tasks-agc012-d"><span class="toc-text">[AGC012D] Colorful Balls</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012e-camel-and-oases-https-atcoder-jp-contests-agc012-tasks-agc012-e"><span class="toc-text">[AGC012E] Camel and Oases</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc013c-ants-on-a-circle-https-atcoder-jp-contests-agc013-tasks-agc013-c"><span class="toc-text">[AGC013C] Ants on a Circle</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc013d-piling-up-https-atcoder-jp-contests-agc013-tasks-agc013-d"><span class="toc-text">[AGC013D] Piling Up</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc014e-blue-and-red-tree-https-atcoder-jp-contests-agc014-tasks-agc014-e"><span class="toc-text">[AGC014E] Blue and Red Tree</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc014b-unplanned-queries-https-atcoder-jp-contests-agc014-tasks-agc014-b"><span class="toc-text">[AGC014B] Unplanned Queries</span></a></li></ol>
+<ol class="toc">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc007c-pushing-balls-https-atcoder-jp-contests-agc007-tasks-agc007-c"><span class="toc-text">[AGC007C] Pushing Balls</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc007f-shik-and-copying-string-https-atcoder-jp-contests-agc007-tasks-agc007-f"><span class="toc-text">[AGC007F] Shik and Copying String</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012c-tautonym-puzzle-https-atcoder-jp-contests-agc012-tasks-agc012-c"><span class="toc-text">[AGC012C] Tautonym Puzzle</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012b-splatter-painting-https-atcoder-jp-contests-agc012-tasks-agc012-b"><span class="toc-text">[AGC012B] Splatter Painting</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012d-colorful-balls-https-atcoder-jp-contests-agc012-tasks-agc012-d"><span class="toc-text">[AGC012D] Colorful Balls</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc012e-camel-and-oases-https-atcoder-jp-contests-agc012-tasks-agc012-e"><span class="toc-text">[AGC012E] Camel and Oases</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc013c-ants-on-a-circle-https-atcoder-jp-contests-agc013-tasks-agc013-c"><span class="toc-text">[AGC013C] Ants on a Circle</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc013d-piling-up-https-atcoder-jp-contests-agc013-tasks-agc013-d"><span class="toc-text">[AGC013D] Piling Up</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc014e-blue-and-red-tree-https-atcoder-jp-contests-agc014-tasks-agc014-e"><span class="toc-text">[AGC014E] Blue and Red Tree</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-agc014b-unplanned-queries-https-atcoder-jp-contests-agc014-tasks-agc014-b"><span class="toc-text">[AGC014B] Unplanned Queries</span></a></li>
+</ol>
           </nav>
         
         <nav class="more" aria-label="其他链接">

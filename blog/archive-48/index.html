@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=5"></script>
+  <script defer src="/blog/assets/main.js?v=6"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -37,13 +37,25 @@
       <div class="side-inner">
         <div class="side-heading">
           <h2>本文目录</h2>
-          
           <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
         </div>
         
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">【学习笔记】多项式入门</a>
-            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-%E6%AD%A3%E9%A2%98"><span class="toc-text">正题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F%E4%B9%98%E6%B3%95"><span class="toc-text">多项式乘法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F%E4%B9%98%E6%B3%95%E9%80%86"><span class="toc-text">多项式乘法逆</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F-ln"><span class="toc-text">多项式<span class="mix-gap"> </span>ln⁡</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F%E7%89%9B%E9%A1%BF%E8%BF%AD%E4%BB%A3"><span class="toc-text">多项式牛顿迭代</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F-exp"><span class="toc-text">多项式<span class="mix-gap"> </span>exp⁡</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%BC%80%E6%A0%B9"><span class="toc-text">多项式开根</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%88%86%E6%B2%BB-text-fft"><span class="toc-text">分治<span class="mix-gap"> </span>FFT</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%B9%82"><span class="toc-text">多项式快速幂</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-%E5%A4%9A%E9%A1%B9%E5%BC%8F%E9%99%A4%E6%B3%95"><span class="toc-text">多项式除法</span></a></li></ol></li></ol>
+<ol class="toc">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-前言"><span class="toc-text">前言</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-正题"><span class="toc-text">正题</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式乘法"><span class="toc-text">多项式乘法</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式乘法逆"><span class="toc-text">多项式乘法逆</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式-ln"><span class="toc-text">多项式<span class="mix-gap"> </span>ln⁡</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式牛顿迭代"><span class="toc-text">多项式牛顿迭代</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式-exp"><span class="toc-text">多项式<span class="mix-gap"> </span>exp⁡</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式开根"><span class="toc-text">多项式开根</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-分治-text-fft"><span class="toc-text">分治<span class="mix-gap"> </span>FFT</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式快速幂"><span class="toc-text">多项式快速幂</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-多项式除法"><span class="toc-text">多项式除法</span></a></li>
+</ol></li>
+</ol>
           </nav>
         
         <nav class="more" aria-label="其他链接">

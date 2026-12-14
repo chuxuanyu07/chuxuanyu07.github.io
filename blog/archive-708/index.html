@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=5"></script>
+  <script defer src="/blog/assets/main.js?v=6"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -37,13 +37,42 @@
       <div class="side-inner">
         <div class="side-heading">
           <h2>本文目录</h2>
-          
           <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
         </div>
         
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">【学习笔记】离散数学（2）速通</a>
-            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-1"><span class="toc-text">Lecture 1</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-2"><span class="toc-text">Lecture 2</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-3"><span class="toc-text">Lecture 3</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-4"><span class="toc-text">Lecture 4</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-5"><span class="toc-text">Lecture 5</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-6"><span class="toc-text">Lecture 6</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-7"><span class="toc-text">Lecture 7</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-8"><span class="toc-text">Lecture 8</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-9"><span class="toc-text">Lecture 9</span></a></li></ol>
+<ol class="toc">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-1"><span class="toc-text">Lecture 1</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-2"><span class="toc-text">Lecture 2</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-3"><span class="toc-text">Lecture 3</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-hamilton"><span class="toc-text">Hamilton</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-旅行商问题"><span class="toc-text">旅行商问题</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-4"><span class="toc-text">Lecture 4</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-关键路径"><span class="toc-text">关键路径</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-中国邮路"><span class="toc-text">中国邮路</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-5"><span class="toc-text">Lecture 5</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-6"><span class="toc-text">Lecture 6</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-回路矩阵"><span class="toc-text">回路矩阵</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-割集矩阵"><span class="toc-text">割集矩阵</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-huffman-树"><span class="toc-text">Huffman<span class="mix-gap"> </span>树</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-最短树"><span class="toc-text">最短树</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-kruskal"><span class="toc-text">Kruskal</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-prim"><span class="toc-text">Prim</span></a></li>
+</ol></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-7"><span class="toc-text">Lecture 7</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-8"><span class="toc-text">Lecture 8</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-最大匹配"><span class="toc-text">最大匹配</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-完全-完美匹配"><span class="toc-text">完全/完美匹配</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-最佳匹配"><span class="toc-text">最佳匹配</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-lecture-9"><span class="toc-text">Lecture 9</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-ford-fulkerson"><span class="toc-text">Ford-Fulkerson</span></a></li>
+</ol></li>
+</ol>
           </nav>
         
         <nav class="more" aria-label="其他链接">

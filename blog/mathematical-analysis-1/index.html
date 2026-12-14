@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=5"></script>
+  <script defer src="/blog/assets/main.js?v=6"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -37,13 +37,182 @@
       <div class="side-inner">
         <div class="side-heading">
           <h2>本文目录</h2>
-          
           <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
         </div>
         
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">数学分析（1）速但不通</a>
-            <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-1-%E5%AE%9E%E6%95%B0%E4%B8%8E%E6%95%B0%E5%88%97"><span class="toc-text">Chapter 1. 实数与数列</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-2-%E5%87%BD%E6%95%B0%E7%9A%84%E8%BF%9E%E7%BB%AD%E6%80%A7"><span class="toc-text">Chapter 2<span class="mix-gap"> </span>函数的连续性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-3-%E5%87%BD%E6%95%B0%E7%9A%84%E5%AF%BC%E6%95%B0"><span class="toc-text">Chapter 3. 函数的导数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-4-taylor-%E5%85%AC%E5%BC%8F"><span class="toc-text">Chapter 4. Taylor<span class="mix-gap"> </span>公式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-5-%E6%B1%82%E5%AF%BC%E7%9A%84%E9%80%86%E8%BF%90%E7%AE%97"><span class="toc-text">Chapter 5. 求导的逆运算</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-6-%E5%87%BD%E6%95%B0%E7%9A%84%E7%A7%AF%E5%88%86-%E5%AE%9A%E7%A7%AF%E5%88%86"><span class="toc-text">Chapter 6. 函数的积分（定积分）</span></a></li></ol>
+<ol class="toc">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-1-实数与数列"><span class="toc-text">Chapter 1. 实数与数列</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-实数"><span class="toc-text">实数</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-实数的确界原理-连续性原理"><span class="toc-text">实数的确界原理 &amp; 连续性原理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-数列及收敛性"><span class="toc-text">数列及收敛性</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-weierstrass-单调收敛定理"><span class="toc-text">Weierstrass<span class="mix-gap"> </span>单调收敛定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-cauchy-cantor-闭区间套定理"><span class="toc-text">Cauchy-Cantor<span class="mix-gap"> </span>闭区间套定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-自然对数的底-e"><span class="toc-text">自然对数的底<span class="mix-gap"> </span>e</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cauchy-收敛定理"><span class="toc-text">Cauchy<span class="mix-gap"> </span>收敛定理</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-heine-borel-有限覆盖定理"><span class="toc-text">Heine-Borel<span class="mix-gap"> </span>有限覆盖定理</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-紧致集-紧集"><span class="toc-text">紧致集 / 紧集</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-bolzano-weierstrass-定理"><span class="toc-text">Bolzano - Weierstrass<span class="mix-gap"> </span>定理</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-上极限-下极限"><span class="toc-text">上极限 &amp; 下极限</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-stolz-定理"><span class="toc-text">Stolz<span class="mix-gap"> </span>定理</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-frac-infty-型"><span class="toc-text">∗∞ 型</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-frac-0-0-型"><span class="toc-text">00<span class="mix-gap"> </span>型</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一个引理-abel-变换-有限微积分"><span class="toc-text">一个引理：Abel<span class="mix-gap"> </span>变换（有限微积分）</span></a></li>
+</ol></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-2-函数的连续性"><span class="toc-text">Chapter 2<span class="mix-gap"> </span>函数的连续性</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-schroder-bernstein-定理"><span class="toc-text">Schroder - Bernstein<span class="mix-gap"> </span>定理</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-函数的极限"><span class="toc-text">函数的极限</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-heine-定理"><span class="toc-text">Heine<span class="mix-gap"> </span>定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-左右极限"><span class="toc-text">左右极限</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一个重要极限"><span class="toc-text">一个重要极限</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-无穷小量-无穷大量"><span class="toc-text">无穷小量 &amp; 无穷大量</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-更高阶的量"><span class="toc-text">更高阶的量</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-同阶无穷小量-无穷大量"><span class="toc-text">同阶无穷小量（无穷大量）</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-渐近等价"><span class="toc-text">渐近等价</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-连续函数"><span class="toc-text">连续函数</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-间断点"><span class="toc-text">间断点</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-单调函数的间断点的性质"><span class="toc-text">单调函数的间断点的性质</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-连续函数的局部性质"><span class="toc-text">连续函数的局部性质</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-连续函数的整体性质"><span class="toc-text">连续函数的整体性质</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-bolzano-介值定理"><span class="toc-text">Bolzano<span class="mix-gap"> </span>介值定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-单调连续函数的性质"><span class="toc-text">单调连续函数的性质</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-weierstrass-最值定理"><span class="toc-text">Weierstrass<span class="mix-gap"> </span>最值定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一致连续性"><span class="toc-text">一致连续性</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-heine-cantor-定理"><span class="toc-text">Heine-Cantor<span class="mix-gap"> </span>定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-振幅"><span class="toc-text">振幅</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-一个定理"><span class="toc-text">一个定理</span></a></li>
+</ol></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-函数的上下极限"><span class="toc-text">函数的上下极限</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一个定理-1"><span class="toc-text">一个定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-另一个定理"><span class="toc-text">另一个定理</span></a></li>
+</ol></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-3-函数的导数"><span class="toc-text">Chapter 3. 函数的导数</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-函数导数的定义"><span class="toc-text">函数导数的定义</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-导数的运算法则"><span class="toc-text">导数的运算法则</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-逆函数的求导-反函数"><span class="toc-text">逆函数的求导（反函数）</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-例"><span class="toc-text">例</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-高阶导数"><span class="toc-text">高阶导数</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-lebniz-定理"><span class="toc-text">Lebniz<span class="mix-gap"> </span>定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-微分中值定理"><span class="toc-text">微分中值定理</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-fermat-定理"><span class="toc-text">Fermat<span class="mix-gap"> </span>定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-rolle-中值定理"><span class="toc-text">Rolle<span class="mix-gap"> </span>中值定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-lagrange-中值定理"><span class="toc-text">Lagrange<span class="mix-gap"> </span>中值定理</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-例-1"><span class="toc-text">例</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-cauchy-中值定理"><span class="toc-text">Cauchy<span class="mix-gap"> </span>中值定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-peano-中值定理"><span class="toc-text">Peano<span class="mix-gap"> </span>中值定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-darboux-定理"><span class="toc-text">Darboux<span class="mix-gap"> </span>定理</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-导数的一些应用"><span class="toc-text">导数的一些应用</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一个不等式"><span class="toc-text">一个不等式</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-young-不等式"><span class="toc-text">Young<span class="mix-gap"> </span>不等式</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-holder-不等式"><span class="toc-text">Holder<span class="mix-gap"> </span>不等式</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-minkowski-不等式"><span class="toc-text">Minkowski<span class="mix-gap"> </span>不等式</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-凸函数"><span class="toc-text">凸函数</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-定义"><span class="toc-text">定义</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-凸函数的性质"><span class="toc-text">凸函数的性质</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-一个定理-2"><span class="toc-text">一个定理</span></a></li>
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-一个定理-3"><span class="toc-text">一个定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-可微凸函数的性质"><span class="toc-text">可微凸函数的性质</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-l-hospital-法则"><span class="toc-text">L‘Hospital<span class="mix-gap"> </span>法则</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-4-taylor-公式"><span class="toc-text">Chapter 4. Taylor<span class="mix-gap"> </span>公式</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-带-peano-余项的-taylor-公式"><span class="toc-text">带<span class="mix-gap"> </span>Peano<span class="mix-gap"> </span>余项的<span class="mix-gap"> </span>Taylor<span class="mix-gap"> </span>公式</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-bernoulli-数"><span class="toc-text">Bernoulli<span class="mix-gap"> </span>数</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-带有-lagrange-余项和-cauchy-余项的-taylor-展开"><span class="toc-text">带有<span class="mix-gap"> </span>Lagrange<span class="mix-gap"> </span>余项和<span class="mix-gap"> </span>Cauchy<span class="mix-gap"> </span>余项的<span class="mix-gap"> </span>Taylor<span class="mix-gap"> </span>展开</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-taylor-级数"><span class="toc-text">Taylor<span class="mix-gap"> </span>级数</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-5-求导的逆运算"><span class="toc-text">Chapter 5. 求导的逆运算</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-几个基本函数的不定积分"><span class="toc-text">几个基本函数的不定积分</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-分部积分与换元公式"><span class="toc-text">分部积分与换元公式</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-有理函数的积分"><span class="toc-text">有理函数的积分</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-可化为有理函数"><span class="toc-text">可化为有理函数</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-chapter-6-函数的积分-定积分"><span class="toc-text">Chapter 6. 函数的积分（定积分）</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-定义-1"><span class="toc-text">定义</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-可积函数的性质"><span class="toc-text">可积函数的性质</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-lebesgue-定理"><span class="toc-text">Lebesgue<span class="mix-gap"> </span>定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-newton-leibniz-公式"><span class="toc-text">Newton-Leibniz<span class="mix-gap"> </span>公式</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-可积函数的性质-1"><span class="toc-text">可积函数的性质</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-有界性"><span class="toc-text">有界性</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-线性性"><span class="toc-text">线性性</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-区间可加性"><span class="toc-text">区间可加性</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-绝对可积性"><span class="toc-text">绝对可积性</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-保序性"><span class="toc-text">保序性</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-积分第一中值定理"><span class="toc-text">积分第一中值定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-带权的积分中值定理"><span class="toc-text">带权的积分中值定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-积分第二中值定理"><span class="toc-text">积分第二中值定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-微积分基本定理"><span class="toc-text">微积分基本定理</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一个定理-4"><span class="toc-text">一个定理</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-微积分基本定理-nl"><span class="toc-text">微积分基本定理（NL）</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-分部积分和换元公式"><span class="toc-text">分部积分和换元公式</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-积分型余项的-taylor-公式"><span class="toc-text">积分型余项的<span class="mix-gap"> </span>Taylor<span class="mix-gap"> </span>公式</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一个结论"><span class="toc-text">一个结论</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-可积性理论"><span class="toc-text">可积性理论</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-可积的充分条件"><span class="toc-text">可积的充分条件</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-一些推论"><span class="toc-text">一些推论</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-darboux-和"><span class="toc-text">Darboux<span class="mix-gap"> </span>和</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-darboux-上下积分"><span class="toc-text">Darboux<span class="mix-gap"> </span>上下积分</span></a></li>
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-darboux-定理-1"><span class="toc-text">Darboux<span class="mix-gap"> </span>定理</span></a></li>
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-一个定理-5"><span class="toc-text">一个定理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-lebesgue-定理-1"><span class="toc-text">Lebesgue<span class="mix-gap"> </span>定理</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-零测集"><span class="toc-text">零测集</span></a></li>
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-lebesgue-定理-2"><span class="toc-text">Lebesgue<span class="mix-gap"> </span>定理</span></a></li>
+</ol></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-积分第二中值定理-1"><span class="toc-text">积分第二中值定理</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-一个特殊情形"><span class="toc-text">一个特殊情形</span></a></li>
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-普遍情形"><span class="toc-text">普遍情形</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-riemann-lebesgue-定理"><span class="toc-text">Riemann-Lebesgue<span class="mix-gap"> </span>定理</span></a></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-广义积分-反常积分"><span class="toc-text">广义积分 / 反常积分</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-cauchy-判别法"><span class="toc-text">Cauchy<span class="mix-gap"> </span>判别法</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-一个命题"><span class="toc-text">一个命题</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-比较判别法"><span class="toc-text">比较判别法</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-euler-积分"><span class="toc-text">Euler<span class="mix-gap"> </span>积分</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-条件收敛-绝对收敛"><span class="toc-text">条件收敛 &amp; 绝对收敛</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-abel-和-dirichlet-判别法"><span class="toc-text">Abel<span class="mix-gap"> </span>和<span class="mix-gap"> </span>Dirichlet<span class="mix-gap"> </span>判别法</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-两个积分限都反常"><span class="toc-text">两个积分限都反常</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-beta-函数"><span class="toc-text">Beta<span class="mix-gap"> </span>函数</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-gamma-函数"><span class="toc-text">Gamma<span class="mix-gap"> </span>函数</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-cauchy-主值积分"><span class="toc-text">Cauchy<span class="mix-gap"> </span>主值积分</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-反常函数的计算"><span class="toc-text">反常函数的计算</span></a><ol class="toc-child">
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-dirichlet-函数"><span class="toc-text">Dirichlet<span class="mix-gap"> </span>函数</span></a></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-euler-poisson-积分-gauss-积分"><span class="toc-text">Euler - Poisson<span class="mix-gap"> </span>积分（Gauss<span class="mix-gap"> </span>积分）</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-wallis-公式"><span class="toc-text">Wallis<span class="mix-gap"> </span>公式</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-stirling-公式"><span class="toc-text">Stirling<span class="mix-gap"> </span>公式</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-要用的一个引理"><span class="toc-text">要用的一个引理</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-4"><a class="toc-link" href="#s-euler-maclaurin-求和公式"><span class="toc-text">Euler - Maclaurin<span class="mix-gap"> </span>求和公式</span></a><ol class="toc-child">
+<li class="toc-item toc-level-5"><a class="toc-link" href="#s-一个引理"><span class="toc-text">一个引理</span></a></li>
+</ol></li>
+</ol></li>
+</ol></li>
+</ol>
           </nav>
         
         <nav class="more" aria-label="其他链接">

@@ -53,7 +53,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 #progress{position:absolute;bottom:-1px;height:2px;width:100%;background:var(--strong);transform-origin:left;transform:scaleX(0)}
 .workspace{display:grid;grid-template-columns:clamp(248px,20vw,276px) minmax(0,1fr);align-items:start}
 #sidebar{
-  height:calc(100dvh - var(--head));position:sticky;top:var(--head);overflow-y:auto;overscroll-behavior:contain;
+  height:calc(100dvh - var(--head));position:sticky;top:var(--head);overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;
   border-right:1px solid var(--line);scrollbar-width:thin;display:flex;flex-direction:column;justify-content:space-between;
   padding:32px clamp(18px,1.8vw,26px) 23px 0;gap:50px
 }
@@ -62,7 +62,6 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .side-heading h2{font-size:14px;font-weight:550;letter-spacing:1.3px;color:var(--secondary);margin-right:auto}
 .side-heading .icon,.row .icon{width:28px;height:28px;color:var(--dim)}
 .side-heading .icon svg{width:16px;height:16px}
-#fold:not(.closed) .lucide-chevrons-up-down,#fold.closed .lucide-chevrons-down-up{display:none}
 .row{gap:11px;height:42px;padding-inline:12px 14px;border-radius:8px;font-size:15px;font-weight:500}
 .row svg{color:var(--secondary)}
 .row:hover,.folder li a:hover,.outline a:hover{color:var(--title);background:var(--hover)}
@@ -101,6 +100,9 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .entry{position:relative;border-bottom:1px solid var(--line);padding:31px 0 30px}
 .entry h2{font-size:24px;letter-spacing:-.55px;overflow-wrap:anywhere}
 .entry h2 a:hover{color:var(--accent)}
+.pin{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:12px;padding:2px 7px;font-size:12px;font-weight:500;letter-spacing:0;border-radius:5px;color:var(--accent);background:var(--bluebg)}
+.pin svg{width:13px;height:13px}
+.archive .pin{display:none}
 .meta{flex-wrap:wrap;gap:0;color:var(--dim);font-size:13px;line-height:1.6;margin-top:10px}
 .meta>*{gap:7px}
 .meta svg{width:15px;height:15px}
@@ -126,8 +128,9 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 /* Reading and outline */
 .outline{margin-top:15px}
 .outline a{display:block;border-radius:6px;padding:7px 10px;line-height:1.6;font-size:13.5px;color:var(--secondary);overflow-wrap:anywhere}
-.outline .here{color:var(--accent)}
+.outline a.here{color:var(--accent);background:var(--bluebg)}
 .outline>a{color:var(--title);font-size:14px;font-weight:550;margin-bottom:8px}
+.outline .toc-item:not(:has(.here))>.toc-child{display:none}
 .outline ol ol{margin-left:12px;border-left:1px solid var(--line2);padding-left:6px}
 .post header{border-bottom:1px solid var(--line);padding:6px 0 26px;margin-bottom:30px}
 .post h1{font-size:clamp(25px,2.6vw,34px);letter-spacing:-.65px;margin:20px 0 14px}
@@ -165,7 +168,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .prose table{display:block;overflow-x:auto;border-collapse:collapse}
 .prose th,.prose td{border:1px solid var(--line2);padding:6px 12px}
 .prose pre,.prose code{font-family:var(--mono);font-size:.9em}
-.prose pre{overflow:auto;padding:20px;line-height:1.75;border:1px solid var(--line);border-radius:10px;background:var(--bar)}
+.prose pre{tab-size:4;overflow:auto;padding:20px;line-height:1.75;border:1px solid var(--line);border-radius:10px;background:var(--bar)}
 .prose code{color:var(--accent);background:var(--hover);border-radius:4px;padding:1px 5px}
 .prose pre code{padding:0;background:none;color:inherit;font-size:inherit}
 .hljs-comment,.hljs-quote{color:var(--dim)}

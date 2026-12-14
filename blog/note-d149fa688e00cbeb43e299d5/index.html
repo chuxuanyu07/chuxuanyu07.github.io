@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=5">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=5"></script>
+  <script defer src="/blog/assets/main.js?v=6"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -37,13 +37,42 @@
       <div class="side-inner">
         <div class="side-heading">
           <h2>本文目录</h2>
-          
           <button class="icon mobile" id="close-nav" aria-label="关闭目录"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
         </div>
         
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">Grandmaster<span class="mix-gap"> </span>计划试题乱做<span class="mix-gap"> </span>Part 2</a>
-            <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1498f-christmas-game"><span class="toc-text">CF1498F Christmas Game</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1497e-square-free-division"><span class="toc-text">CF1497E Square-free division</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1497d-genius"><span class="toc-text">CF1497D Genius</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1495d-bfs-trees"><span class="toc-text">CF1495D BFS Trees</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1572b-xor-of-3"><span class="toc-text">CF1572B Xor of 3</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1494e-a-z-graph"><span class="toc-text">CF1494E A-Z Graph</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1594f-ideal-farm"><span class="toc-text">CF1594F Ideal Farm</span></a></li></ol>
+<ol class="toc">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1498f-christmas-game"><span class="toc-text">CF1498F Christmas Game</span></a><ol class="toc-child">
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-瞎扯"><span class="toc-text">瞎扯</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-正解"><span class="toc-text">正解</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1497e-square-free-division"><span class="toc-text">CF1497E Square-free division</span></a><ol class="toc-child">
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-瞎扯-1"><span class="toc-text">瞎扯</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-总结"><span class="toc-text">总结</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1497d-genius"><span class="toc-text">CF1497D Genius</span></a><ol class="toc-child">
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-瞎扯-2"><span class="toc-text">瞎扯</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-正解-1"><span class="toc-text">正解</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-总结-1"><span class="toc-text">总结</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1495d-bfs-trees"><span class="toc-text">CF1495D BFS Trees</span></a><ol class="toc-child">
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-瞎扯-3"><span class="toc-text">瞎扯</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-正解-2"><span class="toc-text">正解</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1572b-xor-of-3"><span class="toc-text">CF1572B Xor of 3</span></a><ol class="toc-child">
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-瞎扯-4"><span class="toc-text">瞎扯</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-正解-3"><span class="toc-text">正解</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1494e-a-z-graph"><span class="toc-text">CF1494E A-Z Graph</span></a><ol class="toc-child">
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-瞎扯-5"><span class="toc-text">瞎扯</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-正解-4"><span class="toc-text">正解</span></a></li>
+</ol></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf1594f-ideal-farm"><span class="toc-text">CF1594F Ideal Farm</span></a><ol class="toc-child">
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-瞎扯-6"><span class="toc-text">瞎扯</span></a></li>
+<li class="toc-item toc-level-6"><a class="toc-link" href="#s-正解-5"><span class="toc-text">正解</span></a></li>
+</ol></li>
+</ol>
           </nav>
         
         <nav class="more" aria-label="其他链接">

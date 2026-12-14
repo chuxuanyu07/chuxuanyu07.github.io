@@ -42,48 +42,49 @@ function showNav(open) {
   $('#overlay').hidden = !open;
   $('#main').inert = $('.mast').inert = open;
   openerButton.setAttribute('aria-expanded',String(open));
-  if (open) $('#close-nav').focus();
+  if (open) {
+    $('#close-nav').focus({preventScroll:true});
+    revealSection();
+  }
 }
 openerButton.onclick = () => showNav(true);
 $('#close-nav').onclick = $('#overlay').onclick = () => {
   showNav(false);
-  openerButton.focus();
+  openerButton.focus({preventScroll:true});
 };
 narrow.addEventListener('change', ()=>showNav(false));
 sidebar.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link) return;
   if (narrow.matches) showNav(false);
-  if (link.href===location.href) window.scrollTo(0,0);
+  if (link.hasAttribute('data-filter') && link.href===location.href) window.scrollTo(0,0);
 });
 
 if ($('#articles')) {
   const folders = all('.folder');
-  const fold = $('#fold');
-  function expand(folder, open) {
-    $('ul',folder).hidden = !open;
-    $('button',folder).setAttribute('aria-expanded',String(open));
-    folder.classList.toggle('closed',!open);
-    const closed = folders.every(f=>f.classList.contains('closed'));
-    fold.classList.toggle('closed',closed);
-    label(fold,closed ? '展开全部分类' : '折叠全部分类');
+  function expandOnly(target) {
+    for (const folder of folders) {
+      const open = folder === target;
+      $('ul',folder).hidden = !open;
+      $('button',folder).setAttribute('aria-expanded',String(open));
+      folder.classList.toggle('closed',!open);
+    }
+    if (target) {
+      const offset = target.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
+      if (offset<0 || offset>sidebar.clientHeight-130) sidebar.scrollTop+=offset-55;
+    }
   }
-  folders.forEach(folder=>{
-    if (all('li',folder).length>6) expand(folder,false);
-    $('button',folder).onclick=()=>expand(folder,$('ul',folder).hidden);
-    $('a',folder).onclick=()=>expand(folder,true);
-  });
-  fold.onclick=()=>{
-    const open=fold.classList.contains('closed');
-    folders.forEach(f=>expand(f,open));
-  };
+  for (const folder of folders) {
+    $('button',folder).onclick=()=>expandOnly($('ul',folder).hidden ? folder : null);
+    $('a',folder).onclick=()=>expandOnly(folder);
+  }
 
   const list = $('#articles');
-  const entries = all('.entry',list);
+  const entries = all('.entry',list).sort((a,b)=>b.dataset.time-a.dataset.time);
   const feed = $('.feed');
   const order = $('#order');
   let compact = false, reverse = false;
-  function render() {
+  function render(syncFolders=false) {
     let filter;
     try { filter=decodeURIComponent(location.hash.slice(1)); } catch { filter=''; }
     const archive = filter === 'archive';
@@ -92,11 +93,12 @@ if ($('#articles')) {
     if (!archive && !selected.length) filter='';
     const items = selected.length ? selected : entries.slice();
     if (reverse) items.reverse();
+    if (!archive) items.sort((a,b)=>Number(b.hasAttribute('data-pinned'))-Number(a.hasAttribute('data-pinned')));
+    if (syncFolders) expandOnly(folders.find(f=>$('a',f).dataset.filter===filter));
     setMixedText($('#heading'), archive ? '时间归档' : filter ? filter.slice(filter.indexOf('=')+1) : reverse ? '全部文章' : '最新文章');
     all('[data-filter]').forEach(el=>{
       if (el.dataset.filter===filter) {
         el.setAttribute('aria-current','page');
-        if (el.closest('.folder')) expand(el.closest('.folder'),true);
       }
       else el.removeAttribute('aria-current');
     });
@@ -122,8 +124,8 @@ if ($('#articles')) {
   $('#compact').onclick = ()=>{compact=true;render()};
   $('#preview').onclick = ()=>{compact=false;render()};
   order.onclick = ()=>{reverse=!reverse;render()};
-  window.addEventListener('hashchange',()=>{ render();window.scrollTo(0,0) });
-  render();
+  window.addEventListener('hashchange',()=>{ render(true);window.scrollTo(0,0) });
+  render(true);
 }
 
 const finder = $('#finder');
@@ -194,20 +196,46 @@ const toTop=$('#to-top');
 const progress=$('#progress');
 const sections=all('.outline a').map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(pair=>pair[1]);
 toTop.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+// Keep the current link and the beginning of its sublist in view without
+// scrolling the article itself, including when opening the mobile drawer.
+let active=$('.outline .here');
+active?.setAttribute('aria-current','location');
+function revealSection() {
+  if (!active || !sidebar.clientHeight) return;
+  const offset=active.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
+  const room=active.nextElementSibling ? 175 : 65;
+  if (offset<12 || offset+room>sidebar.clientHeight) {
+    sidebar.scrollTop+=offset-sidebar.clientHeight/3;
+  }
+}
 function track() {
   toTop.hidden=scrollY<420;
   if (!progress) return;
   const limit=Math.max(1,root.scrollHeight-innerHeight);
   progress.style.transform='scaleX('+Math.min(1,scrollY/limit)+')';
-  const current=sections.filter(([a,node])=>node.getBoundingClientRect().top<=135).pop()||sections[0];
-  if (current && !current[0].classList.contains('here')) {
-    $('.outline .here')?.classList.remove('here');
-    current[0].classList.add('here');
-    const pos=current[0].getBoundingClientRect();
-    if (!narrow.matches && (pos.top<90||pos.bottom>innerHeight-10)) sidebar.scrollTop+=pos.top-innerHeight/2;
+  // Find the last heading above the reading line, including nested headings.
+  let lo=0, hi=sections.length;
+  const line=parseFloat(getComputedStyle(root).scrollPaddingTop)+22;
+  while (lo+1<hi) {
+    const mid=(lo+hi)>>1;
+    if (sections[mid][1].getBoundingClientRect().top<=line) lo=mid;
+    else hi=mid;
   }
+  if (scrollY>0 && scrollY>=limit-1) {
+    const anchor=sections.findIndex(([link])=>link.hash===location.hash);
+    lo=anchor>=lo && anchor>0 ? anchor : sections.length-1;
+  }
+  const current=sections[lo][0];
+  if (current===active) return;
+  active?.classList.remove('here');
+  active?.removeAttribute('aria-current');
+  active=current;
+  active.classList.add('here');
+  active.setAttribute('aria-current','location');
+  revealSection();
 }
 addEventListener('scroll',track,{passive:true});
-addEventListener('resize',track);
-addEventListener('load',track);
+addEventListener('hashchange',track);
+addEventListener('resize',()=>{track();revealSection()});
+addEventListener('load',()=>{track();revealSection()});
 track();
