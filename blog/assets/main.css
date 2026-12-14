@@ -17,6 +17,10 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:calc(var(--head) + 26px);scrollbar-color:var(--line2) transparent;scrollbar-gutter:stable}
+/* A normal collapsible space can wrap without leaving a gap at line edges.
+   JetBrains Mono's space is 1ch. Normalize only inserted spaces to 1/4 em. */
+body{text-autospace:no-autospace}
+.mix-gap{font-family:var(--mono);letter-spacing:0;word-spacing:calc(.25em - 1ch)}
 body{margin:0;background:var(--bg);font:15px/1.7 var(--font);color:var(--text);-webkit-font-smoothing:antialiased}
 body:has(dialog[open]),body.show-nav{overflow:hidden}
 h1,h2,h3,h4,h5,h6,p,ul,ol{margin:0}
@@ -74,7 +78,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .folder ul,.outline ol{padding:0;list-style:none}
 .folder ul{border-left:1px solid var(--line2);margin:2px 0 12px 21px;padding-left:10px}
 .folder li a{padding:8px 0 8px 10px;gap:9px;font-size:13.5px;line-height:1.6;color:var(--secondary);border-radius:5px}
-.folder li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder li a>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .folder li svg{width:15px;height:15px;color:var(--dim)}
 .more{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
 .more a{font-size:14px;color:var(--secondary)}
@@ -108,7 +112,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .tail{justify-content:space-between;gap:16px}
 .tags{flex-wrap:wrap;gap:8px}
 .tags a{font-size:12.5px;padding:2px 8px;line-height:1.7;border-radius:5px;background:var(--hover);color:var(--secondary)}
-.tags span{margin-right:4px;color:var(--dim)}
+.tags a>span:first-child{margin-right:4px;color:var(--dim)}
 .tags a:hover,.tags a:hover span{background:var(--bluebg);color:var(--accent)}
 .read,.back{color:var(--accent);font-size:14px;gap:7px;flex:none}
 .read svg,.back svg{width:16px;transition:transform .18s}
@@ -116,7 +120,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .feed.slim .entry{display:flex;align-items:baseline;gap:22px;padding:21px 0}
 .slim .entry h2{font-size:17px;letter-spacing:0;flex:1}
 .slim .meta{margin:0;order:-1}
-.slim .meta a,.slim .meta span,.slim .meta svg,.slim .tail,.slim .abstract{display:none}
+.slim .meta a,.slim .meta>span,.slim .meta svg,.slim .tail,.slim .abstract{display:none}
 .year{font:600 20px var(--mono);margin-top:32px;color:var(--accent)}
 .archive .modes{display:none}
 /* Reading and outline */
@@ -243,7 +247,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
   .read{font-size:13px;gap:3px}
   .tags{gap:6px}
   .tags a{font-size:12px;padding:2px 6px}
-  .tags span{margin-right:2px}
+  .tags a>span:first-child{margin-right:2px}
   .feed.slim .entry{padding:18px 0;display:block}
   .slim .meta{margin-top:5px}
   .slim .meta a{display:flex}

@@ -2,6 +2,23 @@
 const $ = (selector, node=document) => node.querySelector(selector);
 const all = (selector, node=document) => Array.from(node.querySelectorAll(selector));
 const root = document.documentElement;
+
+// Plain text only, including snippets from the search index.
+function setMixedText(element, value) {
+  let cursor=0;
+  element.replaceChildren();
+  mixedSpacing((a,b,insert)=>{
+    if (a>cursor) element.append(value.slice(cursor,a));
+    if (insert) {
+      const gap=document.createElement('span');
+      gap.className='mix-gap';
+      gap.textContent=' ';
+      element.append(gap);
+    }
+    cursor=b;
+  }).text(value);
+  element.append(value.slice(cursor));
+}
 const label = (el, value) => {
   el.title = value;
   el.setAttribute('aria-label',value);
@@ -74,7 +91,7 @@ if ($('#articles')) {
     if (!archive && !selected.length) filter='';
     const items = selected.length ? selected : entries.slice();
     if (reverse) items.reverse();
-    $('#heading').textContent = archive ? '时间归档' : filter ? filter.slice(filter.indexOf('=')+1) : reverse ? '全部文章' : '最新文章';
+    setMixedText($('#heading'), archive ? '时间归档' : filter ? filter.slice(filter.indexOf('=')+1) : reverse ? '全部文章' : '最新文章');
     all('[data-filter]').forEach(el=>{
       if (el.dataset.filter===filter) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
@@ -120,10 +137,10 @@ function drawMatches() {
     if (!words.every(word=>text.includes(word))) continue;
     const row=document.createElement('a');
     row.href=p.url;
-    row.textContent=p.title;
+    setMixedText(row,p.title);
     const line=document.createElement('small');
     const i=p.text.toLowerCase().indexOf(words[0]);
-    line.textContent=key && i>=0 ? (i>18?'…':'')+p.text.slice(Math.max(i-18,0),i+42)+'…' : p.date+' · '+p.topic;
+    setMixedText(line,key && i>=0 ? (i>18?'…':'')+p.text.slice(Math.max(i-18,0),i+42)+'…' : p.date+' · '+p.topic);
     row.append(line);
     matches.append(row);
   }
