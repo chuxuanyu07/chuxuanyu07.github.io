@@ -50,9 +50,10 @@ function sizeLists() {
   const occupied=firstRow.getBoundingClientRect().height + parseFloat(getComputedStyle(firstRow).marginBottom)
     + rootRows.reduce((height,row)=>height+row.getBoundingClientRect().height+
       parseFloat(getComputedStyle(row.parentElement).marginTop),0);
-  const available=Math.floor(menu.clientHeight-occupied)-(homeTree ? 14 : 0);
-  const fallback=Math.min(280,Math.floor(menu.clientHeight*.48));
-  const space=available>=72 ? available : fallback;
+  const rem=parseFloat(getComputedStyle(root).fontSize);
+  const available=Math.floor(menu.clientHeight-occupied-(homeTree ? .875*rem : 0));
+  const fallback=Math.min(17.5*rem,Math.floor(menu.clientHeight*.48));
+  const space=available>=3*rem ? available : fallback;
   menu.style.setProperty('--list-space',space+'px');
 }
 const menuObserver=new ResizeObserver(sizeLists);
