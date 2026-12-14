@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=7">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=6"></script>
+  <script defer src="/blog/assets/main.js?v=7"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -43,7 +43,7 @@
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">【题解】[CTSC2006]歌唱王国</a>
 <ol class="toc">
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-ctsc2006-歌唱王国-https-www-luogu-com-cn-problem-p4548"><span class="toc-text">[CTSC2006]歌唱王国</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-ctsc2006-歌唱王国-https-www-luogu-com-cn-problem-p4548"><span class="toc-text">[CTSC2006]歌唱王国</span></a></li>
 </ol>
           </nav>
         
@@ -66,7 +66,7 @@
 </div>
 
   </header>
-  <div class="prose"><h3 id="s-ctsc2006-歌唱王国-https-www-luogu-com-cn-problem-p4548"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P4548">[CTSC2006]歌唱王国</a></h3>
+  <div class="prose"><h2 id="s-ctsc2006-歌唱王国-https-www-luogu-com-cn-problem-p4548"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P4548">[CTSC2006]歌唱王国</a></h2>
 <blockquote>
 <p><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></eq><span class="mix-gap"> </span>组询问，每次给出长度为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></eq><span class="mix-gap"> </span>的序列<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></eq>。<br>
 现在你将生成一个随机序列，字符集为<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1-n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></eq>，每次在序列末尾等概率随机一个数。当<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></eq><span class="mix-gap"> </span>成为了随机序列中的一个<strong>连续子序列</strong>则结束随机。<br>

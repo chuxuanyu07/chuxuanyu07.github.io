@@ -141,6 +141,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .prose h4,.toc-level-4{--mark:"===";--indent:3ch}
 .prose h5,.toc-level-5{--mark:"====";--indent:4ch}
 .prose h6,.toc-level-6{--mark:"=====";--indent:5ch}
+.prose h6[aria-level="7"],.toc-level-7{--mark:"======";--indent:6ch}
 .prose :is(h2,h3,h4,h5,h6),.outline .toc-link{
   position:relative;padding-left:calc(var(--inset,0px) + var(--indent) + .48em)
 }
@@ -177,7 +178,9 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .hljs-built_in,.hljs-title{color:var(--accent)}
 .prose .katex{font-size:1.09em}
 .prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:.4em 0;scrollbar-width:thin}
-.prose eq{display:inline-block;max-width:100%;overflow:auto hidden;vertical-align:middle;scrollbar-width:thin;line-height:normal;padding:3px 0}
+.prose eq{display:inline-block;max-width:100%;vertical-align:middle;line-height:normal;padding:3px 0}
+.prose eq>.katex{display:inline-block;width:max-content}
+.prose eq.wide{overflow:auto hidden;scrollbar-width:thin}
 .prose eqn{display:block}
 .post>.tags{margin-top:36px}
 .adjacent{display:flex;gap:20px;border-top:1px solid var(--line);margin-top:22px;padding-top:24px}

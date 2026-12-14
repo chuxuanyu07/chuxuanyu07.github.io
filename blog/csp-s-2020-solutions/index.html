@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=7">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=6"></script>
+  <script defer src="/blog/assets/main.js?v=7"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -43,10 +43,10 @@
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">【解题报告】CSP-S 2020</a>
 <ol class="toc">
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-julian-https-www-luogu-com-cn-problem-p7075"><span class="toc-text">julian</span></a></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-zoo-https-www-luogu-com-cn-problem-p7076"><span class="toc-text">zoo</span></a></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-call-https-www-luogu-com-cn-problem-p7077"><span class="toc-text">call</span></a></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-snakes-https-www-luogu-com-cn-problem-p7078"><span class="toc-text">snakes</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-julian-https-www-luogu-com-cn-problem-p7075"><span class="toc-text">julian</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-zoo-https-www-luogu-com-cn-problem-p7076"><span class="toc-text">zoo</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-call-https-www-luogu-com-cn-problem-p7077"><span class="toc-text">call</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-snakes-https-www-luogu-com-cn-problem-p7078"><span class="toc-text">snakes</span></a></li>
 </ol>
           </nav>
         
@@ -71,7 +71,7 @@
   </header>
   <div class="prose"><p>考完自闭了，怎么能这么菜......</p>
 <hr>
-<h3 id="s-julian-https-www-luogu-com-cn-problem-p7075"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7075">julian</a></h3>
+<h2 id="s-julian-https-www-luogu-com-cn-problem-p7075"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7075">julian</a></h2>
 <p>考虑分成公元前，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1582.10.4</mn></mrow><annotation encoding="application/x-tex">1582.10.4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1582.10.4</span></span></span></span></eq><span class="mix-gap"> </span>及以前，<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1582.10.15</mn></mrow><annotation encoding="application/x-tex">1582.10.15</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1582.10.15</span></span></span></span></eq><span class="mix-gap"> </span>以后三种情况。</p>
 <p>暴力模拟即可。</p>
 <pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY07</span>
@@ -199,7 +199,7 @@
 </code></pre>
 <p>出题人很有精神！</p>
 <hr>
-<h3 id="s-zoo-https-www-luogu-com-cn-problem-p7076"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7076">zoo</a></h3>
+<h2 id="s-zoo-https-www-luogu-com-cn-problem-p7076"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7076">zoo</a></h2>
 <p>随便分位考虑一下，求有哪些饲料存在，然后暴力每一位判断。如果该位可以放，就<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\times 2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord">2</span></span></span></span></eq>。注意<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mi>k</mi><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">n=0,k=64</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span></span></span></span></eq><span class="mix-gap"> </span>的时候<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>64</mn></msup></mrow><annotation encoding="application/x-tex">2^{64}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">64</span></span></span></span></span></span></span></span></span></span></span></span></eq><span class="mix-gap"> </span>会炸<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>unsigned long long</mtext></mrow><annotation encoding="application/x-tex">\text{unsigned long long}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">unsigned long long</span></span></span></span></span></eq>，谢谢出题人送我退役。</p>
 <pre><code class="language-cpp"><span class="hljs-comment">//Code By CXY07</span>
 <span class="hljs-meta">#<span class="hljs-keyword">include</span><span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
@@ -272,7 +272,7 @@ ull a[MAXN], ans = <span class="hljs-number">0</span>, p2[<span class="hljs-numb
 </code></pre>
 <p>曾经，不开<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>long long</mtext></mrow><annotation encoding="application/x-tex">\text{long long}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">long long</span></span></span></span></span></eq><span class="mix-gap"> </span>见祖宗；今天，开了<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>unsigned long long</mtext></mrow><annotation encoding="application/x-tex">\text{unsigned long long}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">unsigned long long</span></span></span></span></span></eq><span class="mix-gap"> </span>我还是见祖宗了。</p>
 <hr>
-<h3 id="s-call-https-www-luogu-com-cn-problem-p7077"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7077">call</a></h3>
+<h2 id="s-call-https-www-luogu-com-cn-problem-p7077"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7077">call</a></h2>
 <p>怎么考场上这题都写不出......</p>
 <p><s>根据部分分极强的提示</s> 我们不难发现函数调用关系是一个<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>DAG</mtext></mrow><annotation encoding="application/x-tex">\text{DAG}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">DAG</span></span></span></span></span></eq>。又每一个加法实际上是独立的，只需要乘一下后面的所有乘法操作即可。</p>
 <p>考虑建出<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>DAG</mtext></mrow><annotation encoding="application/x-tex">\text{DAG}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">DAG</span></span></span></span></span></eq>，正反各做一遍<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>toposort</mtext></mrow><annotation encoding="application/x-tex">\text{toposort}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">toposort</span></span></span></span></span></eq>（令被调用的函数向调用他的函数的边为正）。</p>
@@ -396,7 +396,7 @@ queue&lt;<span class="hljs-type">int</span>&gt; Q;
 }
 </code></pre>
 <hr>
-<h3 id="s-snakes-https-www-luogu-com-cn-problem-p7078"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7078">snakes</a></h3>
+<h2 id="s-snakes-https-www-luogu-com-cn-problem-p7078"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/P7078">snakes</a></h2>
 <p>考虑如果一条蛇选择结束，需要满足什么条件。</p>
 <blockquote>
 <p>如果他吃掉最后一名之后，没有变成最后一名，那么他一定选择吃。称这样是必吃状态。</p>

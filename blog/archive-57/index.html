@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=7">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=6"></script>
+  <script defer src="/blog/assets/main.js?v=7"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -43,12 +43,12 @@
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">NOIP2020<span class="mix-gap"> </span>考前瞎扯</a>
 <ol class="toc">
-<li class="toc-item toc-level-4"><a class="toc-link" href="#s-关于-text-dp"><span class="toc-text">关于<span class="mix-gap"> </span>dp</span></a></li>
-<li class="toc-item toc-level-4"><a class="toc-link" href="#s-关于数据结构"><span class="toc-text">关于数据结构</span></a><ol class="toc-child">
-<li class="toc-item toc-level-5"><a class="toc-link" href="#s-关于线段树的一些想法"><span class="toc-text">关于线段树的一些想法：</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-关于-text-dp"><span class="toc-text">关于<span class="mix-gap"> </span>dp</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-关于数据结构"><span class="toc-text">关于数据结构</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-关于线段树的一些想法"><span class="toc-text">关于线段树的一些想法：</span></a></li>
 </ol></li>
-<li class="toc-item toc-level-4"><a class="toc-link" href="#s-关于贪心"><span class="toc-text">关于贪心</span></a></li>
-<li class="toc-item toc-level-4"><a class="toc-link" href="#s-关于数学"><span class="toc-text">关于数学</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-关于贪心"><span class="toc-text">关于贪心</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-关于数学"><span class="toc-text">关于数学</span></a></li>
 </ol>
           </nav>
         
@@ -72,7 +72,7 @@
 
   </header>
   <div class="prose"><p>突然想到马上联赛了，把这么多场模拟赛用到的一些<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>tricks</mtext></mrow><annotation encoding="application/x-tex">\text{tricks}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">tricks</span></span></span></span></span></eq><span class="mix-gap"> </span>都写下来。</p>
-<h4 id="s-关于-text-dp">关于<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq></h4>
+<h2 id="s-关于-text-dp">关于<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq></h2>
 <ul>
 <li>
 <p>计数类<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>可能会由于前面的决策而使当前位置的决策方案数不同，例如前面选择了多少数字会影响该点可以选择多少种数字。当在某一个状态下可以更新的数字有限制的时候，可以考虑通过排序等方法，先将某一个状态可选择的点转化为连续一段的形式（例如一个前缀），然后在<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>数组中记录一维：当前已经选择多少个点，由于这些点在前面的状态中合法，则在当前点依然合法，则我们实际上没有关心前面的状态中具体选择了谁，也不去关心当前状态选择了谁，而只是得到一个方案数，因为无论选择了谁，在接下来的状态中他们都是等价的。</p>
@@ -99,7 +99,7 @@
 <p>对于包含&quot;恰好&quot;等字眼的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq>，考虑是否能够转化为求钦定，然后二项式反演回来。</p>
 </li>
 </ul>
-<h4 id="s-关于数据结构">关于数据结构</h4>
+<h2 id="s-关于数据结构">关于数据结构</h2>
 <blockquote>
 <p>首先一点，有一些题一眼上去很像数据结构或某一个特定算法，但是一定要仔细斟酌，考虑是否真的是可以通过数据结构来维护的东西。如果没有想到数据结构的做法，应该跳出这个思想去思考<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>dp</mtext></mrow><annotation encoding="application/x-tex">\text{dp}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">dp</span></span></span></span></span></eq><span class="mix-gap"> </span>等方法，或者考虑是否有转化模型的方法。</p>
 </blockquote>
@@ -123,13 +123,13 @@
 <p>对于维护方案数总和一类的区间问题，可以考虑在右端点右移的过程中，左端点的变化情况。</p>
 </li>
 </ul>
-<h5 id="s-关于线段树的一些想法">关于线段树的一些想法：</h5>
+<h3 id="s-关于线段树的一些想法">关于线段树的一些想法：</h3>
 <p>线段树具有十分强的拓展性，可以维护很多类型的信息。序列的值、值域、时间等都可以用线段树维护。</p>
 <p>当维护的信息关心序列中区间的限制，则只能维护序列下标上的值，若除了关心区间，还关心值域，则需要主席树。</p>
 <p>若在进行一些转化之后，发现只关心权值的关系了，则可以考虑权值线段树，权值线段树可以考虑离散化，或者直接动态开点。</p>
 <p>时间线段树一般用于线段树分治，用于处理在某一个时间区间内，一些操作有作用的题目。当然这个时间不一定真的是维护时间戳，而是一类类似在某区间可以使得某操作合法的信息。例如一次考试的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>minmax</mtext></mrow><annotation encoding="application/x-tex">\text{minmax}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6679em;"></span><span class="mord text"><span class="mord">minmax</span></span></span></span></span></eq><span class="mix-gap"> </span>一题可以认为是把边权值看做时间，然后线段树分治。</p>
 <p>维护前缀<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\max</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mop">max</span></span></span></span></eq><span class="mix-gap"> </span>之类的一些更为复杂的内容，若是见过确实可以通过线段树维护的，则可以写。否则优先思考一些其他的方向，毕竟线段树的妙用还是比较难想的。在这一类问题中，是否可以使用线段树维护，关键在于信息是否有可加性，还有在两个区间合并的时候应该如何维护两个区间之间的信息对答案的影响，同时保证正确的复杂度。</p>
-<h4 id="s-关于贪心">关于贪心</h4>
+<h2 id="s-关于贪心">关于贪心</h2>
 <blockquote>
 <p>这东西太神了......能写多少写多少吧。</p>
 </blockquote>
@@ -144,7 +144,7 @@
 <p>很多题目中第一步就是一些比较贪心的想法，不见得一定是一整道题都考贪心，而只是说很多都运用贪心思想。</p>
 </li>
 </ul>
-<h4 id="s-关于数学">关于数学</h4>
+<h2 id="s-关于数学">关于数学</h2>
 <blockquote>
 <p>联赛考数学应该不会难，最多是个小学数学题或者什么<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>ExGcd</mtext></mrow><annotation encoding="application/x-tex">\text{ExGcd}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">ExGcd</span></span></span></span></span></eq>（<eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>flag</mtext><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{flag}\times 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">flag</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq>）。</p>
 </blockquote>

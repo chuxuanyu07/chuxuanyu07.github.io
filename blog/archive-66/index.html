@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=6">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=7">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=6"></script>
+  <script defer src="/blog/assets/main.js?v=7"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -43,7 +43,7 @@
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">【题解】CF662C Binary Table</a>
 <ol class="toc">
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-cf662c-binary-table-https-www-luogu-com-cn-problem-cf662c"><span class="toc-text">CF662C Binary Table</span></a></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-cf662c-binary-table-https-www-luogu-com-cn-problem-cf662c"><span class="toc-text">CF662C Binary Table</span></a></li>
 </ol>
           </nav>
         
@@ -66,7 +66,7 @@
 </div>
 
   </header>
-  <div class="prose"><h3 id="s-cf662c-binary-table-https-www-luogu-com-cn-problem-cf662c"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF662C">CF662C Binary Table</a></h3>
+  <div class="prose"><h2 id="s-cf662c-binary-table-https-www-luogu-com-cn-problem-cf662c"><a target="_blank" rel="noopener" href="https://www.luogu.com.cn/problem/CF662C">CF662C Binary Table</a></h2>
 <blockquote>
 <p>给定一个<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n \times m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></eq><span class="mix-gap"> </span>的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>01</mn></mrow><annotation encoding="application/x-tex">01</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">01</span></span></span></span></eq><span class="mix-gap"> </span>矩阵，现在可以无限次对某一行或一列的每个数字取反，求最少的<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></eq><span class="mix-gap"> </span>的个数。<br>
 <eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≤</mo><mn>20</mn><mtext> </mtext><mo separator="true">,</mo><mtext> </mtext><mi>m</mi><mo>≤</mo><msup><mn>10</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">n \le 20\ ,\ m \le 10^5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">20</span><span class="mspace"> </span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></eq></p>

@@ -192,6 +192,21 @@ document.addEventListener('keydown', e=>{
   }
 });
 
+// KaTeX subscripts may paint slightly outside their layout box. Compare
+// actual formula widths, not scrollWidth, before making a scroll container.
+const formulas=all('.prose eq > .katex');
+if (formulas.length) {
+  function fitFormulas() {
+    const wide=formulas.map(math=>math.getBoundingClientRect().width >
+      math.parentElement.getBoundingClientRect().width + 0.5);
+    formulas.forEach((math,i)=>math.parentElement.classList.toggle('wide',wide[i]));
+  }
+  fitFormulas();
+  document.fonts.ready.then(fitFormulas);
+  const observer=new ResizeObserver(fitFormulas);
+  observer.observe($('.prose'));
+}
+
 const toTop=$('#to-top');
 const progress=$('#progress');
 const sections=all('.outline a').map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(pair=>pair[1]);
