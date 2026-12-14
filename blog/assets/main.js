@@ -84,6 +84,46 @@ if ($('#articles')) {
   const feed = $('.feed');
   const order = $('#order');
   let compact = false, reverse = false;
+  function archiveGroups(items) {
+    const groups=document.createDocumentFragment();
+    let year, month, rows;
+    for (const entry of items) {
+      // Use the publication date in the site's timezone, even outside China.
+      const date=$('time',entry).dateTime;
+      const [yyyy,mm,dd]=date.split('-');
+      if (yyyy!==year) {
+        year=yyyy;
+        month=null;
+        const heading=document.createElement('h2');
+        heading.className='year';
+        heading.textContent=year;
+        groups.append(heading);
+      }
+      if (mm!==month) {
+        month=mm;
+        const group=document.createElement('section');
+        group.className='month-group';
+        const heading=document.createElement('h3');
+        heading.className='month';
+        setMixedText(heading,month+'月');
+        rows=document.createElement('div');
+        rows.className='month-posts';
+        group.append(heading,rows);
+        groups.append(group);
+      }
+      const row=document.createElement('article');
+      row.className='entry';
+      row.dataset.time=entry.dataset.time;
+      const time=document.createElement('time');
+      time.dateTime=time.title=date;
+      setMixedText(time,dd+'日');
+      const title=document.createElement('h4');
+      title.append($('h2 a',entry).cloneNode(true));
+      row.append(time,title);
+      rows.append(row);
+    }
+    return groups;
+  }
   function render(syncFolders=false) {
     let filter;
     try { filter=decodeURIComponent(location.hash.slice(1)); } catch { filter=''; }
@@ -102,24 +142,15 @@ if ($('#articles')) {
       }
       else el.removeAttribute('aria-current');
     });
-    feed.classList.toggle('slim',archive||compact);
+    feed.classList.toggle('slim',!archive && compact);
     feed.classList.toggle('archive',archive);
     $('#preview').setAttribute('aria-pressed',String(!compact));
     $('#compact').setAttribute('aria-pressed',String(compact));
     order.classList.toggle('reverse',reverse);
     $('span',order).textContent = reverse ? '最早优先' : '最新优先';
     label(order,reverse ? '切换为最新优先' : '切换为最早优先');
-    let year;
-    list.replaceChildren();
-    for (const e of items) {
-      if (archive && year!==e.dataset.year) {
-        const group=document.createElement('h2');
-        year=group.textContent=e.dataset.year;
-        group.className='year';
-        list.append(group);
-      }
-      list.append(e);
-    }
+    if (archive) list.replaceChildren(archiveGroups(items));
+    else list.replaceChildren(...items);
   }
   $('#compact').onclick = ()=>{compact=true;render()};
   $('#preview').onclick = ()=>{compact=false;render()};
@@ -160,7 +191,7 @@ async function openFinder() {
   if(!corpus){
     matches.innerHTML='<p>正在加载文章…</p>';
     try{
-      const response = await fetch(root.dataset.root+'assets/search.json');
+      const response = await fetch(root.dataset.root+'assets/search.json?v=2');
       if (!response.ok) throw new Error();
       corpus=await response.json();
     }catch{

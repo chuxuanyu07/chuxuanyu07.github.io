@@ -103,7 +103,6 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .entry h2 a:hover{color:var(--accent)}
 .pin{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:12px;padding:2px 7px;font-size:12px;font-weight:500;letter-spacing:0;border-radius:5px;color:var(--accent);background:var(--bluebg)}
 .pin svg{width:13px;height:13px}
-.archive .pin{display:none}
 .meta{flex-wrap:wrap;gap:0;color:var(--dim);font-size:13px;line-height:1.6;margin-top:10px}
 .meta>*{gap:7px}
 .meta svg{width:15px;height:15px}
@@ -124,8 +123,16 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .slim .entry h2{font-size:17px;letter-spacing:0;flex:1}
 .slim .meta{margin:0;order:-1}
 .slim .meta a,.slim .meta>span,.slim .meta svg,.slim .tail,.slim .abstract{display:none}
-.year{font:600 20px var(--mono);margin-top:32px;color:var(--accent)}
 .archive .modes{display:none}
+.year{display:flex;align-items:center;gap:18px;font:600 21px var(--mono);margin:32px 0 12px;color:var(--accent)}
+.year::after{content:"";height:1px;flex:1;background:var(--line)}
+.month-group{display:grid;grid-template-columns:76px minmax(0,1fr);margin:14px 0 20px}
+.month{padding-top:11px;font-size:15px;line-height:24px;color:var(--secondary)}
+.month-posts{border-left:1px solid var(--line2);padding-left:22px}
+.archive .entry{display:flex;align-items:baseline;gap:20px;padding:11px 0;border:0}
+.archive .entry+.entry{border-top:1px solid var(--line)}
+.archive time{flex:none;font-size:13px;color:var(--dim)}
+.archive h4{font-size:16px;line-height:1.5;font-weight:500;overflow-wrap:anywhere}
 /* Reading and outline */
 .outline{margin-top:15px}
 .outline a{display:block;border-radius:6px;padding:7px 10px;line-height:1.6;font-size:13.5px;color:var(--secondary);overflow-wrap:anywhere}
@@ -241,6 +248,11 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
   #to-top{right:10px;bottom:12px}
 }
 @media(max-width:550px){
+  .month-group{grid-template-columns:52px minmax(0,1fr)}
+  .month{font-size:14px}
+  .month-posts{padding-left:12px}
+  .archive .entry{gap:12px}
+  .archive h4{font-size:15px}
   #order span{display:none}
   #order{height:34px;width:28px;justify-content:center}
   #order svg{width:18px}
@@ -281,7 +293,6 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;scroll-behavior:auto!important}}
 
-.meta [data-category="信息学竞赛"]{color:var(--mint)}
 .locked{padding:24px;border-radius:12px;border:1px solid var(--line);max-width:520px;background:var(--bar)}
 .locked label,.locked>div{display:flex;align-items:center;gap:10px}
 .locked label{color:var(--title);font-weight:600}
