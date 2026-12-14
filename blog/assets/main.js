@@ -38,15 +38,43 @@ const sidebar = $('#sidebar');
 const openerButton = $('#open-nav');
 const narrow = matchMedia('(max-width:820px)');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const menu=$('.tree, .outline', sidebar);
+const homeTree=menu.classList.contains('tree');
+const firstRow=menu.firstElementChild;
+const rootRows=all(homeTree ? '.folder > .row' : '.toc > li > a', menu);
+
+// Reserve all top-level rows before sizing an open list. If the rows alone
+// fill the viewport, the middle navigation also scrolls, never the footer.
+function sizeLists() {
+  if (!menu.clientHeight) return;
+  const occupied=firstRow.getBoundingClientRect().height + parseFloat(getComputedStyle(firstRow).marginBottom)
+    + rootRows.reduce((height,row)=>height+row.getBoundingClientRect().height+
+      parseFloat(getComputedStyle(row.parentElement).marginTop),0);
+  const available=Math.floor(menu.clientHeight-occupied)-(homeTree ? 14 : 0);
+  const fallback=Math.min(280,Math.floor(menu.clientHeight*.48));
+  const space=available>=72 ? available : fallback;
+  menu.style.setProperty('--list-space',space+'px');
+}
+const menuObserver=new ResizeObserver(sizeLists);
+for (const element of [menu,firstRow,...rootRows]) menuObserver.observe(element);
+sizeLists();
+
 function revealBranch(link, room, smooth=true) {
-  if (!link || !sidebar.clientHeight) return;
-  const offset=link.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
-  if (offset<12 || offset+room>sidebar.clientHeight) {
-    sidebar.scrollTo({
-      top:sidebar.scrollTop+offset-sidebar.clientHeight/3,
-      behavior:smooth && !reduceMotion.matches ? 'smooth' : 'instant'
-    });
+  if (!link || !menu.clientHeight) return;
+  const behavior=smooth && !reduceMotion.matches ? 'smooth' : 'instant';
+  function reveal(container,node,space) {
+    if (container.scrollHeight<=container.clientHeight) return;
+    const rect=node.getBoundingClientRect();
+    const offset=rect.top-container.getBoundingClientRect().top;
+    const needed=Math.min(container.clientHeight,Math.max(rect.height,space));
+    if (offset<0 || offset+needed>container.clientHeight) {
+      const inset=Math.min(container.clientHeight/4,container.clientHeight-needed);
+      container.scrollTo({top:container.scrollTop+offset-inset,behavior});
+    }
   }
+  const sublist=link.closest('.toc > li > .branch > .toc-child');
+  if (sublist) reveal(sublist,link,room);
+  reveal(menu,sublist || link,room);
 }
 // A folding sibling can move the selection even if it started in view.
 sidebar.addEventListener('transitionend',event=>{
@@ -59,6 +87,7 @@ function showNav(open) {
   $('#main').inert = $('.mast').inert = open;
   openerButton.setAttribute('aria-expanded',String(open));
   if (open) {
+    sizeLists();
     $('#close-nav').focus({preventScroll:true});
     revealBranch($('.outline .here, .folder:not(.closed) .row',sidebar),130,false);
   }
@@ -286,6 +315,8 @@ function selectSection(current) {
     const collapsed=!branch.parentElement.contains(active);
     if (branch.inert!==collapsed) branch.inert=collapsed;
   }
+  const children=current.nextElementSibling?.firstElementChild;
+  if (children) children.scrollTop=0;
   revealSection();
 }
 
