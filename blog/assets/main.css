@@ -75,8 +75,20 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .folder .row .icon svg{width:15px;transition:transform .2s}
 .folder .row .icon[aria-expanded=false] svg{transform:rotate(-90deg)}
 .folder:not(.closed) .lucide-folder,.folder.closed .lucide-folder-open{display:none}
+/* Animate the intrinsic list height so long folders and nested outlines fit. */
+.branch{
+  --fold:240ms cubic-bezier(.25,.8,.25,1);
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;opacity:1;
+  transition:grid-template-rows var(--fold),opacity 170ms ease,padding-block var(--fold),visibility 0s
+}
+.branch[inert]{
+  grid-template-rows:0fr;opacity:0;visibility:hidden;
+  transition-delay:0s,0s,0s,240ms
+}
+.branch>ul,.branch>ol{min-height:0;overflow:clip}
+.folder .branch:not([inert]){padding-block:2px 12px}
 .folder ul,.outline ol{padding:0;list-style:none}
-.folder ul{border-left:1px solid var(--line2);margin:2px 0 12px 21px;padding-left:10px}
+.folder ul{border-left:1px solid var(--line2);margin-left:21px;padding-left:10px}
 .folder li a{padding:8px 0 8px 10px;gap:9px;font-size:13.5px;line-height:1.6;color:var(--secondary);border-radius:5px}
 .folder li a>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .folder li svg{width:15px;height:15px;color:var(--dim)}
@@ -138,7 +150,6 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .outline a{display:block;border-radius:6px;padding:7px 10px;line-height:1.6;font-size:13.5px;color:var(--secondary);overflow-wrap:anywhere}
 .outline a.here{color:var(--accent);background:var(--bluebg)}
 .outline>a{color:var(--title);font-size:14px;font-weight:550;margin-bottom:8px}
-.outline .toc-item:not(:has(.here))>.toc-child{display:none}
 .outline ol ol{margin-left:12px;border-left:1px solid var(--line2);padding-left:6px}
 .post header{border-bottom:1px solid var(--line);padding:6px 0 26px;margin-bottom:30px}
 .post h1{font-size:clamp(25px,2.6vw,34px);letter-spacing:-.65px;margin:20px 0 14px}

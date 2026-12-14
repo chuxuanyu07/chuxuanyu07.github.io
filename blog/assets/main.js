@@ -37,6 +37,22 @@ theme.onclick = () => {
 const sidebar = $('#sidebar');
 const openerButton = $('#open-nav');
 const narrow = matchMedia('(max-width:820px)');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function revealBranch(link, room, smooth=true) {
+  if (!link || !sidebar.clientHeight) return;
+  const offset=link.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
+  if (offset<12 || offset+room>sidebar.clientHeight) {
+    sidebar.scrollTo({
+      top:sidebar.scrollTop+offset-sidebar.clientHeight/3,
+      behavior:smooth && !reduceMotion.matches ? 'smooth' : 'instant'
+    });
+  }
+}
+// A folding sibling can move the selection even if it started in view.
+sidebar.addEventListener('transitionend',event=>{
+  if (event.propertyName!=='grid-template-rows') return;
+  revealBranch($('.folder:not(.closed) .row, .outline .here',sidebar),130);
+});
 function showNav(open) {
   document.body.classList.toggle('show-nav',open);
   $('#overlay').hidden = !open;
@@ -44,7 +60,7 @@ function showNav(open) {
   openerButton.setAttribute('aria-expanded',String(open));
   if (open) {
     $('#close-nav').focus({preventScroll:true});
-    revealSection();
+    revealBranch($('.outline .here, .folder:not(.closed) .row',sidebar),130,false);
   }
 }
 openerButton.onclick = () => showNav(true);
@@ -65,17 +81,14 @@ if ($('#articles')) {
   function expandOnly(target) {
     for (const folder of folders) {
       const open = folder === target;
-      $('ul',folder).hidden = !open;
+      $('.branch',folder).inert = !open;
       $('button',folder).setAttribute('aria-expanded',String(open));
       folder.classList.toggle('closed',!open);
     }
-    if (target) {
-      const offset = target.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
-      if (offset<0 || offset>sidebar.clientHeight-130) sidebar.scrollTop+=offset-55;
-    }
+    if (target) revealBranch($('.row',target),130);
   }
   for (const folder of folders) {
-    $('button',folder).onclick=()=>expandOnly($('ul',folder).hidden ? folder : null);
+    $('button',folder).onclick=()=>expandOnly(folder.classList.contains('closed') ? folder : null);
     $('a',folder).onclick=()=>expandOnly(folder);
   }
 
@@ -241,18 +254,14 @@ if (formulas.length) {
 const toTop=$('#to-top');
 const progress=$('#progress');
 const sections=all('.outline a').map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(pair=>pair[1]);
-toTop.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});
+const branches=all('.outline .branch');
 // Keep the current link and the beginning of its sublist in view without
 // scrolling the article itself, including when opening the mobile drawer.
 let active=$('.outline .here');
 active?.setAttribute('aria-current','location');
 function revealSection() {
-  if (!active || !sidebar.clientHeight) return;
-  const offset=active.getBoundingClientRect().top-sidebar.getBoundingClientRect().top;
-  const room=active.nextElementSibling ? 175 : 65;
-  if (offset<12 || offset+room>sidebar.clientHeight) {
-    sidebar.scrollTop+=offset-sidebar.clientHeight/3;
-  }
+  revealBranch(active,active?.nextElementSibling ? 175 : 65);
 }
 function track() {
   toTop.hidden=scrollY<420;
@@ -278,6 +287,10 @@ function track() {
   active=current;
   active.classList.add('here');
   active.setAttribute('aria-current','location');
+  for (const branch of branches) {
+    const collapsed=!branch.parentElement.contains(active);
+    if (branch.inert!==collapsed) branch.inert=collapsed;
+  }
   revealSection();
 }
 addEventListener('scroll',track,{passive:true});

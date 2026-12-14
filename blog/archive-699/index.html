@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=10">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=11">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=8"></script>
+  <script defer src="/blog/assets/main.js?v=9"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -44,50 +44,50 @@
             <a href="#main" class="here">【学习笔记】高等线性代数（1）经典题</a>
 <ol class="toc">
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-一些秩不等式"><span class="toc-text">一些秩不等式</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-4-15"><span class="toc-text">4.15</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-4-15"><span class="toc-text">4.15</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof"><span class="toc-text">proof</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-5-5"><span class="toc-text">5.5</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-5-8"><span class="toc-text">5.8</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-5-8"><span class="toc-text">5.8</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-1"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-5-10"><span class="toc-text">5.10</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-5-10"><span class="toc-text">5.10</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-一个用于解决矩阵不可逆的方法"><span class="toc-text">proof（一个用于解决矩阵不可逆的方法）</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-6-5"><span class="toc-text">6.5</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-6-5"><span class="toc-text">6.5</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-2"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-7-9"><span class="toc-text">7.9</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-7-9"><span class="toc-text">7.9</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-3"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-7-16"><span class="toc-text">7.16</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-7-16"><span class="toc-text">7.16</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-4"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-8-9"><span class="toc-text">8.9</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-8-9"><span class="toc-text">8.9</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-5"><span class="toc-text">proof</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-8-10"><span class="toc-text">8.10</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-10-4"><span class="toc-text">10.4</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-10-4"><span class="toc-text">10.4</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-6"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-7-6-2"><span class="toc-text">习题<span class="mix-gap"> </span>5.7.6.(2)</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-7-6-2"><span class="toc-text">习题<span class="mix-gap"> </span>5.7.6.(2)</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-7"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-7-9"><span class="toc-text">习题<span class="mix-gap"> </span>5.7.9</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-7-9"><span class="toc-text">习题<span class="mix-gap"> </span>5.7.9</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-8"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-12-2"><span class="toc-text">12.2</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-12-2"><span class="toc-text">12.2</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-9"><span class="toc-text">proof</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-9-2"><span class="toc-text">习题<span class="mix-gap"> </span>5.9.2</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-9-2"><span class="toc-text">习题<span class="mix-gap"> </span>5.9.2</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-solve"><span class="toc-text">solve</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-10-7"><span class="toc-text">习题<span class="mix-gap"> </span>5.10.7</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-习题-5-10-7"><span class="toc-text">习题<span class="mix-gap"> </span>5.10.7</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-solve-1"><span class="toc-text">solve</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-复习题五-29"><span class="toc-text">复习题五<span class="mix-gap"> </span>29</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-复习题五-29"><span class="toc-text">复习题五<span class="mix-gap"> </span>29</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-proof-10"><span class="toc-text">proof</span></a></li>
-</ol></li>
+</ol></div></li>
 </ol>
           </nav>
         

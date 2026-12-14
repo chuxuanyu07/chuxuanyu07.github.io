@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=10">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=11">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=8"></script>
+  <script defer src="/blog/assets/main.js?v=9"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -43,109 +43,109 @@
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">李宏毅机器学习笔记</a>
 <ol class="toc">
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-机器学习任务攻略"><span class="toc-text">机器学习任务攻略</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-机器学习任务攻略"><span class="toc-text">机器学习任务攻略</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-optimization-issue"><span class="toc-text">Optimization Issue</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-overfitting"><span class="toc-text">Overfitting</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-cross-validation"><span class="toc-text">Cross Validation</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-n-fold-cross-validation"><span class="toc-text">N-fold Cross Validation</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-mismatch"><span class="toc-text">Mismatch</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-when-gradient-is-small"><span class="toc-text">When Gradient is Small</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-when-gradient-is-small"><span class="toc-text">When Gradient is Small</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-如何判断"><span class="toc-text">如何判断？</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-saddle-point-v-s-local-minima"><span class="toc-text">Saddle Point v.s. Local Minima</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-batch-momentum"><span class="toc-text">Batch &amp; Momentum</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-batch-momentum"><span class="toc-text">Batch &amp; Momentum</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-batch"><span class="toc-text">Batch</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-momentum"><span class="toc-text">Momentum</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-error-surface-is-rugged"><span class="toc-text">Error Surface is Rugged</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-error-surface-is-rugged"><span class="toc-text">Error Surface is Rugged</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-root-mean-square"><span class="toc-text">Root Mean Square</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-rmsprop"><span class="toc-text">RMSProp</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-adam-rmsprop-momentum"><span class="toc-text">Adam: RMSProp + Momentum</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-learning-rate-scheduling"><span class="toc-text">Learning Rate Scheduling</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-various-improvements"><span class="toc-text">Various Improvements</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-classification"><span class="toc-text">Classification</span></a><ol class="toc-child">
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-pokemon"><span class="toc-text">Pokemon (?)</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-classification"><span class="toc-text">Classification</span></a><div class="branch" inert><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-pokemon"><span class="toc-text">Pokemon (?)</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-hoeffding-s-inequality"><span class="toc-text">Hoeffding&#39;s Inequality</span></a></li>
-</ol></li>
-</ol></li>
+</ol></div></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-convolutional-neural-network-cnn"><span class="toc-text">Convolutional Neural Network (CNN)</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-why-validation-set-but-still-overfit"><span class="toc-text">Why Validation Set but Still Overfit?</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-why-deep-learning"><span class="toc-text">Why Deep Learning?</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-generation"><span class="toc-text">Generation</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-generation"><span class="toc-text">Generation</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-network-as-generator"><span class="toc-text">Network as Generator</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-why-distribution"><span class="toc-text">Why Distribution?</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-generative-adversarial-network-gan"><span class="toc-text">Generative Adversarial Network (GAN)</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-generative-adversarial-network-gan"><span class="toc-text">Generative Adversarial Network (GAN)</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-unconditional-generation"><span class="toc-text">Unconditional Generation</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-discriminator"><span class="toc-text">Discriminator</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-algorithm"><span class="toc-text">Algorithm</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-theory-behind-gan"><span class="toc-text">Theory Behind GAN</span></a></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-tips-for-gan"><span class="toc-text">Tips for GAN</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-tips-for-gan"><span class="toc-text">Tips for GAN</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-js-divergence-is-not-suitable"><span class="toc-text">JS divergence is not suitable</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-wasserstein-distance-wgan"><span class="toc-text">Wasserstein distance - WGAN</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-gan-is-still-challenging"><span class="toc-text">GAN is still challenging...</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-gan-for-sequence-generation"><span class="toc-text">GAN for Sequence Generation</span></a></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-evaluation-of-generation"><span class="toc-text">Evaluation of Generation</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-evaluation-of-generation"><span class="toc-text">Evaluation of Generation</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-frechet-inception-distance-fid"><span class="toc-text">Frechet Inception Distance (FID)</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-conditional-generation-cgan"><span class="toc-text">Conditional Generation (CGAN)</span></a></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-learning-from-unpaired-data"><span class="toc-text">Learning from Unpaired Data</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-learning-from-unpaired-data"><span class="toc-text">Learning from Unpaired Data</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-cycle-gan"><span class="toc-text">Cycle GAN</span></a></li>
-</ol></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-self-attention"><span class="toc-text">Self-Attention</span></a><ol class="toc-child">
+</ol></div></li>
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-self-attention"><span class="toc-text">Self-Attention</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-sophisticated-input"><span class="toc-text">Sophisticated Input</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-self-attention-for-speech"><span class="toc-text">Self-Attention for Speech</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-self-attention-v-s-cnn"><span class="toc-text">Self-Attention v.s. CNN</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-self-attention-v-s-rnn"><span class="toc-text">Self-Attention v.s. RNN</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-self-attention-for-graph"><span class="toc-text">Self-Attention for Graph</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-batch-normalization"><span class="toc-text">Batch-Normalization</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-batch-normalization"><span class="toc-text">Batch-Normalization</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-feature-normalization"><span class="toc-text">Feature Normalization</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-batch-normalization-testing"><span class="toc-text">Batch Normalization - Testing</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-internal-covariate-shift"><span class="toc-text">Internal Covariate Shift?</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-transformer"><span class="toc-text">Transformer</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-transformer"><span class="toc-text">Transformer</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-decoder-non-autoregressive-nat"><span class="toc-text">Decoder - Non-Autoregressive (NAT)</span></a></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-seq2seq-tips"><span class="toc-text">Seq2Seq Tips</span></a><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-seq2seq-tips"><span class="toc-text">Seq2Seq Tips</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-copy-mechanism"><span class="toc-text">Copy Mechanism</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-guided-attention"><span class="toc-text">Guided Attention</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-beam-search"><span class="toc-text">Beam Search</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-optimizing-evaluation-metrics"><span class="toc-text">Optimizing Evaluation Metrics?</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-schduled-sampling"><span class="toc-text">Schduled Sampling</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-各种-attention"><span class="toc-text">各种<span class="mix-gap"> </span>Attention</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-各种-attention"><span class="toc-text">各种<span class="mix-gap"> </span>Attention</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-local-attention-truncated-attention"><span class="toc-text">Local Attention / Truncated Attention</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-stride-attention"><span class="toc-text">Stride Attention</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-global-attention"><span class="toc-text">Global Attention</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-focus-on-critical-parts"><span class="toc-text">Focus on Critical Parts</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-do-we-need-full-attention-matrix"><span class="toc-text">Do we need full attention matrix?</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-attention-free"><span class="toc-text">Attention-Free?</span></a></li>
-</ol></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-self-supervised-learning"><span class="toc-text">Self-Supervised Learning</span></a><ol class="toc-child">
+</ol></div></li>
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-self-supervised-learning"><span class="toc-text">Self-Supervised Learning</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-bert"><span class="toc-text">BERT</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-gpt"><span class="toc-text">GPT</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-self-supervised-learning-for-speech"><span class="toc-text">Self-Supervised Learning for Speech</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-中间省略了很多"><span class="toc-text">中间省略了很多。</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-domain-adaptation"><span class="toc-text">Domain Adaptation</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-domain-adaptation"><span class="toc-text">Domain Adaptation</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-domain-shift"><span class="toc-text">Domain Shift</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-basic-idea"><span class="toc-text">Basic Idea</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-domain-adversarial-training"><span class="toc-text">Domain Adversarial Training</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-unknown-label"><span class="toc-text">Unknown Label?</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-domain-generalization"><span class="toc-text">Domain Generalization</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-reinforcement-learning"><span class="toc-text">Reinforcement Learning</span></a><ol class="toc-child">
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-intro"><span class="toc-text">Intro</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-reinforcement-learning"><span class="toc-text">Reinforcement Learning</span></a><div class="branch" inert><ol class="toc-child">
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-intro"><span class="toc-text">Intro</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-step-1-function-with-unknown-parameters"><span class="toc-text">Step 1: Function with Unknown Parameters</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-step-2-define-loss-function"><span class="toc-text">Step 2: Define Loss Function</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-step-3-optimization"><span class="toc-text">Step 3: Optimization</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-policy-gradient"><span class="toc-text">Policy Gradient</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-policy-gradient"><span class="toc-text">Policy Gradient</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-how-to-control-your-actor"><span class="toc-text">How to control your Actor</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-version-0-wrong"><span class="toc-text">Version 0 : Wrong !</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-version-1"><span class="toc-text">Version 1</span></a></li>
@@ -154,8 +154,8 @@
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-policy-gradient-theorem"><span class="toc-text">Policy Gradient Theorem</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-off-policy-proximal-policy-optimization-ppo"><span class="toc-text">Off-Policy: Proximal Policy Optimization (PPO)</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-collection-training-data-exploration"><span class="toc-text">Collection Training Data: Exploration</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-actor-critic"><span class="toc-text">Actor-Critic</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-actor-critic"><span class="toc-text">Actor-Critic</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-value-function"><span class="toc-text">Value Function</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-how-to-estimate-v-pi-s"><span class="toc-text">How to estimate Vπ(s)?</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-mc-v-s-td"><span class="toc-text">MC v.s. TD</span></a></li>
@@ -163,24 +163,24 @@
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-version-4"><span class="toc-text">Version 4</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-tip-of-actor-critic"><span class="toc-text">Tip of Actor-Critic</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-deep-q-network-dqn"><span class="toc-text">Deep Q Network (DQN)</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-reward-shaping"><span class="toc-text">Reward Shaping</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-reward-shaping"><span class="toc-text">Reward Shaping</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-sparse-reward"><span class="toc-text">Sparse Reward</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-curiosity"><span class="toc-text">Curiosity</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-3"><a class="toc-link" href="#s-no-reward-learning-from-demonstration"><span class="toc-text">No Reward: Learning from Demonstration</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-3"><a class="toc-link" href="#s-no-reward-learning-from-demonstration"><span class="toc-text">No Reward: Learning from Demonstration</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-imitation-learning"><span class="toc-text">Imitation Learning</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-inverse-reinforcement-learning"><span class="toc-text">Inverse Reinforcement Learning</span></a></li>
 <li class="toc-item toc-level-4"><a class="toc-link" href="#s-robot"><span class="toc-text">Robot</span></a></li>
-</ol></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-network-compression"><span class="toc-text">Network Compression</span></a><ol class="toc-child">
+</ol></div></li>
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-network-compression"><span class="toc-text">Network Compression</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-network-pruning"><span class="toc-text">Network Pruning</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-knowledge-distillation"><span class="toc-text">Knowledge Distillation</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-parameter-quantization"><span class="toc-text">Parameter Quantization</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-architecture-design"><span class="toc-text">Architecture Design</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-dynamic-computation"><span class="toc-text">Dynamic Computation</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-life-long-learning"><span class="toc-text">Life-Long Learning</span></a></li>
 </ol>
           </nav>

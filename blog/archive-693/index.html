@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=10">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=11">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=8"></script>
+  <script defer src="/blog/assets/main.js?v=9"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -51,55 +51,55 @@
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-lagrange-恒等式"><span class="toc-text">Lagrange<span class="mix-gap"> </span>恒等式</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-坐标与基变换"><span class="toc-text">坐标与基变换</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-子空间的交与和"><span class="toc-text">子空间的交与和</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-向量空间的同构"><span class="toc-text">向量空间的同构</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-向量空间的同构"><span class="toc-text">向量空间的同构</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-同构映射"><span class="toc-text">同构映射</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-线性映射"><span class="toc-text">线性映射</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-线性映射"><span class="toc-text">线性映射</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-几个特殊的线性映射"><span class="toc-text">几个特殊的线性映射</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-线性映射的像与核"><span class="toc-text">线性映射的像与核</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-线性映射的像与核"><span class="toc-text">线性映射的像与核</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-rank-nullity-theorem"><span class="toc-text">Rank-Nullity Theorem</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-mathcal-l-v-w-cong-m-m-n-mathbb-f"><span class="toc-text">L(V,W)≅Mm,n(F)</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-线性变换-不变子空间"><span class="toc-text">线性变换 &amp; 不变子空间</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-设-alpha-1-cdots-alpha-n-beta-1-cdots-beta-n-是-v-的两组基-从-alpha-1-cdots-alpha-n-到-beta-1-cdots-beta-n-的过渡矩阵是-p-phi-在这两个基下的矩阵分别是-a-b-则-b-p-1-ap"><span class="toc-text">设 {α1,⋯ ,αn},{β1,⋯ ,βn} 是<span class="mix-gap"> </span>V<span class="mix-gap"> </span>的两组基，从 {α1,⋯ ,αn} 到 {β1,⋯ ,βn} 的过渡矩阵是<span class="mix-gap"> </span>P。
 ϕ<span class="mix-gap"> </span>在这两个基下的矩阵分别是<span class="mix-gap"> </span>A,B，则：
 B=P−1AP
 B=P^{-1}AP
-B=P−1AP</span></a><ol class="toc-child">
+B=P−1AP</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-fitting-lemma"><span class="toc-text">Fitting Lemma</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-sylvester-不等式"><span class="toc-text">Sylvester<span class="mix-gap"> </span>不等式</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-多项式的相伴"><span class="toc-text">多项式的相伴</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-chinese-remainder-theorem"><span class="toc-text">Chinese Remainder Theorem</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-不可约多项式-因式分解"><span class="toc-text">不可约多项式 &amp; 因式分解</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-多项式函数与多项式的根"><span class="toc-text">多项式函数与多项式的根</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-多项式函数与多项式的根"><span class="toc-text">多项式函数与多项式的根</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-余数定理-little-bezout-s-theorem"><span class="toc-text">余数定理（Little Bezout&#39;s Theorem）</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-复系数与实系数多项式"><span class="toc-text">复系数与实系数多项式</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-复系数与实系数多项式"><span class="toc-text">复系数与实系数多项式</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-fundamental-theorem-of-algebra"><span class="toc-text">Fundamental Theorem of Algebra</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-vieta-定理"><span class="toc-text">Vieta<span class="mix-gap"> </span>定理</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-有理系数与整系数多项式"><span class="toc-text">有理系数与整系数多项式</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-有理系数与整系数多项式"><span class="toc-text">有理系数与整系数多项式</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-gauss-lemma"><span class="toc-text">Gauss Lemma</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-eisenstein-判别法"><span class="toc-text">Eisenstein<span class="mix-gap"> </span>判别法</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-多元多项式"><span class="toc-text">多元多项式</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-多元多项式"><span class="toc-text">多元多项式</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-齐次子空间"><span class="toc-text">齐次子空间</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-对称多项式"><span class="toc-text">对称多项式</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-对称多项式"><span class="toc-text">对称多项式</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-对称多项式基本定理"><span class="toc-text">对称多项式基本定理</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-幂和多项式-newton-公式"><span class="toc-text">幂和多项式 &amp; Newton<span class="mix-gap"> </span>公式</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-幂和多项式-newton-公式"><span class="toc-text">幂和多项式 &amp; Newton<span class="mix-gap"> </span>公式</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-newton-s-identity"><span class="toc-text">Newton&#39;s Identity</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-公因式"><span class="toc-text">公因式</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-结式"><span class="toc-text">结式</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-结式"><span class="toc-text">结式</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-结式的性质"><span class="toc-text">结式的性质</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-应用-i-二元多项式的公共零点"><span class="toc-text">应用<span class="mix-gap"> </span>I：二元多项式的公共零点</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-应用-ii-一元多项式的判别式"><span class="toc-text">应用<span class="mix-gap"> </span>II：一元多项式的判别式</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-应用-iii-代数数"><span class="toc-text">应用<span class="mix-gap"> </span>III：代数数</span></a></li>
-</ol></li>
+</ol></div></li>
 </ol>
           </nav>
         

@@ -13,9 +13,9 @@
   <link rel="preload" href="/blog/assets/mono.woff2" as="font" crossorigin>
   <script>try{if(localStorage.getItem('cxy-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=10">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=11">
   <script defer src="/blog/assets/spacing.js"></script>
-  <script defer src="/blog/assets/main.js?v=8"></script>
+  <script defer src="/blog/assets/main.js?v=9"></script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body>
   <a href="#main" class="skip">跳到正文</a>
@@ -43,34 +43,34 @@
           <nav class="outline" aria-label="本文目录">
             <a href="#main" class="here">经典论文阅读笔记</a>
 <ol class="toc">
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-vit-vision-transformer"><span class="toc-text">ViT (Vision Transformer)</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-vit-vision-transformer"><span class="toc-text">ViT (Vision Transformer)</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-模型结构"><span class="toc-text">模型结构</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-主要贡献"><span class="toc-text">主要贡献</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-dino"><span class="toc-text">DINO</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-dino"><span class="toc-text">DINO</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-目的-方法"><span class="toc-text">目的 &amp; 方法</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-主要贡献-1"><span class="toc-text">主要贡献</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-t5"><span class="toc-text">T5</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-clip"><span class="toc-text">CLIP</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-clip"><span class="toc-text">CLIP</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-目的-方法-1"><span class="toc-text">目的 &amp; 方法</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-效果-贡献"><span class="toc-text">效果 &amp; 贡献</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-palm-e"><span class="toc-text">PaLM-E</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-palm-e"><span class="toc-text">PaLM-E</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-目的-方法-2"><span class="toc-text">目的 &amp; 方法</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-效果-贡献-1"><span class="toc-text">效果 &amp; 贡献</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-rt-1-robotics-transformer-1"><span class="toc-text">RT-1 (Robotics Transformer 1)</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-rt-1-robotics-transformer-1"><span class="toc-text">RT-1 (Robotics Transformer 1)</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-目的-方法-3"><span class="toc-text">目的 &amp; 方法</span></a></li>
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-局限"><span class="toc-text">局限</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-saycan"><span class="toc-text">SayCan</span></a></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-rt-2"><span class="toc-text">RT-2</span></a><ol class="toc-child">
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-rt-2"><span class="toc-text">RT-2</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-局限-1"><span class="toc-text">局限</span></a></li>
-</ol></li>
-<li class="toc-item toc-level-2"><a class="toc-link" href="#s-rt-trajectory"><span class="toc-text">RT-Trajectory</span></a><ol class="toc-child">
+</ol></div></li>
+<li class="toc-item toc-level-2"><a class="toc-link" href="#s-rt-trajectory"><span class="toc-text">RT-Trajectory</span></a><div class="branch" inert><ol class="toc-child">
 <li class="toc-item toc-level-3"><a class="toc-link" href="#s-效果"><span class="toc-text">效果</span></a></li>
-</ol></li>
+</ol></div></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-autort"><span class="toc-text">AutoRT</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-roboflamingo"><span class="toc-text">RoboFlamingo</span></a></li>
 <li class="toc-item toc-level-2"><a class="toc-link" href="#s-openvla"><span class="toc-text">OpenVLA</span></a></li>
