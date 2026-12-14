@@ -1,9 +1,9 @@
 @font-face{font-family:'JetBrains Mono';src:url(mono.woff2) format('woff2');font-weight:100 800;font-display:swap}
 :root{
   color-scheme:dark;
-  --bg:#080f1e;--bar:#0b1324;--panel:#101b30;--hover:#111e34;--bluebg:#132a48;
+  --bg:#050a16;--bar:#080f1e;--panel:#0d172a;--hover:#0e192d;--bluebg:#123359;
   --line:#1e2b40;--line2:#293b55;--title:#eef4ff;--text:#b8c6db;--secondary:#94a6c1;--dim:#8599b8;
-  --accent:#78b7ff;--strong:#5da8ff;--purple:#b4a2f7;--mint:#76d9bd;
+  --accent:#89c8ff;--strong:#6bbaff;--purple:#b4a2f7;--mint:#76d9bd;
   --head:72px;--pad:clamp(24px,3vw,52px);--gutter:clamp(30px,3.4vw,56px);
   --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
   --font:'JetBrains Mono','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
