@@ -42,6 +42,7 @@ svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none;vertical-align:mid
 .bar,.brand,.tools,.search{display:flex;align-items:center}
 .bar{height:calc(var(--head) - 1px);justify-content:space-between}
 .brand{font:700 21px/1.35 var(--mono);color:var(--title);letter-spacing:-.8px;gap:13px;white-space:nowrap}
+.brand img{flex:none;border-radius:50%}
 .tools{gap:10px}
 .tools .icon svg{width:20px;height:20px}
 .tools .icon{color:var(--text)}
@@ -265,8 +266,8 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
   .prose pre{padding:14px}
 }
 @media(max-width:420px){
-  .brand img{display:none}
-  .brand{font-size:clamp(14px,4.35vw,17px);letter-spacing:-.65px}
+  .brand img{width:25px;height:25px}
+  .brand{gap:7px;font-size:clamp(14px,4.35vw,17px);letter-spacing:-.65px}
 }
 @media(max-width:380px){
   #open-nav{margin-right:5px}
