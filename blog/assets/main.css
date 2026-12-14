@@ -112,8 +112,6 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
 .folder li svg{width:.9375rem;height:.9375rem;color:var(--dim)}
 .more{border-top:1px solid var(--line);margin-top:.75rem;padding-top:.625rem}
 .more a{font-size:.875rem;color:var(--secondary)}
-.more a+a{margin-top:.125rem}
-.more .lucide-arrow-up-right{width:.9375rem;height:.9375rem;margin-left:auto}
 .signature{font:.75rem var(--mono);color:var(--dim);padding-left:.75rem}
 #main{min-width:0;padding:2rem 0 5rem var(--gutter);outline:0}
 .feed-bar,.feed-bar h1,.switches,.modes,#order,.meta,.meta>*,.tail,.tags,.read,.back{display:flex;align-items:center}
@@ -376,10 +374,6 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
 }
 @media(max-height:600px), (min-width:821px) and (max-height:800px){
   #sidebar{padding-block:.375rem;gap:0}
-  .more{display:flex;gap:.25rem}
-  .more a{padding-inline:.375rem;font-size:.8125rem;gap:.3125rem;flex:1;white-space:nowrap}
-  .more a+a{margin-top:0}
-  .more a .lucide-arrow-up-right{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;scroll-behavior:auto!important}}
 
