@@ -6,7 +6,7 @@
   --accent:#78b7ff;--strong:#5da8ff;--purple:#b4a2f7;--mint:#76d9bd;
   --head:72px;--pad:clamp(24px,4vw,66px);--gutter:clamp(36px,4.8vw,80px);
   --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
-  --font:'JetBrains Mono','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --font:'Times New Roman',Times,'Liberation Serif','Noto Serif','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',serif;
 }
 [data-theme="light"]{
   color-scheme:light;
@@ -37,7 +37,7 @@ svg.lucide{width:18px;height:18px;stroke-width:1.75;flex:none;vertical-align:mid
 .mast{position:sticky;top:0;z-index:10;background:var(--bar);border-bottom:1px solid var(--line)}
 .bar,.brand,.tools,.search{display:flex;align-items:center}
 .bar{height:calc(var(--head) - 1px);justify-content:space-between}
-.brand{font:700 21px/1.35 var(--mono);color:var(--title);letter-spacing:-.8px;gap:13px}
+.brand{font:700 23px/1.35 var(--font);color:var(--title);letter-spacing:normal;gap:13px}
 .tools{gap:10px}
 .tools .icon svg{width:20px;height:20px}
 .tools .icon{color:var(--text)}
@@ -64,7 +64,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .row:hover,.folder li a:hover,.outline a:hover{color:var(--title);background:var(--hover)}
 .row[aria-current],.row:has(a[aria-current]),.here{background:var(--bluebg);color:var(--accent)}
 .row[aria-current] svg,.row:has([aria-current]) svg,.row[aria-current] .num,.row:has([aria-current]) .num{color:var(--accent)}
-.num{margin-left:auto;font:13px var(--mono);color:var(--dim)}
+.num{margin-left:auto;font:14px var(--font);color:var(--dim)}
 .folder{margin-top:8px}
 .folder .row{padding:0 4px 0 0;gap:4px}
 .folder .row a{height:100%;gap:11px;flex:1;min-width:0;padding-left:12px}
@@ -80,7 +80,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .more a{font-size:14px;color:var(--secondary)}
 .more a+a{margin-top:2px}
 .more .lucide-arrow-up-right{width:15px;height:15px;margin-left:auto}
-.signature{font:12px var(--mono);color:var(--dim);padding-left:12px}
+.signature{font:14px var(--font);color:var(--dim);padding-left:12px}
 #main{min-width:0;padding:32px clamp(0px,1.6vw,28px) 80px var(--gutter);outline:0}
 .feed-bar,.feed-bar h1,.switches,.modes,#order,.meta,.meta>*,.tail,.tags,.read,.back{display:flex;align-items:center}
 .feed-bar{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;gap:12px}
@@ -95,7 +95,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .modes svg{width:17px;height:17px}
 .modes [aria-pressed=true]{background:var(--bluebg);color:var(--accent)}
 .entry{position:relative;border-bottom:1px solid var(--line);padding:31px 0 30px}
-.entry h2{font-size:24px;letter-spacing:-.55px;overflow-wrap:anywhere}
+.entry h2{font-size:24px;overflow-wrap:anywhere}
 .entry h2 a:hover{color:var(--accent)}
 .meta{flex-wrap:wrap;gap:0;color:var(--dim);font-size:13px;line-height:1.6;margin-top:10px}
 .meta>*{gap:7px}
@@ -117,7 +117,7 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .slim .entry h2{font-size:17px;letter-spacing:0;flex:1}
 .slim .meta{margin:0;order:-1}
 .slim .meta a,.slim .meta span,.slim .meta svg,.slim .tail,.slim .abstract{display:none}
-.year{font:600 20px var(--mono);margin-top:32px;color:var(--accent)}
+.year{font:600 20px var(--font);margin-top:32px;color:var(--accent)}
 .archive .modes{display:none}
 /* Reading and outline */
 .outline{margin-top:15px}
@@ -126,10 +126,10 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:12
 .outline>a{color:var(--title);font-size:14px;font-weight:550;margin-bottom:8px}
 .outline ol ol{margin-left:12px;border-left:1px solid var(--line2);padding-left:6px}
 .post header{border-bottom:1px solid var(--line);padding:6px 0 26px;margin-bottom:30px}
-.post h1{font-size:clamp(25px,2.6vw,34px);letter-spacing:-.65px;margin:20px 0 14px}
+.post h1{font-size:clamp(25px,2.6vw,34px);margin:20px 0 14px}
 .prose{line-height:2;font-size:16px;overflow-wrap:anywhere;color:var(--text)}
 .prose :is(h2,h3,h4,h5,h6){margin-block:1.65em .72em;text-wrap:pretty}
-.prose h2{font-size:23px;letter-spacing:-.4px}
+.prose h2{font-size:23px;letter-spacing:normal}
 .prose h3{font-size:19px}
 .prose h4{font-size:17px}
 .prose strong{color:var(--title)}
