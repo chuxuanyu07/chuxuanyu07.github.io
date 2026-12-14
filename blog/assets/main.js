@@ -71,9 +71,22 @@ $('#close-nav').onclick = $('#overlay').onclick = () => {
 narrow.addEventListener('change', ()=>showNav(false));
 sidebar.addEventListener('click', event => {
   const link = event.target.closest('a');
-  if (!link) return;
+  if (!link || event.defaultPrevented || event.button!==0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   if (narrow.matches) showNav(false);
-  if (link.hasAttribute('data-filter') && link.href===location.href) window.scrollTo(0,0);
+  const section=sections.find(([anchor])=>anchor===link);
+  if (section) {
+    event.preventDefault();
+    if (location.hash!==link.hash) history.pushState(null,'',link.hash);
+    if (event.detail===0 || narrow.matches) {
+      const target=section[1];
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+    }
+    scrollPage(section);
+    return;
+  }
+  if (link.hasAttribute('data-filter') && link.href===location.href) scrollPage();
 });
 
 if ($('#articles')) {
@@ -168,7 +181,7 @@ if ($('#articles')) {
   $('#compact').onclick = ()=>{compact=true;render()};
   $('#preview').onclick = ()=>{compact=false;render()};
   order.onclick = ()=>{reverse=!reverse;render()};
-  window.addEventListener('hashchange',()=>{ render(true);window.scrollTo(0,0) });
+  window.addEventListener('hashchange',()=>{ render(true);scrollPage() });
   render(true);
 }
 
@@ -254,7 +267,6 @@ if (formulas.length) {
 const toTop=$('#to-top');
 const progress=$('#progress');
 const sections=all('.outline a').map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(pair=>pair[1]);
-toTop.onclick=()=>window.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});
 const branches=all('.outline .branch');
 // Keep the current link and the beginning of its sublist in view without
 // scrolling the article itself, including when opening the mobile drawer.
@@ -263,11 +275,66 @@ active?.setAttribute('aria-current','location');
 function revealSection() {
   revealBranch(active,active?.nextElementSibling ? 175 : 65);
 }
+function selectSection(current) {
+  if (current===active) return;
+  active?.classList.remove('here');
+  active?.removeAttribute('aria-current');
+  active=current;
+  active.classList.add('here');
+  active.setAttribute('aria-current','location');
+  for (const branch of branches) {
+    const collapsed=!branch.parentElement.contains(active);
+    if (branch.inert!==collapsed) branch.inert=collapsed;
+  }
+  revealSection();
+}
+
+// Bound the duration even for very long notes. Keep the destination selected
+// during the trip so intermediate sections don't open and close in passing.
+let scrollFrame=null;
+function scrollPage(section=sections[0]) {
+  if (scrollFrame!==null) cancelAnimationFrame(scrollFrame);
+  if (section) selectSection(section[0]);
+  const start=scrollY;
+  const target=section?.[1];
+  const end=target && target.id!=='main'
+    ? start+target.getBoundingClientRect().top-parseFloat(getComputedStyle(root).scrollPaddingTop)
+    : 0;
+  const distance=Math.max(0,Math.min(end,root.scrollHeight-innerHeight))-start;
+  const duration=reduceMotion.matches || Math.abs(distance)<2
+    ? 0 : Math.min(560,210+4*Math.sqrt(Math.abs(distance)));
+  const began=performance.now();
+  function step(now) {
+    const t=duration ? Math.min(1,Math.max(0,(now-began)/duration)) : 1;
+    window.scrollTo({top:start+distance*t*t*(3-2*t),behavior:'instant'});
+    scrollFrame=t<1 ? requestAnimationFrame(step) : null;
+    if (scrollFrame===null) track();
+  }
+  step(began);
+}
+function interruptScroll() {
+  if (scrollFrame===null) return;
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame=null;
+  track();
+}
+for (const type of ['wheel','touchstart','pointerdown']) {
+  document.addEventListener(type,e=>{
+    if (!sidebar.contains(e.target)) interruptScroll();
+  },{passive:true});
+}
+document.addEventListener('keydown',e=>{
+  if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Escape'].includes(e.key)) interruptScroll();
+});
+addEventListener('popstate',interruptScroll);
+addEventListener('pagehide',interruptScroll);
+toTop.onclick=()=>scrollPage();
 function track() {
   toTop.hidden=scrollY<420;
   if (!progress) return;
   const limit=Math.max(1,root.scrollHeight-innerHeight);
   progress.style.transform='scaleX('+Math.min(1,scrollY/limit)+')';
+  if (scrollFrame!==null) return;
   // Find the last heading above the reading line, including nested headings.
   let lo=0, hi=sections.length;
   const line=parseFloat(getComputedStyle(root).scrollPaddingTop)+22;
@@ -280,18 +347,7 @@ function track() {
     const anchor=sections.findIndex(([link])=>link.hash===location.hash);
     lo=anchor>=lo && anchor>0 ? anchor : sections.length-1;
   }
-  const current=sections[lo][0];
-  if (current===active) return;
-  active?.classList.remove('here');
-  active?.removeAttribute('aria-current');
-  active=current;
-  active.classList.add('here');
-  active.setAttribute('aria-current','location');
-  for (const branch of branches) {
-    const collapsed=!branch.parentElement.contains(active);
-    if (branch.inert!==collapsed) branch.inert=collapsed;
-  }
-  revealSection();
+  selectSection(sections[lo][0]);
 }
 addEventListener('scroll',track,{passive:true});
 addEventListener('hashchange',track);
