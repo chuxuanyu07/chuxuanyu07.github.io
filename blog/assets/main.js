@@ -136,10 +136,56 @@ if ($('#articles')) {
   }
 
   const list = $('#articles');
-  const entries = all('.entry',list).sort((a,b)=>b.dataset.time-a.dataset.time);
+  const limit = Number(list.dataset.limit);
+  const entries = all('.entry',list);
+  const remaining = $('#remaining',list);
+  if (remaining) entries.push(...all('.entry',remaining.content));
+  entries.sort((a,b)=>b.dataset.time-a.dataset.time);
   const feed = $('.feed');
   const order = $('#order');
-  let compact = false, reverse = false;
+  const pager = $('.pager');
+  let compact = false, reverse = false, filter = '';
+
+  function pageHref(page,ascending=reverse) {
+    const parts=[];
+    if (filter==='archive') parts.push(filter);
+    else if (filter) {
+      const split=filter.indexOf('=')+1;
+      parts.push(filter.slice(0,split)+encodeURIComponent(filter.slice(split)));
+    }
+    if (ascending) parts.push('order=asc');
+    if (page>1 || !parts.length) parts.push('page='+page);
+    return '#'+parts.join('&');
+  }
+  function showPages(page,total) {
+    pager.hidden=total<=1;
+    $('#page-status').textContent=total>1 ? page+' / '+total : '';
+    if (pager.hidden) return;
+    for (const [rel,n] of [['prev',page-1],['next',page+1]]) {
+      const link=$('[rel='+rel+']',pager);
+      if (n<1 || n>total) link.removeAttribute('href');
+      else link.href=pageHref(n);
+    }
+    const links=$('.pages',pager);
+    links.replaceChildren();
+    for (let n=1;n<=total;n++) {
+      const nearby=Math.abs(n-page)<=1 || (page<=4 && n<=5) || (page>=total-3 && n>=total-4);
+      if (total>7 && n!==1 && n!==total && !nearby) {
+        if (links.lastElementChild?.tagName!=='SPAN') {
+          const ellipsis=document.createElement('span');
+          ellipsis.textContent='…';
+          links.append(ellipsis);
+        }
+        continue;
+      }
+      const link=document.createElement('a');
+      link.textContent=n;
+      link.setAttribute('aria-label','第 '+n+' 页');
+      if (n===page) link.setAttribute('aria-current','page');
+      else link.href=pageHref(n);
+      links.append(link);
+    }
+  }
   function archiveGroups(items) {
     const groups=document.createDocumentFragment();
     let year, month, rows;
@@ -181,8 +227,10 @@ if ($('#articles')) {
     return groups;
   }
   function render(syncFolders=false) {
-    let filter;
-    try { filter=decodeURIComponent(location.hash.slice(1)); } catch { filter=''; }
+    const params=new URLSearchParams(location.hash.slice(1));
+    filter=params.has('archive') ? 'archive' : params.has('topic') ? 'topic='+params.get('topic')
+      : params.has('tag') ? 'tag='+params.get('tag') : '';
+    reverse=params.get('order')==='asc';
     const archive = filter === 'archive';
     const selected = entries.filter(e=>
       'topic='+e.dataset.topic===filter || JSON.parse(e.dataset.tags).some(t=>'tag='+t===filter));
@@ -205,13 +253,24 @@ if ($('#articles')) {
     order.classList.toggle('reverse',reverse);
     $('span',order).textContent = reverse ? '最早优先' : '最新优先';
     label(order,reverse ? '切换为最新优先' : '切换为最早优先');
-    if (archive) list.replaceChildren(archiveGroups(items));
-    else list.replaceChildren(...items);
+    const total=Math.max(1,Math.ceil(items.length/limit));
+    const page=Math.min(total,Math.max(1,Math.floor(Number(params.get('page')) || 1)));
+    const visible=items.slice((page-1)*limit,page*limit);
+    if (archive) list.replaceChildren(archiveGroups(visible));
+    else list.replaceChildren(...visible);
+    showPages(page,total);
+    requestAnimationFrame(fitFormulas);
   }
   $('#compact').onclick = ()=>{compact=true;render()};
   $('#preview').onclick = ()=>{compact=false;render()};
-  order.onclick = ()=>{reverse=!reverse;render()};
-  window.addEventListener('hashchange',()=>{ render(true);scrollPage() });
+  order.onclick = ()=>{location.hash=pageHref(1,!reverse)};
+  window.addEventListener('hashchange',()=>{
+    if (location.hash==='#main') return;
+    const paging=pager.contains(document.activeElement);
+    render(true);
+    if (paging) $('#main').focus({preventScroll:true});
+    scrollPage();
+  });
   render(true);
 }
 
@@ -247,7 +306,7 @@ async function openFinder() {
   if(!corpus){
     matches.innerHTML='<p>正在加载文章…</p>';
     try{
-      const response = await fetch(root.dataset.root+'assets/search.json?v=2');
+      const response = await fetch(root.dataset.root+'assets/search.json?v=3');
       if (!response.ok) throw new Error();
       corpus=await response.json();
     }catch{
@@ -281,18 +340,14 @@ document.addEventListener('keydown', e=>{
 
 // KaTeX subscripts may paint slightly outside their layout box. Compare
 // actual formula widths, not scrollWidth, before making a scroll container.
-const formulas=all('.prose eq > .katex');
-if (formulas.length) {
-  function fitFormulas() {
-    const wide=formulas.map(math=>math.getBoundingClientRect().width >
-      math.parentElement.getBoundingClientRect().width + 0.5);
-    formulas.forEach((math,i)=>math.parentElement.classList.toggle('wide',wide[i]));
-  }
-  fitFormulas();
-  document.fonts.ready.then(fitFormulas);
-  const observer=new ResizeObserver(fitFormulas);
-  observer.observe($('.prose'));
+function fitFormulas() {
+  const formulas=all('.prose eq > .katex');
+  const wide=formulas.map(math=>math.getBoundingClientRect().width >
+    math.parentElement.getBoundingClientRect().width + 0.5);
+  formulas.forEach((math,i)=>math.parentElement.classList.toggle('wide',wide[i]));
 }
+document.fonts.ready.then(fitFormulas);
+new ResizeObserver(fitFormulas).observe($('#articles') || $('.post .prose'));
 
 const toTop=$('#to-top');
 const progress=$('#progress');
