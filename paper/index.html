@@ -9,8 +9,8 @@
   <title>每日选读 · Xuanyu Chu's Papers</title>
   <link rel="icon" href="../blog/assets/github-avatar.png">
   <link rel="preload" href="../blog/assets/mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="paper.css">
-  <script defer src="paper.js?v=sync1"></script>
+  <link rel="stylesheet" href="paper.css?v=account2">
+  <script defer src="paper.js?v=account2"></script>
 </head>
 <body class="locked">
   <header><div class="frame bar">
@@ -18,7 +18,7 @@
     <a class="brand" href="./"><img alt="" src="../blog/assets/github-avatar.png">Xuanyu Chu's Papers</a>
     <div class="tools">
       <a href="../blog/" class="back" title="返回博客" aria-label="返回博客" data-icon="arrow-left"><span>博客</span></a>
-      <button class="square" id="settings" aria-label="同步与退出" title="同步与退出" data-icon="settings-2"></button>
+      <button class="square" id="settings" aria-label="账户与同步" title="账户与同步" data-icon="settings-2"></button>
       <button class="square" id="theme" aria-label="切换主题"></button>
     </div>
   </div></header>
@@ -37,7 +37,7 @@
     <aside id="side" aria-label="论文目录">
       <div class="navhead"><h2>论文目录</h2><button class="mobile square" id="close" data-icon="x" aria-label="关闭目录"></button></div>
       <nav id="nav"></nav>
-      <div class="foot"><button id="manage" data-icon="settings-2">同步与退出</button><a href="https://arxiv.org/list/cs.RO/recent" target="_blank" rel="noopener" data-icon="arrow-up-right">arXiv · cs.RO</a></div>
+      <div class="foot"><button id="manage" data-icon="settings-2">账户与同步</button><a href="https://arxiv.org/list/cs.RO/recent" target="_blank" rel="noopener" data-icon="arrow-up-right">arXiv · cs.RO</a></div>
     </aside>
     <main>
       <div class="heading"><h1><span>//</span> <span id="heading">每日选读</span></h1><span id="date"></span></div>
@@ -53,11 +53,26 @@
     </main>
   </div>
   <dialog id="prefs" aria-labelledby="pref-title">
-    <div class="navhead"><h2 id="pref-title">同步与退出</h2><button data-icon="x" id="dismiss" class="square" aria-label="关闭"></button></div>
+    <div class="navhead"><h2 id="pref-title">账户与同步</h2><button data-icon="x" id="dismiss" class="square" aria-label="关闭"></button></div>
     <p>笔记、收藏与已读状态会自动加密同步。Mac 登录并联网后每两分钟检查一次，将笔记保存为 Markdown。离线编辑会加密暂存在本浏览器，下次登录后补传。</p>
     <p id="syncstate" role="status"></p>
     <div class="actions"><button id="refresh" data-icon="refresh-cw">刷新</button><button id="export" data-icon="download">导出备份</button><button id="logout" data-icon="arrow-left">退出登录</button></div>
     <p>导出文件是明文，请妥善保管。退出或刷新后需重新输入密码。</p>
+    <details id="change-panel">
+      <summary>修改密码</summary>
+      <form id="change" method="post">
+        <input type="text" autocomplete="username" value="papers" hidden>
+        <label for="current-password">当前密码</label>
+        <input type="password" id="current-password" required autocomplete="current-password">
+        <label for="new-password">新密码</label>
+        <input type="password" id="new-password" required minlength="15" autocomplete="new-password" placeholder="至少 15 个字符">
+        <label for="repeat-password">确认新密码</label>
+        <input type="password" id="repeat-password" required minlength="15" autocomplete="new-password">
+        <p>修改后请用新密码重新登录。笔记、收藏和 Mac 同步会保留。请把新密码存入密码管理器，Mac 上的初始密码文件不会更新。</p>
+        <button type="submit" id="change-submit">保存并重新登录</button>
+        <div id="change-message" role="alert"></div>
+      </form>
+    </details>
     <details><summary>选文与更新</summary><p>从 arXiv 的 cs.RO 新刊及跨分类投稿中，按具身智能、机器人操作等主题选取，每期最多 8 篇。日期采用 arXiv 公告日，无新刊时保留最近一期。速览只依据公开摘要，实验结论请核对原文。</p></details>
   </dialog>
   <div id="toast" role="status" hidden></div>

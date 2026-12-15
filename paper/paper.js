@@ -53,13 +53,13 @@ $('manage').onclick = $('settings').onclick = () => {
 };
 $('dismiss').onclick = () => $('prefs').close();
 
-// The static archive can still be unlocked if the relay is offline.
+// Login requires the current credential from the relay.
 const api = 'https://xuanyu-paper-sync-6d785c6.chuxuanyu07.workers.dev';
 const salt = 'cxy-paper-2026-v1-' + location.hostname;
 const bytes = new TextEncoder();
 const hex = a => Array.from(new Uint8Array(a), n => n.toString(16).padStart(2,'0')).join('');
 const unhex = s => new Uint8Array(s.match(/../g).map(h => parseInt(h,16)));
-let token, vault, book = {}, lastBackup, offline = false;
+let token, vault, book = {}, lastBackup;
 const queue = new Map(), busy = new Set(), writes = new Map();
 const hasNote = item => Boolean(item?.note?.trim());
 function entry(id) {
@@ -76,13 +76,19 @@ async function readJSON(url) {
         return await result.json();
     } finally { clearTimeout(timer); }
 }
-async function readArchive() {
-    const wrapped = unhex((await readJSON('vault.json')).key);
-    let privateBytes;
-    try {
-        privateBytes = await crypto.subtle.decrypt({name:'AES-GCM',iv:wrapped.slice(0,12),additionalData:bytes.encode('paper-private-key-v1')},vault,wrapped.slice(12));
-    } catch { throw Error('401'); }
-    const secret = await crypto.subtle.importKey('pkcs8',privateBytes,{name:'RSA-OAEP',hash:'SHA-256'},false,['unwrapKey']);
+async function readArchive(archiveKey) {
+    const keys = new Map();
+    async function openArchiveKey(version) {
+        if (keys.has(version)) return keys.get(version);
+        if (![1,2].includes(version)) throw Error('Unknown archive version');
+        const wrapped = unhex(version === 1 ? (await readJSON('vault.json')).key : archiveKey);
+        const raw = await crypto.subtle.decrypt({
+            name:'AES-GCM',iv:wrapped.slice(0,12),additionalData:bytes.encode('paper-private-key-v' + version)
+        },vault,wrapped.slice(12));
+        const secret = await crypto.subtle.importKey('pkcs8',raw,{name:'RSA-OAEP',hash:'SHA-256'},false,['unwrapKey']);
+        keys.set(version,secret);
+        return secret;
+    }
     const requests = [readJSON('issues.json')];
     if (location.hostname === 'chuxuanyu07.github.io') {
         requests.push(readJSON('https://raw.githubusercontent.com/chuxuanyu07/chuxuanyu07.github.io/main/paper/issues.json?v=' + Math.floor(Date.now()/300000)));
@@ -97,6 +103,7 @@ async function readArchive() {
     const feed = [], seen = new Set();
     for (const date of [...archive.keys()].sort().reverse()) {
         const day = archive.get(date);
+        const secret = await openArchiveKey(day.keyId || 1);
         const key = await crypto.subtle.unwrapKey('raw',base64(day.key),secret,{name:'RSA-OAEP'},{name:'AES-GCM'},false,['decrypt']);
         const payload = base64(day.data);
         const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12),additionalData:bytes.encode(day.date)},key,payload.slice(12));
@@ -109,7 +116,7 @@ async function readArchive() {
 
 // The relay only indexes opaque identifiers, encrypted records and revision numbers.
 async function opaque(id) {
-    return hex(await crypto.subtle.digest('SHA-256',bytes.encode('paper-index-v1:' + token + ':' + id)));
+    return hex(await crypto.subtle.digest('SHA-256',bytes.encode('paper-index-v1:' + indexKey + ':' + id)));
 }
 async function unpack(row) {
     const data = unhex(row.note);
@@ -127,27 +134,22 @@ async function pushChange(id,change) {
     if (result.conflict) result.conflict = await unpack(result.conflict);
     return result;
 }
-async function library(fallback = false) {
-    const remote = api ? request('/library').catch(error => {
-        if (!fallback) throw error;
-        return null;
-    }) : {records:{}};
-    const [feed,data] = await Promise.all([readArchive(),remote]);
-    offline = !data;
-    if (!data) return {feed,records:{}};
+async function library(loaded) {
+    const data = loaded || await request('/library');
+    const feed = await readArchive(data.archiveKey);
     const entries = await Promise.all(Object.values(data.records).map(unpack));
     const records = Object.fromEntries(entries.map(item => [item.id,item]));
     return {...data,records,feed};
 }
-async function request(path, body) {
+async function request(path, body, auth = token) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(),15000);
     try {
         const r = await fetch(api + path,{
             method:body ? 'POST' : 'GET',
-            headers:{Authorization:'Bearer ' + token, ...(body ? {'Content-Type':'application/json'} : {})},
+            headers:{...(auth ? {Authorization:'Bearer ' + auth} : {}), ...(body ? {'Content-Type':'application/json'} : {})},
             body:body && JSON.stringify(body),credentials:'omit',redirect:'error',
-            cache:'no-store',signal:controller.signal,keepalive:!!body && body.note.length < 60000
+            cache:'no-store',signal:controller.signal,keepalive:path === '/record' && body.note.length < 60000
         });
         if (!r.ok) throw Error(String(r.status));
         return await r.json();
@@ -156,18 +158,6 @@ async function request(path, body) {
 const cached = new Set();
 function unsaved() { return [...queue.keys()].some(id => !cached.has(id)); }
 function report() {
-    if (!api) {
-        $('syncstate').textContent = '中转服务待连接 · ' + queue.size + ' 条本设备记录';
-        $('pending').hidden = !queue.size;
-        $('pending').textContent = unsaved() ? '正在加密暂存，请勿关闭页面' : '已加密保存在此浏览器 · 待同步到 Mac';
-        return;
-    }
-    if (offline && !queue.size) {
-        $('pending').hidden = false;
-        $('pending').textContent = '同步服务暂时不可用，当前仅显示此设备的笔记。点此重试';
-        $('syncstate').textContent = '未连接 · 新笔记将加密暂存';
-        return;
-    }
     $('pending').hidden = !queue.size;
     $('pending').textContent = busy.size ? '保存中…' : queue.size + ' 条记录待同步，点此重试';
     $('syncstate').textContent = (queue.size ? '待同步 ' + queue.size + ' 条' : '网页端已保存') + '\n' +
@@ -186,7 +176,6 @@ async function cacheDraft(id, change) {
         if (queue.get(id) === change) {
             localStorage.setItem(prefix + id,hex(iv) + hex(data));
             cached.add(id);
-            if (!api) status(id,'已加密暂存 · 待同步到 Mac');
         }
     } catch { if (queue.has(id)) status(id,'本机无法暂存，请保持页面打开直到同步成功'); }
 }
@@ -222,7 +211,7 @@ function mergeConflict(local,remote) {
     };
 }
 async function flush(id) {
-    if (!api || !queue.has(id) || busy.has(id)) return;
+    if (!queue.has(id) || busy.has(id)) return;
     busy.add(id);
     report();
     try {
@@ -266,17 +255,110 @@ window.addEventListener('beforeunload',e => {
     if (unsaved()) { e.preventDefault(); e.returnValue = true; }
 });
 document.addEventListener('visibilitychange',() => { if (document.hidden) retry(); });
-if (api) setInterval(retry,20000);
+setInterval(retry,20000);
+// Authentication and data encryption have separate lifetimes. A password change
+// only rewraps the original material, preserving record IDs and the Mac client.
+let indexKey, loginSalt;
+async function derive(password, loginSalt) {
+    const key = await crypto.subtle.importKey('raw',bytes.encode(password),'PBKDF2',false,['deriveBits']);
+    const context = loginSalt ? salt + '/login/' + loginSalt : salt;
+    return new Uint8Array(await crypto.subtle.deriveBits({
+        name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes.encode(context)
+    },key,512));
+}
+const dataKey = material => crypto.subtle.importKey('raw',material.slice(32),'AES-GCM',false,['encrypt','decrypt']);
+function wrapOptions(iv) {
+    return {name:'AES-GCM',iv,additionalData:bytes.encode('paper-login-v1:' + location.hostname)};
+}
+async function openKeys(material, wrapped) {
+    if (wrapped === null) return material;
+    const data = unhex(wrapped);
+    const raw = await crypto.subtle.decrypt(wrapOptions(data.slice(0,12)),await dataKey(material),data.slice(12));
+    if (raw.byteLength !== 64) throw Error('Invalid key');
+    return new Uint8Array(raw);
+}
+async function unlock(password) {
+    const info = await request('/auth',null,null);
+    loginSalt = info.salt;
+    const material = await derive(password,loginSalt);
+    const candidate = hex(material.slice(0,32));
+    const data = await request('/library',null,candidate);
+    const keys = await openKeys(material,data.wrapped);
+    indexKey = hex(keys.slice(0,32));
+    vault = await dataKey(keys);
+    token = candidate;
+    return library(data);
+}
+const change = $('change');
+function resetChange() {
+    change.reset();
+    $('change-message').textContent = '';
+}
+$('prefs').addEventListener('close',resetChange);
+$('change-panel').addEventListener('toggle',() => {
+    if (!$('change-panel').open) resetChange();
+});
+change.onsubmit = async e => {
+    e.preventDefault();
+    const old = $('current-password').value;
+    const next = $('new-password').value;
+    const report = msg => { $('change-message').textContent = msg; };
+    if (next !== $('repeat-password').value) return report('两次输入的新密码不一致。');
+    if (next === old) return report('新密码与当前密码相同。');
+    if (next.trim().length < 15) return report('新密码至少需要 15 个字符。');
+    if (queue.size || busy.size) return report('请先等笔记同步完成。');
+    const submit = $('change-submit');
+    submit.disabled = true;
+    $('dismiss').disabled = true;
+    let submitted = false;
+    report('正在验证当前密码…');
+    try {
+        const material = await derive(old,loginSalt);
+        if (hex(material.slice(0,32)) !== token) {
+            $('current-password').value = '';
+            return report('当前密码不正确。');
+        }
+        const {wrapped} = await request('/library');
+        const activeKeys = await openKeys(material,wrapped);
+        const newSalt = hex(crypto.getRandomValues(new Uint8Array(16)));
+        const replacement = await derive(next,newSalt);
+        const newToken = hex(replacement.slice(0,32));
+        const verifier = hex(await crypto.subtle.digest('SHA-256',bytes.encode(newToken)));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const data = await crypto.subtle.encrypt(wrapOptions(iv),await dataKey(replacement),activeKeys);
+        const sealed = hex(iv) + hex(data);
+        const check = await openKeys(replacement,sealed);
+        if (hex(check) !== hex(activeKeys)) throw Error('Key verification failed');
+        submitted = true;
+        const result = await request('/password',{verifier,salt:newSalt,wrapped:sealed});
+        if (!result.ok) throw Error('Update failed');
+        change.reset();
+        history.replaceState(null,'',location.pathname + location.search + '#password-changed');
+        location.reload();
+    } catch (err) {
+        if (err.message === '401' || err.message === '409') {
+            report('登录已失效，请刷新并重新登录。');
+        } else {
+            report(submitted ? '未能确认修改结果。请刷新后先尝试新密码。' : '未修改密码，请检查网络后重试。');
+        }
+    } finally {
+        submit.disabled = false;
+        $('dismiss').disabled = false;
+    }
+};
+$('prefs').addEventListener('cancel',e => { if ($('change-submit').disabled) e.preventDefault(); });
+if (location.hash === '#password-changed') {
+    history.replaceState(null,'',location.pathname + location.search);
+    $('error').textContent = '密码已更新，请用新密码登录。';
+    $('error').className = 'success';
+}
 $('login').onsubmit = async e => {
     e.preventDefault();
     $('submit').disabled = true;
+    $('error').className = '';
     $('error').textContent = '正在验证…';
     try {
-        const input = await crypto.subtle.importKey('raw',bytes.encode($('password').value),'PBKDF2',false,['deriveBits']);
-        const secret = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes.encode(salt)},input,512);
-        token = hex(secret.slice(0,32));
-        vault = await crypto.subtle.importKey('raw',secret.slice(32),'AES-GCM',false,['encrypt','decrypt']);
-        const data = await library(true);
+        const data = await unlock($('password').value);
         book = data.records;
         lastBackup = data.backup;
         await recover();
@@ -287,17 +369,17 @@ $('login').onsubmit = async e => {
         retry();
         report();
     } catch (error) {
-        token = vault = null;
+        token = vault = indexKey = null;
         $('error').textContent = error.message === '401' ? '密码不正确，请重试。' : '暂时无法连接论文库，请稍后重试。';
     } finally { $('password').value = ''; $('submit').disabled = false; }
 };
 $('refresh').onclick = async () => {
     try {
         await retry();
-        if (api && queue.size) return report();
+        if (queue.size) return report();
         const data = await library();
-        if (api && queue.size) return;
-        if (api) book = data.records;
+        if (queue.size) return;
+        book = data.records;
         lastBackup = data.backup;
         display(data.feed);
         report();
@@ -412,7 +494,7 @@ function card(p) {
     area.id = 'note-' + p.id;
     const label = el('label','','我的笔记');
     label.htmlFor = area.id;
-    const status = el('div','save',!api || offline ? '仅本浏览器加密保存 · 等待连接 Mac' : queue.has(p.id) ? '待同步' : '自动保存 · 同步到 Mac');
+    const status = el('div','save',queue.has(p.id) ? '待同步' : '自动保存 · 同步到 Mac');
     status.id = 'status-' + p.id;
     const preview = el('p');
     function show(open) {

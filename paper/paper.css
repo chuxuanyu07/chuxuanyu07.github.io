@@ -128,3 +128,15 @@ dialog .actions button:first-of-type{margin-left:0}
 #prefs .actions button{white-space:nowrap}
 button:disabled{opacity:.68;cursor:wait}
 @media(max-width:540px){.locked #settings{display:none}#settings{display:flex}.brand img{display:none}.actions button{white-space:nowrap;min-width:fit-content}}
+
+#prefs{max-height:90dvh;overscroll-behavior:contain}
+#change-panel{border-block:1px solid var(--line);padding:.8rem 0}
+#change-panel summary{color:var(--accent);font-size:.88rem}
+#change label{display:block;margin:.65rem 0 .25rem;color:var(--reading)}
+#change input[type=password],#change-submit{display:block;width:100%;font-size:max(.83rem,16px);padding:.5rem .7rem;border-radius:.4rem}
+#change input[type=password]{border:1px solid var(--line2);background:var(--bg);color:var(--title)}
+#change input:focus{border-color:var(--accent)}
+#change-submit{background:var(--bluebg);color:var(--accent);margin-top:.75rem}
+#change-submit:hover{background:var(--strong);color:var(--bg)}
+#change-message{margin-top:.4rem;color:#ee977f}
+#error.success{color:var(--mint)}

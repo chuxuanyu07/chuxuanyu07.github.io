@@ -27,7 +27,8 @@ if __name__=='__main__':
     archive=json.loads(path.read_text())
     date,picks=collect(download())
     if picks and all(d['date']!=date for d in archive):
-        archive.append(seal(dict(date=date,papers=picks[:LIMIT]),(ROOT/'public.pem').read_bytes()))
+        issue=seal(dict(date=date,papers=picks[:LIMIT]),(ROOT/'public.pem').read_bytes())
+        archive.append(dict(issue,keyId=2))
         save(path,sorted(archive,key=lambda d:d['date'],reverse=True))
         print(date,'issue encrypted')
     else:
