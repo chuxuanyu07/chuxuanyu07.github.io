@@ -1,0 +1,37 @@
+name: Daily private reading list
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/papers/**', '.github/workflows/paper.yml']
+permissions:
+  contents: write
+concurrency:
+  group: paper-daily
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Collect and encrypt
+        run: |
+          /usr/bin/python3 -c 'import cryptography' || sudo apt-get install -y python3-cryptography
+          /usr/bin/python3 -B .github/papers/publish.py
+      - name: Save new encrypted issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- paper/issues.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- paper/issues.json
+          git commit -m "Archive daily encrypted reading list" -- paper/issues.json
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:main

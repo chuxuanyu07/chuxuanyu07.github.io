@@ -1,0 +1,436 @@
+'use strict';
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+}
+function icon(name) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', 'icons.svg#' + name);
+    svg.append(use);
+    return svg;
+}
+document.querySelectorAll('[data-icon]').forEach(n => n.prepend(icon(n.dataset.icon)));
+let timer;
+function message(text) {
+    clearTimeout(timer);
+    $('toast').hidden = false;
+    $('toast').textContent = text;
+    timer = setTimeout(() => $('toast').hidden = true, 3800);
+}
+function get(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+}
+function theme(value) {
+    document.documentElement.dataset.theme = value;
+    $('theme').replaceChildren(icon(value === 'dark' ? 'sun' : 'moon'));
+}
+theme(get('cxy-theme') === 'light' ? 'light' : 'dark');
+$('theme').onclick = () => {
+    theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('cxy-theme', document.documentElement.dataset.theme); } catch {}
+};
+function drawer(open) {
+    document.body.classList.toggle('open', open);
+    $('shade').hidden = !open;
+    $('menu').setAttribute('aria-expanded', open);
+    document.querySelector('main').inert = document.querySelector('header').inert = open;
+    if (open) $('close').focus();
+}
+$('menu').onclick = () => drawer(true);
+$('close').onclick = $('shade').onclick = () => drawer(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
+matchMedia('(max-width:820px)').addEventListener('change', () => drawer(false));
+$('manage').onclick = $('settings').onclick = () => {
+    drawer(false);
+    report();
+    $('prefs').showModal();
+};
+$('dismiss').onclick = () => $('prefs').close();
+
+// The static site contains neither a password verifier nor the reading list.
+const api = '';
+const salt = 'cxy-paper-2026-v1-' + location.hostname;
+const bytes = new TextEncoder();
+const hex = a => Array.from(new Uint8Array(a), n => n.toString(16).padStart(2,'0')).join('');
+const unhex = s => new Uint8Array(s.match(/../g).map(h => parseInt(h,16)));
+let token, vault, book = {}, lastBackup;
+const queue = new Map(), busy = new Set(), writes = new Map();
+const hasNote = item => Boolean(item?.note?.trim());
+function entry(id) {
+    return book[id] ||= {note:'',read:false,saved:false,rev:0};
+}
+const base64 = s => Uint8Array.from(atob(s),x => x.charCodeAt(0));
+const decoder = new TextDecoder();
+async function readJSON(url) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(),7000);
+    try {
+        const result = await fetch(url,{cache:'no-cache',credentials:'omit',signal:ctrl.signal});
+        if (!result.ok) throw Error('network');
+        return await result.json();
+    } finally { clearTimeout(timer); }
+}
+async function readArchive() {
+    const wrapped = unhex((await readJSON('vault.json')).key);
+    let privateBytes;
+    try {
+        privateBytes = await crypto.subtle.decrypt({name:'AES-GCM',iv:wrapped.slice(0,12),additionalData:bytes.encode('paper-private-key-v1')},vault,wrapped.slice(12));
+    } catch { throw Error('401'); }
+    const secret = await crypto.subtle.importKey('pkcs8',privateBytes,{name:'RSA-OAEP',hash:'SHA-256'},false,['unwrapKey']);
+    const requests = [readJSON('issues.json')];
+    if (location.hostname === 'chuxuanyu07.github.io') {
+        requests.push(readJSON('https://raw.githubusercontent.com/chuxuanyu07/chuxuanyu07.github.io/main/paper/issues.json?v=' + Math.floor(Date.now()/300000)));
+    }
+    const results = await Promise.allSettled(requests);
+    const archive = new Map();
+    for (const item of results) {
+        if (item.status === 'fulfilled') for (const d of item.value) archive.set(d.date,d);
+    }
+    if (!archive.size) throw Error('network');
+    if (results[1]?.status === 'rejected') message('暂时无法检查最新一期，已打开站内存档。');
+    const feed = [], seen = new Set();
+    for (const date of [...archive.keys()].sort().reverse()) {
+        const day = archive.get(date);
+        const key = await crypto.subtle.unwrapKey('raw',base64(day.key),secret,{name:'RSA-OAEP'},{name:'AES-GCM'},false,['decrypt']);
+        const payload = base64(day.data);
+        const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12),additionalData:bytes.encode(day.date)},key,payload.slice(12));
+        const issue = JSON.parse(decoder.decode(plain));
+        issue.papers = issue.papers.filter(p => !seen.has(p.id) && seen.add(p.id));
+        if (issue.papers.length) feed.push(issue);
+    }
+    return feed;
+}
+
+async function library() {
+    const [feed, data] = await Promise.all([readArchive(),api ? request('/library') : {records:{}}]);
+    return {...data,feed};
+}
+async function request(path, body) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),15000);
+    try {
+        const r = await fetch(api + path,{
+            method:body ? 'POST' : 'GET',
+            headers:{Authorization:'Bearer ' + token, ...(body ? {'Content-Type':'application/json'} : {})},
+            body:body && JSON.stringify(body),credentials:'omit',redirect:'error',
+            cache:'no-store',signal:controller.signal,keepalive:!!body
+        });
+        if (!r.ok) throw Error(String(r.status));
+        return await r.json();
+    } finally { clearTimeout(timer); }
+}
+const cached = new Set();
+function unsaved() { return [...queue.keys()].some(id => !cached.has(id)); }
+function report() {
+    if (!api) {
+        $('syncstate').textContent = '中转服务待连接 · ' + queue.size + ' 条本设备记录';
+        $('pending').hidden = !queue.size;
+        $('pending').textContent = unsaved() ? '正在加密暂存，请勿关闭页面' : '已加密保存在此浏览器 · 待同步到 Mac';
+        return;
+    }
+    $('pending').hidden = !queue.size;
+    $('pending').textContent = busy.size ? '保存中…' : queue.size + ' 条记录待同步，点此重试';
+    $('syncstate').textContent = (queue.size ? '待同步 ' + queue.size + ' 条' : '网页端已保存') + '\n' +
+        (lastBackup ? 'Mac 最近写入时间 ' + new Date(lastBackup).toLocaleString() : '等待 Mac 首次同步');
+}
+function status(id,text) {
+    const field = document.getElementById('status-' + id);
+    if (field) field.textContent = text;
+    report();
+}
+const prefix = 'paper-draft-v1:';
+async function cacheDraft(id, change) {
+    try {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const data = await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes.encode(id)},vault,bytes.encode(JSON.stringify(change)));
+        if (queue.get(id) === change) {
+            localStorage.setItem(prefix + id,hex(iv) + hex(data));
+            cached.add(id);
+            if (!api) status(id,'已加密暂存 · 待同步到 Mac');
+        }
+    } catch { if (queue.has(id)) status(id,'本机无法暂存，请保持页面打开直到同步成功'); }
+}
+async function recover() {
+    try {
+        for (const k of Object.keys(localStorage).filter(s => s.startsWith(prefix))) {
+            const id = k.slice(prefix.length);
+            const raw = get(k);
+            const data = await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(raw.slice(0,24)),additionalData:bytes.encode(id)},vault,unhex(raw.slice(24)));
+            const change = JSON.parse(new TextDecoder().decode(data));
+            cached.add(id);
+            queue.set(id,change);
+            book[id] = {...change};
+        }
+    } catch { message('当前浏览器中有暂存记录无法读取。'); }
+}
+function save(id) {
+    cached.delete(id);
+    const change = {...entry(id)};
+    queue.set(id,change);
+    cacheDraft(id,change);
+    counts();
+    clearTimeout(writes.get(id));
+    writes.set(id,setTimeout(() => flush(id),450));
+    status(id,'正在保存…');
+}
+function mergeConflict(local,remote) {
+    const same = local.note === remote.note;
+    return {
+        note: same ? local.note : [remote.note,local.note].filter(Boolean).join('\n\n—— 另一设备的编辑 ——\n\n'),
+        saved:remote.saved || local.saved,read:remote.read || local.read,rev:remote.rev
+    };
+}
+async function flush(id) {
+    if (!api || !queue.has(id) || busy.has(id)) return;
+    busy.add(id);
+    report();
+    try {
+        while (queue.has(id)) {
+            const change = queue.get(id);
+            const result = await request('/record',{id,...change});
+            if (result.conflict) {
+                const merged = mergeConflict(entry(id),result.conflict);
+                book[id] = merged;
+                const field = $('note-' + id);
+                if (field) field.value = merged.note;
+                message('检测到其他设备的编辑，已合并保留。');
+                save(id);
+                continue;
+            }
+            entry(id).rev = result.rev;
+            if (queue.get(id) !== change) {
+                queue.get(id).rev = result.rev;
+                cacheDraft(id,queue.get(id));
+            } else {
+                queue.delete(id);
+                try { localStorage.removeItem(prefix + id); } catch {}
+                status(id,'已保存，Mac 将自动同步');
+            }
+        }
+    } catch { status(id,'未同步，请检查网络后重试'); }
+    finally { busy.delete(id); report(); }
+}
+function retry() { return Promise.all([...queue.keys()].map(flush)); }
+$('pending').onclick = retry;
+window.addEventListener('online',retry);
+window.addEventListener('beforeunload',e => {
+    if (unsaved()) { e.preventDefault(); e.returnValue = true; }
+});
+document.addEventListener('visibilitychange',() => { if (document.hidden) retry(); });
+if (api) setInterval(retry,20000);
+$('login').onsubmit = async e => {
+    e.preventDefault();
+    $('submit').disabled = true;
+    $('error').textContent = '正在验证…';
+    try {
+        const input = await crypto.subtle.importKey('raw',bytes.encode($('password').value),'PBKDF2',false,['deriveBits']);
+        const secret = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes.encode(salt)},input,512);
+        token = hex(secret.slice(0,32));
+        vault = await crypto.subtle.importKey('raw',secret.slice(32),'AES-GCM',false,['encrypt','decrypt']);
+        const data = await library();
+        book = data.records;
+        lastBackup = data.backup;
+        await recover();
+        $('gate').hidden = true;
+        document.body.classList.remove('locked');
+        document.querySelector('.workspace').hidden = false;
+        display(data.feed);
+        retry();
+        report();
+    } catch (error) {
+        token = vault = null;
+        $('error').textContent = error.message === '401' ? '密码不正确，请重试。' : '暂时无法连接论文库，请稍后重试。';
+    } finally { $('password').value = ''; $('submit').disabled = false; }
+};
+$('refresh').onclick = async () => {
+    try {
+        await retry();
+        if (api && queue.size) return report();
+        const data = await library();
+        if (api && queue.size) return;
+        if (api) book = data.records;
+        lastBackup = data.backup;
+        display(data.feed);
+        report();
+    } catch { $('syncstate').textContent = '同步失败，请检查网络。'; }
+};
+$('logout').onclick = async () => {
+    await retry();
+    if (unsaved() || api && queue.size) { report(); return; }
+    location.reload();
+};
+$('export').onclick = () => {
+    const data = JSON.stringify({version:1,records:book,issues},null,2);
+    const url = URL.createObjectURL(new Blob([data],{type:'application/json'}));
+    const a = el('a');
+    a.download = 'papers-' + new Date().toISOString().slice(0,10) + '.json';
+    a.href = url;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url),5000);
+};
+let issues = [], papers = [], view = 'today', results = [], shown = 0;
+const views = {
+    today:['每日选读','newspaper', p => p.date === issues[0]?.date],
+    all:['全部论文','library', () => true],
+    saved:['我的收藏','bookmark', p => book[p.id]?.saved],
+    notes:['我的笔记','notebook-pen', p => hasNote(book[p.id])],
+    read:['已读','book-open', p => book[p.id]?.read]
+};
+function counts() {
+    for (const [name, [,,test]] of Object.entries(views)) {
+        if ($('n-' + name)) $('n-' + name).textContent = papers.filter(test).length;
+    }
+}
+function navRow(name, title, symbol, n) {
+    const a = el('a','row');
+    a.href = '#' + name;
+    a.dataset.view = name;
+    const count = el('small','',String(n));
+    count.id = 'n-' + name;
+    a.append(icon(symbol),title,count);
+    a.onclick = () => { if (view === name) navigate(); };
+    $('nav').append(a);
+}
+function navigate() {
+    drawer(false);
+    const name = location.hash.slice(1);
+    view = Object.hasOwn(views,name) || issues.some(d => d.date === name) ? name : 'today';
+    $('nav').querySelectorAll('a').forEach(a => {
+        if (a.dataset.view === view) a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+    });
+    $('query').value = $('topic').value = '';
+    window.scrollTo(0,0);
+    render();
+}
+window.addEventListener('pageshow',e => { if (e.persisted) location.reload(); });
+window.addEventListener('hashchange', () => { if (issues.length) navigate(); });
+function link(name,url,symbol) {
+    const a = el('a','',name);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    if (symbol) a.append(icon(symbol));
+    return a;
+}
+function card(p) {
+    const node = el('article');
+    const tags = el('div','tags');
+    tags.append(...p.tags.map(t => el('span','',t)), el('small','',p.date + ' · ' + p.id));
+    const title = el('h3');
+    const abs = 'https://arxiv.org/abs/' + p.id;
+    title.append(link(p.title,abs));
+    const authors = p.authors.split(', ');
+    const short = authors.length > 5 ? authors.slice(0,4).join(', ') + ' 等 ' + authors.length + ' 人' : p.authors;
+    node.append(tags,title,el('p','by',short));
+    const brief = p.brief || p.translation;
+    node.append(el('p','brief',brief || p.excerpt));
+    if (brief || short !== p.authors) {
+        const more = el('details');
+        const label = [brief && '摘要原句', short !== p.authors && '全部作者'].filter(Boolean).join('与');
+        more.append(el('summary','',(p.translation && !p.brief ? '机译 · ' : '') + label));
+        if (brief) more.append(el('p','',p.excerpt));
+        if (short !== p.authors) more.append(el('p','',p.authors));
+        node.append(more);
+    }
+    const bar = el('div','actions');
+    bar.append(link('arXiv',abs,'arrow-up-right'),link('PDF','https://arxiv.org/pdf/' + p.id,'file-text'));
+    function toggle(field, on, off, symbol) {
+        const b = el('button');
+        function update() {
+            const active = !!book[p.id]?.[field];
+            b.setAttribute('aria-pressed',active);
+            b.replaceChildren(icon(active ? (field === 'read' ? 'check' : 'bookmark-check') : symbol),active ? on : off);
+        }
+        update();
+        b.onclick = () => {
+            const item = entry(p.id);
+            item[field] = !item[field];
+            save(p.id);
+            update();
+            if (!item[field] && view === field) render();
+        };
+        bar.append(b);
+    }
+    toggle('read','已读','读完','book-open');
+    toggle('saved','已收藏','收藏','bookmark');
+    const edit = el('button');
+    const box = el('div','note');
+    const area = el('textarea');
+    area.maxLength = 12000;
+    area.value = book[p.id]?.note || '';
+    area.placeholder = '记下想法、疑问或值得复现的细节…';
+    area.id = 'note-' + p.id;
+    const label = el('label','','我的笔记');
+    label.htmlFor = area.id;
+    const status = el('div','save',!api ? '仅本浏览器加密保存 · 等待连接 Mac' : queue.has(p.id) ? '待同步' : '自动保存 · 同步到 Mac');
+    status.id = 'status-' + p.id;
+    const preview = el('p');
+    function show(open) {
+        edit.setAttribute('aria-expanded',open);
+        edit.replaceChildren(icon('pencil-line'), open ? '收起' : '笔记');
+        box.hidden = !open && !hasNote(book[p.id]);
+        preview.textContent = area.value;
+        box.replaceChildren(...(open ? [label,area,status] : [el('strong','','我的笔记'),preview]));
+        if (open) {
+            area.value = book[p.id]?.note || '';
+            area.focus();
+        }
+    }
+    area.oninput = () => {
+        entry(p.id).note = area.value;
+        save(p.id);
+    };
+    edit.onclick = () => {
+        const open = edit.getAttribute('aria-expanded') !== 'true';
+        show(open);
+        if (!open && view === 'notes' && !hasNote(book[p.id])) render();
+    };
+    show(false);
+    bar.append(edit);
+    node.append(bar,box);
+    return node;
+}
+function more() {
+    const batch = results.slice(shown,shown + 16);
+    $('list').append(...batch.map(card));
+    shown += batch.length;
+    $('more').hidden = shown >= results.length;
+}
+$('more').onclick = more;
+function render() {
+    const query = $('query').value.toLowerCase().trim();
+    const topic = $('topic').value;
+    const scope = query && view === 'today' ? 'all' : view;
+    const [heading,,test] = views[scope] || ['时间归档',null,p => p.date === scope];
+    $('heading').textContent = heading;
+    $('date').textContent = scope === 'today' ? issues[0]?.date || '' : views[scope] ? '' : scope;
+    results = papers.filter(p => test(p) && (!topic || p.tags.includes(topic)) && (!query ||
+        [p.title,p.authors,p.id,p.brief,p.translation,p.excerpt,...p.tags,book[p.id]?.note].join(' ').toLowerCase().includes(query)));
+    const hint = {notes:'点击论文下的「笔记」开始记录',saved:'点击「收藏」把论文放到这里',read:'读完后点击「读完」做标记'};
+    $('info').textContent = results.length ? results.length + ' 篇' + (scope === 'today' ? ' · 按研究方向匹配度排序' : '') :
+        (query || topic ? '没有匹配的论文，试试其他关键词或方向。' : hint[scope] || '暂无论文');
+    shown = 0;
+    $('list').replaceChildren();
+    more();
+}
+$('query').oninput = $('topic').onchange = render;
+
+function display(data) {
+    issues = data;
+    papers = issues.flatMap(d => d.papers.map(p => ({...p,date:d.date})));
+    $('nav').replaceChildren();
+    for (const [name,[title,symbol]] of Object.entries(views)) navRow(name,title,symbol,0);
+    counts();
+    $('nav').append(el('h2','subhead','时间归档'));
+    issues.forEach(d => navRow(d.date,d.date,'calendar-days',d.papers.length));
+    $('topic').options.length = 1;
+    for (const t of new Set(papers.flatMap(p => p.tags))) $('topic').add(new Option(t,t));
+    navigate();
+}
