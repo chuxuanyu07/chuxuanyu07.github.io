@@ -53,13 +53,13 @@ $('manage').onclick = $('settings').onclick = () => {
 };
 $('dismiss').onclick = () => $('prefs').close();
 
-// The static site contains neither a password verifier nor the reading list.
-const api = '';
+// The static archive can still be unlocked if the relay is offline.
+const api = 'https://xuanyu-paper-sync-6d785c6.chuxuanyu07.workers.dev';
 const salt = 'cxy-paper-2026-v1-' + location.hostname;
 const bytes = new TextEncoder();
 const hex = a => Array.from(new Uint8Array(a), n => n.toString(16).padStart(2,'0')).join('');
 const unhex = s => new Uint8Array(s.match(/../g).map(h => parseInt(h,16)));
-let token, vault, book = {}, lastBackup;
+let token, vault, book = {}, lastBackup, offline = false;
 const queue = new Map(), busy = new Set(), writes = new Map();
 const hasNote = item => Boolean(item?.note?.trim());
 function entry(id) {
@@ -107,9 +107,37 @@ async function readArchive() {
     return feed;
 }
 
-async function library() {
-    const [feed, data] = await Promise.all([readArchive(),api ? request('/library') : {records:{}}]);
-    return {...data,feed};
+// The relay only indexes opaque identifiers, encrypted records and revision numbers.
+async function opaque(id) {
+    return hex(await crypto.subtle.digest('SHA-256',bytes.encode('paper-index-v1:' + token + ':' + id)));
+}
+async function unpack(row) {
+    const data = unhex(row.note);
+    const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:bytes.encode('paper-record-v1:' + row.id)},vault,data.slice(12));
+    const item = JSON.parse(decoder.decode(plain));
+    if (await opaque(item.id) !== row.id) throw Error('identifier');
+    return {...item,rev:row.rev};
+}
+async function pushChange(id,change) {
+    const slot = await opaque(id);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const payload = bytes.encode(JSON.stringify({id,note:change.note,read:change.read,saved:change.saved}));
+    const data = await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bytes.encode('paper-record-v1:' + slot)},vault,payload);
+    const result = await request('/record',{id:slot,rev:change.rev,note:hex(iv) + hex(data)});
+    if (result.conflict) result.conflict = await unpack(result.conflict);
+    return result;
+}
+async function library(fallback = false) {
+    const remote = api ? request('/library').catch(error => {
+        if (!fallback) throw error;
+        return null;
+    }) : {records:{}};
+    const [feed,data] = await Promise.all([readArchive(),remote]);
+    offline = !data;
+    if (!data) return {feed,records:{}};
+    const entries = await Promise.all(Object.values(data.records).map(unpack));
+    const records = Object.fromEntries(entries.map(item => [item.id,item]));
+    return {...data,records,feed};
 }
 async function request(path, body) {
     const controller = new AbortController();
@@ -119,7 +147,7 @@ async function request(path, body) {
             method:body ? 'POST' : 'GET',
             headers:{Authorization:'Bearer ' + token, ...(body ? {'Content-Type':'application/json'} : {})},
             body:body && JSON.stringify(body),credentials:'omit',redirect:'error',
-            cache:'no-store',signal:controller.signal,keepalive:!!body
+            cache:'no-store',signal:controller.signal,keepalive:!!body && body.note.length < 60000
         });
         if (!r.ok) throw Error(String(r.status));
         return await r.json();
@@ -132,6 +160,12 @@ function report() {
         $('syncstate').textContent = '中转服务待连接 · ' + queue.size + ' 条本设备记录';
         $('pending').hidden = !queue.size;
         $('pending').textContent = unsaved() ? '正在加密暂存，请勿关闭页面' : '已加密保存在此浏览器 · 待同步到 Mac';
+        return;
+    }
+    if (offline && !queue.size) {
+        $('pending').hidden = false;
+        $('pending').textContent = '同步服务暂时不可用，当前仅显示此设备的笔记。点此重试';
+        $('syncstate').textContent = '未连接 · 新笔记将加密暂存';
         return;
     }
     $('pending').hidden = !queue.size;
@@ -160,6 +194,7 @@ async function recover() {
     try {
         for (const k of Object.keys(localStorage).filter(s => s.startsWith(prefix))) {
             const id = k.slice(prefix.length);
+            if (!/^\d{4}\.\d{4,5}$/.test(id)) continue;
             const raw = get(k);
             const data = await crypto.subtle.decrypt({name:'AES-GCM',iv:unhex(raw.slice(0,24)),additionalData:bytes.encode(id)},vault,unhex(raw.slice(24)));
             const change = JSON.parse(new TextDecoder().decode(data));
@@ -193,13 +228,21 @@ async function flush(id) {
     try {
         while (queue.has(id)) {
             const change = queue.get(id);
-            const result = await request('/record',{id,...change});
+            const result = await pushChange(id,change);
             if (result.conflict) {
                 const merged = mergeConflict(entry(id),result.conflict);
+                if (merged.note.length > 24000) throw Error('merge too long');
                 book[id] = merged;
                 const field = $('note-' + id);
                 if (field) field.value = merged.note;
                 message('检测到其他设备的编辑，已合并保留。');
+                counts();
+                if (merged.note === result.conflict.note && merged.saved === result.conflict.saved && merged.read === result.conflict.read) {
+                    queue.delete(id);
+                    try { localStorage.removeItem(prefix + id); } catch {}
+                    status(id,'已保存，Mac 将自动同步');
+                    continue;
+                }
                 save(id);
                 continue;
             }
@@ -217,7 +260,7 @@ async function flush(id) {
     finally { busy.delete(id); report(); }
 }
 function retry() { return Promise.all([...queue.keys()].map(flush)); }
-$('pending').onclick = retry;
+$('pending').onclick = () => queue.size ? retry() : $('refresh').click();
 window.addEventListener('online',retry);
 window.addEventListener('beforeunload',e => {
     if (unsaved()) { e.preventDefault(); e.returnValue = true; }
@@ -233,7 +276,7 @@ $('login').onsubmit = async e => {
         const secret = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes.encode(salt)},input,512);
         token = hex(secret.slice(0,32));
         vault = await crypto.subtle.importKey('raw',secret.slice(32),'AES-GCM',false,['encrypt','decrypt']);
-        const data = await library();
+        const data = await library(true);
         book = data.records;
         lastBackup = data.backup;
         await recover();
@@ -261,8 +304,8 @@ $('refresh').onclick = async () => {
     } catch { $('syncstate').textContent = '同步失败，请检查网络。'; }
 };
 $('logout').onclick = async () => {
-    await retry();
-    if (unsaved() || api && queue.size) { report(); return; }
+    if (unsaved()) { $('syncstate').textContent = '正在加密暂存，请稍后退出。'; return; }
+    if (queue.size && !confirm('部分记录已加密暂存在此设备，下次登录后继续同步。现在退出？')) return;
     location.reload();
 };
 $('export').onclick = () => {
@@ -369,7 +412,7 @@ function card(p) {
     area.id = 'note-' + p.id;
     const label = el('label','','我的笔记');
     label.htmlFor = area.id;
-    const status = el('div','save',!api ? '仅本浏览器加密保存 · 等待连接 Mac' : queue.has(p.id) ? '待同步' : '自动保存 · 同步到 Mac');
+    const status = el('div','save',!api || offline ? '仅本浏览器加密保存 · 等待连接 Mac' : queue.has(p.id) ? '待同步' : '自动保存 · 同步到 Mac');
     status.id = 'status-' + p.id;
     const preview = el('p');
     function show(open) {

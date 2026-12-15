@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com https://xuanyu-paper-sync-6d785c6.chuxuanyu07.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>每日选读 · Xuanyu Chu's Papers</title>
   <link rel="icon" href="../blog/assets/github-avatar.png">
   <link rel="preload" href="../blog/assets/mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="paper.css">
-  <script defer src="paper.js"></script>
+  <script defer src="paper.js?v=sync1"></script>
 </head>
 <body class="locked">
   <header><div class="frame bar">
@@ -54,7 +54,7 @@
   </div>
   <dialog id="prefs" aria-labelledby="pref-title">
     <div class="navhead"><h2 id="pref-title">同步与退出</h2><button data-icon="x" id="dismiss" class="square" aria-label="关闭"></button></div>
-    <p>笔记、收藏和已读状态会在当前浏览器里加密保存。Mac 自动同步尚未接通，清理浏览器数据前请导出备份。</p>
+    <p>笔记、收藏与已读状态会自动加密同步。Mac 登录并联网后每两分钟检查一次，将笔记保存为 Markdown。离线编辑会加密暂存在本浏览器，下次登录后补传。</p>
     <p id="syncstate" role="status"></p>
     <div class="actions"><button id="refresh" data-icon="refresh-cw">刷新</button><button id="export" data-icon="download">导出备份</button><button id="logout" data-icon="arrow-left">退出登录</button></div>
     <p>导出文件是明文，请妥善保管。退出或刷新后需重新输入密码。</p>
