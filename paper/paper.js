@@ -399,9 +399,10 @@ $('export').onclick = () => {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url),5000);
 };
+const dailyIds = new Set();
 let issues = [], papers = [], view = 'today', results = [], shown = 0;
 const views = {
-    today:['每日选读','newspaper', p => p.date === issues[0]?.date],
+    today:['每日选读','newspaper', p => dailyIds.has(p.id)],
     all:['全部论文','library', () => true],
     saved:['我的收藏','bookmark', p => book[p.id]?.saved],
     notes:['我的笔记','notebook-pen', p => hasNote(book[p.id])],
@@ -549,6 +550,10 @@ $('query').oninput = $('topic').onchange = render;
 
 function display(data) {
     issues = data;
+    // Keep older, longer issues in the archive. Only explicit additions extend the daily view.
+    const latest = issues[0];
+    dailyIds.clear();
+    for (const paper of latest?.papers.slice(0, latest.dailyCount ?? 3) || []) dailyIds.add(paper.id);
     papers = issues.flatMap(d => d.papers.map(p => ({...p,date:d.date})));
     $('nav').replaceChildren();
     for (const [name,[title,symbol]] of Object.entries(views)) navRow(name,title,symbol,0);

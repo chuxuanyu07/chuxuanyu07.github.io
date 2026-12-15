@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 import html, re, time
 
 FEED = 'https://rss.arxiv.org/rss/cs.RO'
-LIMIT = 8
+LIMIT = 3
 TOPICS = [
     ('VLA', 8, r'\bvlas?\b|vision[ -]language[ -]action|[a-z]+vla\b'),
     ('世界模型', 8, r'world[ -](?:action[ -])?models?|\bwams?\b|video (?:foundation |generative )?model'),
