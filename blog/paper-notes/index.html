@@ -18,7 +18,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=21">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=22">
   <link rel="stylesheet" href="/blog/assets/themes.css?v=3">
   <script defer src="/blog/assets/spacing.js"></script>
   <script defer src="/blog/assets/main.js?v=16"></script>
@@ -140,7 +140,7 @@
 <h3 id="s-目的-方法">目的 &amp; 方法</h3>
 <p>文章想研究在<span class="mix-gap"> </span>ViT<span class="mix-gap"> </span>上使用<span class="mix-gap"> </span>SSL (Self-Supervised Learning) 的效果，模型会学到什么，以及能否应用于下游任务。</p>
 <p>采用<span class="mix-gap"> </span>Knowledge Distillation<span class="mix-gap"> </span>的方法，使用两个结构相同的<span class="mix-gap"> </span>ViT (Teacher, Student).</p>
-<pre><code class="language-python"><span class="hljs-comment"># gs, gt: student and teacher networks </span>
+<pre class="numbered"><span class="line-numbers" aria-hidden="true" data-lines="1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;10&#10;11&#10;12&#10;13&#10;14&#10;15&#10;16&#10;17&#10;18&#10;19&#10;20&#10;21&#10;22&#10;23&#10;24"></span><code class="language-python"><span class="hljs-comment"># gs, gt: student and teacher networks </span>
 <span class="hljs-comment"># C: center (K) # tps, tpt: student and teacher temperatures </span>
 <span class="hljs-comment"># l, m: network and center momentum rates </span>
 

@@ -18,7 +18,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="/blog/assets/katex.css">
-  <link rel="stylesheet" href="/blog/assets/main.css?v=21">
+  <link rel="stylesheet" href="/blog/assets/main.css?v=22">
   <link rel="stylesheet" href="/blog/assets/themes.css?v=3">
   <script defer src="/blog/assets/spacing.js"></script>
   <script defer src="/blog/assets/main.js?v=16"></script>
@@ -159,7 +159,7 @@ z to y
 <p>若边有奇数条，说明最后回到出发点的时候，出发点度数有问题。则在出发点上加一个自环即可。</p>
 <p>简略证明一下正确性。首先由于入度出度都要是偶数，所以在奇数度数上的加边是加边最少的方案使得这个条件可能成立。接着对于是否需要加自环，发现只与加入奇数度数点之间的边之后的边的总数相关，因此也是无法避免的。因此这种构造方式是最小的。</p>
 <p>需要注意的是，走欧拉回路的函数如果这么写：</p>
-<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">DFS</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+<pre class="numbered"><span class="line-numbers" aria-hidden="true" data-lines="1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9"></span><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">DFS</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
 	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = e.head[x], to; i; i = e.nxt[i]) {
 		<span class="hljs-keyword">if</span>(vis[i]) <span class="hljs-keyword">continue</span>;
 		vis[i] = vis[i ^ <span class="hljs-number">1</span>] = <span class="hljs-literal">true</span>, to = e.to[i];
@@ -170,7 +170,7 @@ z to y
 }
 </code></pre>
 <p>复杂度可以卡到<span class="mix-gap"> </span><eq><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{O}(nm)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">nm</span><span class="mclose">)</span></span></span></span></eq>，但是这么写：</p>
-<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">DFS</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
+<pre class="numbered"><span class="line-numbers" aria-hidden="true" data-lines="1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9"></span><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">DFS</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span> </span>{
 	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> &amp;i = e.head[x], to; i; i = e.nxt[i]) {
 		<span class="hljs-keyword">if</span>(vis[i]) <span class="hljs-keyword">continue</span>;
 		vis[i] = vis[i ^ <span class="hljs-number">1</span>] = <span class="hljs-literal">true</span>, to = e.to[i];

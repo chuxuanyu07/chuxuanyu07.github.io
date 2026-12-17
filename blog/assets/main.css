@@ -248,6 +248,30 @@ kbd{margin-left:auto;border:1px solid var(--line2);background:var(--bar);font:.7
 .prose pre{tab-size:4;overflow:auto;padding:1.25rem;line-height:1.75;border:1px solid var(--line);border-radius:.625rem;background:var(--bar)}
 .prose code{color:var(--accent);background:var(--hover);border-radius:.25rem;padding:1px .3125rem}
 .prose pre code{padding:0;background:none;color:inherit;font-size:inherit}
+/* The gutter and code share line metrics. Paint the same two-row pattern
+   on both so the sticky gutter stays opaque when scrolling horizontally. */
+.prose pre.numbered{
+    --stripe:rgba(152,196,237,.065);
+    display:flex;align-items:flex-start;padding:.7em 0;
+    line-height:round(1.75em,1px)
+}
+[data-theme="light"] .prose pre.numbered{--stripe:rgba(44,100,158,.055)}
+.prose pre.numbered>code,.numbered>.line-numbers{
+    background:repeating-linear-gradient(to bottom,transparent 0 1lh,var(--stripe) 1lh 2lh) var(--bar);
+    border-radius:0
+}
+.prose pre.numbered>code{flex:1 0 auto;min-width:max-content;padding-inline:1em}
+.numbered>.line-numbers{
+    position:sticky;left:0;z-index:1;flex:none;
+    min-width:calc(2ch + 1.6em + 1px);padding-inline:.8em;
+    border-right:1px solid var(--line);text-align:right;color:var(--dim);
+    user-select:none;-webkit-user-select:none;pointer-events:none
+}
+.numbered>.line-numbers::before{content:attr(data-lines);white-space:pre}
+@media(max-width:820px){
+    .numbered>.line-numbers{min-width:0;padding-inline:.55em}
+    .prose pre.numbered>code{padding-inline:.7em}
+}
 .hljs-comment,.hljs-quote{color:var(--dim)}
 .hljs-string,.hljs-number{color:var(--mint)}
 .hljs-keyword,.hljs-literal{color:var(--purple)}
