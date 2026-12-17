@@ -10,7 +10,7 @@
   <link rel="icon" href="../blog/assets/github-avatar.png">
   <link rel="preload" href="../blog/assets/mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="paper.css?v=account2">
-  <script defer src="paper.js?v=daily3"></script>
+  <script defer src="paper.js?v=tab1"></script>
 </head>
 <body class="locked">
   <header><div class="frame bar">
@@ -23,7 +23,8 @@
     </div>
   </div></header>
   <section id="gate">
-    <form id="login">
+    <p id="resuming" role="status" hidden>正在恢复登录…</p>
+    <form id="login" hidden>
       <h1><span>//</span> 论文选读</h1>
       <label for="password">访问密码</label>
       <input type="text" autocomplete="username" value="papers" hidden>
@@ -57,7 +58,7 @@
     <p>笔记、收藏与已读状态会自动加密同步。Mac 登录并联网后每两分钟检查一次，将笔记保存为 Markdown。离线编辑会加密暂存在本浏览器，下次登录后补传。</p>
     <p id="syncstate" role="status"></p>
     <div class="actions"><button id="refresh" data-icon="refresh-cw">刷新</button><button id="export" data-icon="download">导出备份</button><button id="logout" data-icon="arrow-left">退出登录</button></div>
-    <p>导出文件是明文，请妥善保管。退出或刷新后需重新输入密码。</p>
+    <p>导出文件是明文，请妥善保管。当前标签页刷新后会保持登录，最长 24 小时。使用共享设备时，请在离开前退出登录。</p>
     <details id="change-panel">
       <summary>修改密码</summary>
       <form id="change" method="post">

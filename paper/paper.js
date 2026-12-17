@@ -143,14 +143,17 @@ async function library(loaded) {
 }
 async function request(path, body, auth = token) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(),15000);
+    const timer = setTimeout(() => controller.abort(),path === '/logout' ? 3000 : 15000);
     try {
         const r = await fetch(api + path,{
             method:body ? 'POST' : 'GET',
-            headers:{...(auth ? {Authorization:'Bearer ' + auth} : {}), ...(body ? {'Content-Type':'application/json'} : {})},
+            headers:{...(auth ? {Authorization:auth} : {}), ...(body ? {'Content-Type':'application/json'} : {})},
             body:body && JSON.stringify(body),credentials:'omit',redirect:'error',
-            cache:'no-store',signal:controller.signal,keepalive:path === '/record' && body.note.length < 60000
+            cache:'no-store',signal:controller.signal,keepalive:path === '/logout' || (path === '/record' && body.note.length < 60000)
         });
+        if (r.status === 401 && token && auth === token && token.startsWith('Session ') && path !== '/logout') {
+            expireTab();
+        }
         if (!r.ok) throw Error(String(r.status));
         return await r.json();
     } finally { clearTimeout(timer); }
@@ -258,7 +261,7 @@ document.addEventListener('visibilitychange',() => { if (document.hidden) retry(
 setInterval(retry,20000);
 // Authentication and data encryption have separate lifetimes. A password change
 // only rewraps the original material, preserving record IDs and the Mac client.
-let indexKey, loginSalt;
+let indexKey;
 async function derive(password, loginSalt) {
     const key = await crypto.subtle.importKey('raw',bytes.encode(password),'PBKDF2',false,['deriveBits']);
     const context = loginSalt ? salt + '/login/' + loginSalt : salt;
@@ -277,17 +280,78 @@ async function openKeys(material, wrapped) {
     if (raw.byteLength !== 64) throw Error('Invalid key');
     return new Uint8Array(raw);
 }
-async function unlock(password) {
-    const info = await request('/auth',null,null);
-    loginSalt = info.salt;
-    const material = await derive(password,loginSalt);
-    const candidate = hex(material.slice(0,32));
-    const data = await request('/library',null,candidate);
-    const keys = await openKeys(material,data.wrapped);
+// The tab has the random session token and a separate key. The relay has
+// the token hash and an encrypted envelope, never the tab's decryption key.
+const tabKey = 'cxy.papers.tab.v1';
+const tabOptions = iv => ({name:'AES-GCM',iv,additionalData:bytes.encode(tabKey + ':' + location.origin)});
+function forgetTab() {
+    try { sessionStorage.removeItem(tabKey); } catch {}
+}
+function readTab() {
+    try {
+        const raw = sessionStorage.getItem(tabKey);
+        if (raw && /^[a-f0-9]{128}$/.test(raw)) return unhex(raw);
+    } catch {}
+    return null;
+}
+async function useKeys(keys) {
     indexKey = hex(keys.slice(0,32));
     vault = await dataKey(keys);
-    token = candidate;
+}
+async function rememberTab(keys) {
+    const random = crypto.getRandomValues(new Uint8Array(64));
+    const auth = hex(random.slice(0,32));
+    const id = hex(await crypto.subtle.digest('SHA-256',bytes.encode(auth)));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const encrypted = await crypto.subtle.encrypt(tabOptions(iv),await dataKey(random),keys);
+    const session = await request('/session',{id,wrapped:hex(iv)+hex(encrypted)});
+    sessionStorage.setItem(tabKey,hex(random));
+    token = 'Session ' + auth;
+    scheduleExpiry(session.expires);
+}
+let expiryTimer;
+function scheduleExpiry(expires) {
+    clearTimeout(expiryTimer);
+    expiryTimer = setTimeout(expireTab,Math.max(0,expires-Date.now()));
+}
+function expireTab() {
+    forgetTab();
+    if (unsaved()) {
+        $('pending').hidden = false;
+        $('pending').textContent = '登录已过期，正在暂存笔记。若无法保存，请先导出备份。';
+        expiryTimer = setTimeout(expireTab,2000);
+        return;
+    }
+    location.reload();
+}
+async function resumeTab(random) {
+    const auth = 'Session ' + hex(random.slice(0,32));
+    const data = await request('/library',null,auth);
+    if (!data.session) throw Error('401');
+    const sealed = unhex(data.session.wrapped);
+    const keys = await crypto.subtle.decrypt(tabOptions(sealed.slice(0,12)),
+        await dataKey(random),sealed.slice(12));
+    await useKeys(new Uint8Array(keys));
+    token = auth;
+    scheduleExpiry(data.session.expires);
     return library(data);
+}
+async function unlock(password) {
+    const info = await request('/auth',null,null);
+    const material = await derive(password,info.salt);
+    const auth = 'Bearer ' + hex(material.slice(0,32));
+    const data = await request('/library',null,auth);
+    const keys = await openKeys(material,data.wrapped);
+    await useKeys(keys);
+    token = auth;
+    const result = await library(data);
+    try {
+        await rememberTab(keys);
+    } catch {
+        forgetTab();
+        message('未能保留本次登录，刷新后需要重新输入密码。');
+    }
+    return result;
 }
 const change = $('change');
 function resetChange() {
@@ -313,12 +377,17 @@ change.onsubmit = async e => {
     let submitted = false;
     report('正在验证当前密码…');
     try {
-        const material = await derive(old,loginSalt);
-        if (hex(material.slice(0,32)) !== token) {
+        const info = await request('/auth',null,null);
+        const material = await derive(old,info.salt);
+        const currentAuth = 'Bearer ' + hex(material.slice(0,32));
+        let wrapped;
+        try {
+            ({wrapped} = await request('/library',null,currentAuth));
+        } catch (error) {
+            if (error.message !== '401') throw error;
             $('current-password').value = '';
             return report('当前密码不正确。');
         }
-        const {wrapped} = await request('/library');
         const activeKeys = await openKeys(material,wrapped);
         const newSalt = hex(crypto.getRandomValues(new Uint8Array(16)));
         const replacement = await derive(next,newSalt);
@@ -330,9 +399,10 @@ change.onsubmit = async e => {
         const check = await openKeys(replacement,sealed);
         if (hex(check) !== hex(activeKeys)) throw Error('Key verification failed');
         submitted = true;
-        const result = await request('/password',{verifier,salt:newSalt,wrapped:sealed});
+        const result = await request('/password',{verifier,salt:newSalt,wrapped:sealed},currentAuth);
         if (!result.ok) throw Error('Update failed');
         change.reset();
+        forgetTab();
         history.replaceState(null,'',location.pathname + location.search + '#password-changed');
         location.reload();
     } catch (err) {
@@ -352,13 +422,12 @@ if (location.hash === '#password-changed') {
     $('error').textContent = '密码已更新，请用新密码登录。';
     $('error').className = 'success';
 }
-$('login').onsubmit = async e => {
-    e.preventDefault();
+async function signIn(saved) {
     $('submit').disabled = true;
     $('error').className = '';
     $('error').textContent = '正在验证…';
     try {
-        const data = await unlock($('password').value);
+        const data = await (saved ? resumeTab(saved) : unlock($('password').value));
         book = data.records;
         lastBackup = data.backup;
         await recover();
@@ -370,8 +439,23 @@ $('login').onsubmit = async e => {
         report();
     } catch (error) {
         token = vault = indexKey = null;
-        $('error').textContent = error.message === '401' ? '密码不正确，请重试。' : '暂时无法连接论文库，请稍后重试。';
-    } finally { $('password').value = ''; $('submit').disabled = false; }
+        clearTimeout(expiryTimer);
+        if (error.message === '401' || error.name === 'OperationError') {
+            forgetTab();
+            $('error').textContent = saved ? '登录已失效，请重新输入密码。' : '密码不正确，请重试。';
+        } else {
+            $('error').textContent = '暂时无法连接论文库，请稍后刷新重试。';
+        }
+    } finally {
+        $('password').value = '';
+        $('submit').disabled = false;
+        $('login').hidden = false;
+        $('resuming').hidden = true;
+    }
+}
+$('login').onsubmit = e => {
+    e.preventDefault();
+    if (!$('submit').disabled) signIn(null);
 };
 $('refresh').onclick = async () => {
     try {
@@ -388,6 +472,13 @@ $('refresh').onclick = async () => {
 $('logout').onclick = async () => {
     if (unsaved()) { $('syncstate').textContent = '正在加密暂存，请稍后退出。'; return; }
     if (queue.size && !confirm('部分记录已加密暂存在此设备，下次登录后继续同步。现在退出？')) return;
+    forgetTab();
+    clearTimeout(expiryTimer);
+    $('prefs').close();
+    document.body.classList.add('locked');
+    document.querySelector('.workspace').hidden = true;
+    if (token?.startsWith('Session ')) await request('/logout',{}).catch(() => {});
+    token = vault = indexKey = null;
     location.reload();
 };
 $('export').onclick = () => {
@@ -563,4 +654,12 @@ function display(data) {
     $('topic').options.length = 1;
     for (const t of new Set(papers.flatMap(p => p.tags))) $('topic').add(new Option(t,t));
     navigate();
+}
+
+const savedTab = readTab();
+if (savedTab) {
+    $('resuming').hidden = false;
+    signIn(savedTab);
+} else {
+    $('login').hidden = false;
 }
