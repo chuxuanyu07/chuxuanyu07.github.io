@@ -1,0 +1,178 @@
+/* The picker inherits each theme's colors. Miniatures always show their own palette. */
+.theme-picker { position: relative; }
+#theme[aria-expanded="true"] { background: var(--hover); color: var(--accent); }
+#themes {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: 0;
+    width: 12rem;
+    max-height: calc(100dvh - var(--head) - 1rem);
+    overflow: auto;
+    background: var(--panel);
+    padding: .35rem;
+    border: 1px solid var(--line2);
+    border-radius: .85rem;
+    box-shadow: 0 .75rem 2.25rem #0003, 0 .125rem .4rem #0001;
+}
+#themes button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: .7rem;
+    padding: .55rem .65rem;
+    min-height: 44px;
+    border-radius: .55rem;
+    font-size: .875rem;
+    outline-offset: -2px;
+}
+#themes button:hover, #themes button:focus-visible { background: var(--hover); color: var(--title); }
+#themes [aria-pressed="true"] { color: var(--title); font-weight: 600; }
+#themes svg { color: var(--accent); margin-left: auto; width: 1rem; stroke-width: 2.25; }
+#themes [aria-pressed="false"] svg { visibility: hidden; }
+.swatch {
+    --sample: #91d8ed;
+    --rail: #405974;
+    --paper: #1d262d;
+    width: 2.35rem;
+    height: 1.55rem;
+    border-radius: .325rem;
+    box-shadow: inset 0 0 0 1px #91aac754;
+    background:
+        linear-gradient(var(--rail) 0 0) left / 30% 100% no-repeat,
+        linear-gradient(var(--sample) 0 0) 67% 32% / 36% 2px no-repeat,
+        linear-gradient(#8495a7 0 0) 83% 54% / 48% 1px no-repeat,
+        linear-gradient(#8495a7 0 0) 60% 72% / 28% 1px no-repeat,
+        var(--paper);
+}
+[data-choice="dark"] .swatch { --rail: #123359; --paper: #050a16; --sample: #6bbaff; }
+[data-choice="light"] .swatch { --rail: #d9eaff; --paper: #fafcff; --sample: #246dcd; }
+
+/* Dia. Only the backdrop is inset. Navigation, reading width and scroll
+   coordinates use the same frame and sidebar dimensions as Midnight. */
+:root[data-theme="dia"] {
+    --bg: #1d252b;
+    --bar: #181f27;
+    --panel: #29353f;
+    --hover: #e3f3ff14;
+    --bluebg: #e5f3ff2e;
+    --line: #d2e8f51c;
+    --line2: #b9dbf336;
+    --reading: #e3e9ee;
+    --title: #f6f8fa;
+    --text: #d4dee6;
+    --secondary: #b2c2ce;
+    --dim: #9cabb9;
+    --accent: #95dbf5;
+    --strong: #6dcaee;
+    --purple: #c3bcf1;
+    --mint: #94daca;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --split: calc(max(var(--pad), (100% - var(--frame-max)) / 2) + var(--side));
+    --rim: 5px;
+    --glass: inset 0 1px 0 #ffffff18, inset 0 0 0 1px #ffffff0f, 0 2px 4px #090f1817;
+    --sidebar-bg:
+        radial-gradient(ellipse 24rem 65% at 0 18%, #27346088, transparent 80%),
+        radial-gradient(ellipse 21rem 55% at 5% 88%, #254b6b66, transparent),
+        linear-gradient(165deg, #19283a, #1d3241 65%, #223347);
+}
+[data-theme="dia"] body {
+    isolation: isolate;
+    min-height: 100dvh;
+    background: #1a2938;
+}
+[data-theme="dia"] body::before,
+[data-theme="dia"] body::after,
+[data-theme="dia"] .mast::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+[data-theme="dia"] body::before { background: var(--sidebar-bg); }
+[data-theme="dia"] body::after {
+    inset: var(--rim) var(--rim) 0 var(--split);
+    border-radius: .8rem .8rem 0 0;
+    background:
+        radial-gradient(circle, #d8ecff0e .85px, transparent 1.2px) 0 0 / 28px 28px,
+        radial-gradient(ellipse 48% 90% at 100% 4%, #25315168, transparent),
+        radial-gradient(ellipse 50% 70% at 0% 100%, #233d435c, transparent),
+        linear-gradient(#1d222e, #1c242a 30%, #1e272d);
+    box-shadow: 0 0 12px #0c121824;
+}
+[data-theme="dia"] .mast {
+    background: var(--sidebar-bg);
+    background-size: 100% 100dvh;
+    border-color: transparent;
+}
+[data-theme="dia"] .mast::before {
+    position: absolute;
+    inset: var(--rim) var(--rim) -1px var(--split);
+    border-radius: .8rem .8rem 0 0;
+    background: linear-gradient(110deg, #191f29, #1c2330);
+    border-bottom: 1px solid var(--line);
+}
+[data-theme="dia"] #progress { left: var(--split); width: calc(100% - var(--split) - var(--rim)); }
+[data-theme="dia"] .brand {
+    color: #b6dfef;
+    font: 600 1.25rem/1.35 var(--font);
+    letter-spacing: -.025em;
+}
+[data-theme="dia"] .brand img { box-shadow: 0 0 0 1px #ffffff2b; }
+[data-theme="dia"] svg.lucide { stroke-width: 1.6; }
+[data-theme="dia"] .tools .icon, [data-theme="dia"] #to-top { border-radius: 100px; }
+[data-theme="dia"] .tools .papers {
+    color: #f4fcff;
+    background: #006992;
+    box-shadow: inset 0 0 0 1px #24bdec57;
+    font-weight: 550;
+}
+[data-theme="dia"] .tools .papers:hover { background: #087ca5; }
+[data-theme="dia"] #sidebar { border-color: transparent; }
+[data-theme="dia"] :is(.row, .outline a, .folder li a, .modes) { border-radius: .6rem; }
+[data-theme="dia"] :is(.row[aria-current], .row:has(a[aria-current]), .outline .here, .modes [aria-pressed="true"], .pager [aria-current]) {
+    background: var(--bluebg);
+    color: white;
+    box-shadow: var(--glass);
+}
+[data-theme="dia"] :is(.row[aria-current], .row:has(a[aria-current])) :is(svg, .num) { color: #daf0fb; }
+[data-theme="dia"] .side-heading h2 { letter-spacing: .035em; color: #a1b5c5; }
+[data-theme="dia"] .modes button { border-radius: .425rem; }
+[data-theme="dia"] .pin {
+    border-radius: 99px;
+    background: #1c96c82b;
+    box-shadow: inset 0 0 0 1px #67ccec26;
+}
+[data-theme="dia"] .preview-frame {
+    border-radius: .9rem;
+    background: #2b383fd9;
+    border-color: #d2e8f517;
+}
+[data-theme="dia"] .preview-label { color: #accedb; }
+[data-theme="dia"] .tags a { border-radius: 99px; }
+[data-theme="dia"] .tags a:hover span { background: none; }
+[data-theme="dia"] .prose blockquote { border-radius: 0 .6rem .6rem 0; }
+[data-theme="dia"] .meta { font-variant-numeric: tabular-nums; }
+[data-theme="dia"] ::selection { background: #166d8f; }
+@media (min-width: 821px) {
+    [data-theme="dia"] .search { background: #28343c; border-color: #d2e8f518; border-radius: .8rem; }
+    [data-theme="dia"] .search:hover { background: #303f49; border-color: #9edef64f; }
+    [data-theme="dia"] kbd { background: transparent; border-radius: .4rem; }
+    [data-theme="dia"] .tools .papers { height: 1.95rem; }
+}
+@media (min-width: 961px) {
+    [data-theme="dia"] .tools .papers { padding-inline: .85rem; }
+}
+@media (min-width: 821px) and (max-width: 1100px) {
+    [data-theme="dia"] .brand { font-size: 1.06rem; gap: .55rem; }
+}
+@media (max-width: 820px) {
+    :root[data-theme="dia"] { --split: 0px; --rim: 0px; }
+    [data-theme="dia"] body::after, [data-theme="dia"] .mast::before { border-radius: 0; }
+    [data-theme="dia"] .tools .papers { height: 2.125rem; }
+    [data-theme="dia"] .brand { font-size: clamp(14px, 4.35vw, 18px); }
+    [data-theme="dia"] #sidebar { background: var(--sidebar-bg); border-radius: 0 1rem 1rem 0; }
+}
+@media (max-width: 380px) {
+    [data-theme="dia"] .tools .papers { height: 30px; }
+}

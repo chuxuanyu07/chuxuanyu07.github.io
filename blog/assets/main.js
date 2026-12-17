@@ -24,15 +24,55 @@ const label = (el, value) => {
   el.setAttribute('aria-label',value);
 };
 const theme = $('#theme');
+const picker = $('.theme-picker');
+const choices = all('#themes button');
 function setTheme(name) {
-  root.dataset.theme = name;
-  label(theme, name === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+    const selected = choices.find(item => item.dataset.choice === name) || choices[0];
+    root.dataset.theme = selected.dataset.choice;
+    for (const item of choices) item.setAttribute('aria-pressed', String(item === selected));
+    label(theme, '切换主题，当前为' + selected.textContent.trim());
+}
+function showThemes(open) {
+    $('#themes').hidden = !open;
+    theme.setAttribute('aria-expanded', String(open));
+    if (open) $('[aria-pressed="true"]', picker).focus();
 }
 setTheme(root.dataset.theme);
-theme.onclick = () => {
-  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-  try {localStorage.setItem('cxy-theme',root.dataset.theme)} catch {}
-};
+theme.onclick = () => showThemes($('#themes').hidden);
+for (const item of choices) {
+    item.onclick = () => {
+        setTheme(item.dataset.choice);
+        try { localStorage.setItem('cxy-blog-theme', root.dataset.theme); } catch {}
+        showThemes(false);
+        theme.focus({preventScroll:true});
+    };
+}
+picker.addEventListener('keydown', e => {
+    if ($('#themes').hidden) return;
+    if (e.key === 'Escape') {
+        showThemes(false);
+        theme.focus();
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const index = choices.indexOf(document.activeElement);
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        choices[(index + step + choices.length) % choices.length].focus();
+    }
+});
+for (const type of ['pointerdown', 'focusin']) {
+    document.addEventListener(type, e => {
+        if (!$('#themes').hidden && !picker.contains(e.target)) showThemes(false);
+    });
+}
+addEventListener('storage', e => {
+    if (e.key === 'cxy-blog-theme') setTheme(e.newValue);
+});
+addEventListener('pageshow', e => {
+    if (e.persisted) {
+        showThemes(false);
+        try { setTheme(localStorage.getItem('cxy-blog-theme')); } catch {}
+    }
+});
 
 const sidebar = $('#sidebar');
 const openerButton = $('#open-nav');
