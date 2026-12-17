@@ -171,7 +171,7 @@ button:disabled{opacity:.68;cursor:wait}
 }
 [data-theme="dia"] :is(.back,#submit,#change-submit):hover{background:#087ca5}
 [data-theme="dia"] :is(#search,select,#password,textarea,#change input[type=password]){
-  background:#28343c;border-color:#d2e8f52b;border-radius:.8rem
+  background-color:#28343c;border-color:#d2e8f52b;border-radius:.8rem
 }
 [data-theme="dia"] :is(#search,select,#password,textarea,#change input[type=password]):focus-within{
   border-color:var(--accent)
