@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dia">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,17 +9,32 @@
   <title>每日选读 · Xuanyu Chu's Papers</title>
   <link rel="icon" href="../blog/assets/github-avatar.png">
   <link rel="preload" href="../blog/assets/mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="paper.css?v=account2">
-  <script defer src="paper.js?v=tab1"></script>
+  <script src="theme.js?v=1"></script>
+  <link rel="stylesheet" href="../blog/assets/themes.css?v=3">
+  <link rel="stylesheet" href="paper.css?v=dia1">
+  <script defer src="paper.js?v=dia1"></script>
 </head>
 <body class="locked">
-  <header><div class="frame bar">
+  <header class="mast"><div class="frame bar">
     <button class="square mobile" id="menu" aria-label="打开目录" aria-controls="side" aria-expanded="false" data-icon="menu"></button>
     <a class="brand" href="./"><img alt="" src="../blog/assets/github-avatar.png">Xuanyu Chu's Papers</a>
     <div class="tools">
       <a href="../blog/" class="back" title="返回博客" aria-label="返回博客" data-icon="arrow-left"><span>博客</span></a>
       <button class="square" id="settings" aria-label="账户与同步" title="账户与同步" data-icon="settings-2"></button>
-      <button class="square" id="theme" aria-label="切换主题"></button>
+      <div class="theme-picker">
+        <button class="square icon" id="theme" aria-label="切换主题" aria-controls="themes" aria-expanded="false"><svg aria-hidden="true" class="lucide lucide-palette" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /> </svg></button>
+        <div id="themes" role="group" aria-label="选择主题" hidden>
+            <button type="button" data-choice="dia" aria-pressed="false">
+              <span class="swatch" aria-hidden="true"></span><span>Dia</span><svg aria-hidden="true" class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg>
+            </button>
+            <button type="button" data-choice="dark" aria-pressed="false">
+              <span class="swatch" aria-hidden="true"></span><span>午夜蓝</span><svg aria-hidden="true" class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg>
+            </button>
+            <button type="button" data-choice="light" aria-pressed="false">
+              <span class="swatch" aria-hidden="true"></span><span>浅色</span><svg aria-hidden="true" class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg>
+            </button>
+        </div>
+      </div>
     </div>
   </div></header>
   <section id="gate">

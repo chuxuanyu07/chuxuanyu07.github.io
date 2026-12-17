@@ -26,15 +26,6 @@ function message(text) {
 function get(key) {
     try { return localStorage.getItem(key); } catch { return null; }
 }
-function theme(value) {
-    document.documentElement.dataset.theme = value;
-    $('theme').replaceChildren(icon(value === 'dark' ? 'sun' : 'moon'));
-}
-theme(get('cxy-theme') === 'light' ? 'light' : 'dark');
-$('theme').onclick = () => {
-    theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-    try { localStorage.setItem('cxy-theme', document.documentElement.dataset.theme); } catch {}
-};
 function drawer(open) {
     document.body.classList.toggle('open', open);
     $('shade').hidden = !open;
